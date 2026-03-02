@@ -9,6 +9,7 @@ interface VideoPlayerProps {
   freePreviewEndSeconds?: number | null;
   hasPurchased: boolean;
   isLocked: boolean;
+  isLoggedIn: boolean;
   onTimeUpdate?: (seconds: number) => void;
 }
 
@@ -18,6 +19,7 @@ export function VideoPlayer({
   freePreviewEndSeconds,
   hasPurchased,
   isLocked,
+  isLoggedIn,
   onTimeUpdate,
 }: VideoPlayerProps) {
   const [showPaywall, setShowPaywall] = useState(false);
@@ -44,9 +46,11 @@ export function VideoPlayer({
           <p className="max-w-xs text-center text-sm text-muted-foreground">
             Purchase the course to unlock all lessons
           </p>
-          <Button className="mt-2 glow-sm font-semibold">
-            Unlock Full Course
-          </Button>
+          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
+            <Button className="mt-2 glow-sm font-semibold">
+              Unlock Full Course
+            </Button>
+          </Link>
         </div>
       </div>
     );
@@ -88,9 +92,11 @@ export function VideoPlayer({
               Get full access to all lessons, resources, and lifetime updates.
             </p>
           </div>
-          <Button size="lg" className="mt-2 glow-md font-semibold text-base px-8">
-            Get Full Access
-          </Button>
+          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
+            <Button size="lg" className="mt-2 glow-md font-semibold text-base px-8">
+              Get Full Access
+            </Button>
+          </Link>
           <button
             onClick={() => setShowPaywall(false)}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"

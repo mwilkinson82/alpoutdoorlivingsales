@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
+import { Stream } from "@cloudflare/stream-react";
 import { Lock, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -23,41 +24,21 @@ export function VideoPlayer({
   onTimeUpdate,
 }: VideoPlayerProps) {
   const [showPaywall, setShowPaywall] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const streamRef = useRef<any>(null);
 
-  // Pause the Cloudflare Stream iframe
-  const pauseVideo = () => {
-    if (iframeRef.current?.contentWindow) {
-      iframeRef.current.contentWindow.postMessage(
-        '{"type":"pause"}',
-        "*"
-      );
-    }
-  };
+  const handleTimeUpdate = useCallback(
+    (event: Event) => {
+      const el = event.target as HTMLVideoElement;
+      const currentTime = el.currentTime;
+      onTimeUpdate?.(currentTime);
 
-  // Listen for Cloudflare Stream timeupdate events to enforce the paywall
-  useEffect(() => {
-    if (!isFreePreview || hasPurchased || !freePreviewEndSeconds) return;
-
-    const handleMessage = (event: MessageEvent) => {
-      try {
-        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
-        // Cloudflare Stream sends { type: "timeupdate", seconds: number }
-        if (data?.type === "timeupdate" && typeof data.seconds === "number") {
-          onTimeUpdate?.(data.seconds);
-          if (data.seconds >= freePreviewEndSeconds) {
-            setShowPaywall(true);
-            pauseVideo();
-          }
-        }
-      } catch {
-        // ignore non-JSON messages
+      if (isFreePreview && !hasPurchased && freePreviewEndSeconds && currentTime >= freePreviewEndSeconds) {
+        setShowPaywall(true);
+        el.pause();
       }
-    };
-
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, [isFreePreview, hasPurchased, freePreviewEndSeconds, onTimeUpdate]);
+    },
+    [isFreePreview, hasPurchased, freePreviewEndSeconds, onTimeUpdate]
+  );
 
   // Show locked state
   if (isLocked && !hasPurchased) {
@@ -81,14 +62,14 @@ export function VideoPlayer({
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
-      {/* Placeholder for Cloudflare Stream — show a styled placeholder for now */}
       {videoId ? (
-        <iframe
-          ref={iframeRef}
-          src={`https://iframe.videodelivery.net/${videoId}?preload=auto`}
+        <Stream
+          src={videoId}
+          controls
+          preload="auto"
           className="h-full w-full"
-          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
+          streamRef={streamRef}
+          onTimeUpdate={handleTimeUpdate}
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">

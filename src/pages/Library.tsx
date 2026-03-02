@@ -1,0 +1,185 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { BookOpen, Play, LogOut } from "lucide-react";
+
+export default function Library() {
+  const { user, signOut } = useAuth();
+
+  // Fetch purchased courses
+  const { data: purchases = [] } = useQuery({
+    queryKey: ["purchases", user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("user_purchases")
+        .select("*, courses(*)")
+        .eq("user_id", user!.id);
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  // Fetch all published courses (to show available ones)
+  const { data: allCourses = [] } = useQuery({
+    queryKey: ["all-courses"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("courses")
+        .select("*")
+        .eq("is_published", true);
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  // Fetch progress for all courses
+  const { data: progressData = [] } = useQuery({
+    queryKey: ["all-progress", user?.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("lesson_progress")
+        .select("*")
+        .eq("user_id", user!.id);
+      return data || [];
+    },
+    enabled: !!user,
+  });
+
+  // Fetch lesson counts per course
+  const { data: lessonCounts = {} } = useQuery({
+    queryKey: ["lesson-counts"],
+    queryFn: async () => {
+      const { data } = await supabase.from("lessons").select("course_id");
+      const counts: Record<string, number> = {};
+      data?.forEach((l) => {
+        counts[l.course_id] = (counts[l.course_id] || 0) + 1;
+      });
+      return counts;
+    },
+  });
+
+  const purchasedCourseIds = new Set(purchases.map((p) => p.course_id));
+
+  const getProgress = (courseId: string) => {
+    const total = lessonCounts[courseId] || 0;
+    if (total === 0) return 0;
+    const completed = progressData.filter(
+      (p) => p.course_id === courseId && p.is_completed
+    ).length;
+    return Math.round((completed / total) * 100);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md lg:px-8">
+        <h1 className="font-display text-lg font-bold text-foreground">My Library</h1>
+        <button
+          onClick={signOut}
+          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <LogOut className="h-4 w-4" />
+          Sign Out
+        </button>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 py-8 lg:px-8">
+        {/* Purchased courses */}
+        {purchases.length > 0 && (
+          <section className="mb-12">
+            <h2 className="font-display text-xl font-semibold text-foreground mb-5">
+              Your Courses
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {purchases.map((purchase) => {
+                const course = purchase.courses as any;
+                if (!course) return null;
+                const progress = getProgress(course.id);
+                return (
+                  <Link
+                    key={course.id}
+                    to={`/course/${course.id}`}
+                    className="group rounded-lg border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:glow-sm"
+                  >
+                    {/* Cover image */}
+                    <div className="aspect-video bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                      <Play className="h-10 w-10 text-primary opacity-60 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                    <div className="p-4">
+                      <h3 className="font-display font-semibold text-foreground text-sm">
+                        {course.title}
+                      </h3>
+                      <div className="mt-3 flex items-center gap-2">
+                        <Progress value={progress} className="h-1.5 flex-1" />
+                        <span className="text-xs text-muted-foreground">{progress}%</span>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="mt-3 w-full gap-2 text-xs text-primary"
+                      >
+                        <Play className="h-3 w-3" />
+                        {progress > 0 ? "Continue Learning" : "Start Course"}
+                      </Button>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Available courses */}
+        <section>
+          <h2 className="font-display text-xl font-semibold text-foreground mb-5">
+            {purchases.length > 0 ? "Explore More" : "Available Courses"}
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {allCourses
+              .filter((c) => !purchasedCourseIds.has(c.id))
+              .map((course) => (
+                <Link
+                  key={course.id}
+                  to={`/course/${course.id}`}
+                  className="group rounded-lg border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:glow-sm"
+                >
+                  <div className="aspect-video bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                    <BookOpen className="h-10 w-10 text-muted-foreground opacity-40 group-hover:opacity-70 transition-opacity" />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display font-semibold text-foreground text-sm">
+                      {course.title}
+                    </h3>
+                    {course.description && (
+                      <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+                        {course.description}
+                      </p>
+                    )}
+                    <div className="mt-3 flex items-center justify-between">
+                      <span className="text-sm font-semibold text-primary">
+                        ${(course.price_cents / 100).toFixed(0)}
+                      </span>
+                      <Button variant="secondary" size="sm" className="text-xs">
+                        Preview
+                      </Button>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+          </div>
+
+          {allCourses.length === 0 && purchases.length === 0 && (
+            <div className="flex flex-col items-center justify-center py-20 text-center">
+              <BookOpen className="h-12 w-12 text-muted-foreground/30 mb-4" />
+              <p className="text-muted-foreground">No courses available yet</p>
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}

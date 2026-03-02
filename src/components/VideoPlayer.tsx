@@ -67,7 +67,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
+    <div className="relative aspect-video w-full rounded-lg bg-muted">
       {videoId ? (
         <Stream
           src={videoId}
@@ -76,6 +76,7 @@ export function VideoPlayer({
           streamRef={streamRef}
           onTimeUpdate={handleTimeUpdate}
           responsive
+          className="absolute inset-0 h-full w-full"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">

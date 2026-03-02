@@ -184,6 +184,25 @@ export default function CoursePlayer() {
             isLoggedIn={!!user}
           />
 
+          {/* Purchase CTA for visitors who haven't bought yet */}
+          {!hasPurchased && currentLesson?.is_free_preview && (
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-lg border border-primary/20 bg-primary/5 p-4">
+              <div>
+                <p className="font-medium text-foreground">
+                  Ready to unlock the full course?
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Get instant access to all {lessons.length} lessons and lifetime updates.
+                </p>
+              </div>
+              <Link to={user ? "/checkout" : "/signup"}>
+                <Button className="shrink-0 glow-sm font-semibold">
+                  Get Full Access
+                </Button>
+              </Link>
+            </div>
+          )}
+
           {/* Lesson info */}
           <div className="mt-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

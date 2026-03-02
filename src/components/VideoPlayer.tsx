@@ -25,12 +25,27 @@ export function VideoPlayer({
   const [showPaywall, setShowPaywall] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // For free preview without purchase, we'll show paywall at the time limit
-  // In production this would use Cloudflare Stream's player API
+  // Pause the iframe video via postMessage
+  const pauseVideo = () => {
+    if (iframeRef.current?.contentWindow) {
+      iframeRef.current.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func: "pause" }),
+        "*"
+      );
+      // Cloudflare Stream uses a different API format
+      iframeRef.current.contentWindow.postMessage(
+        '{"type":"pause"}',
+        "*"
+      );
+    }
+  };
+
+  // For free preview without purchase, show paywall at the time limit and pause video
   useEffect(() => {
     if (isFreePreview && !hasPurchased && freePreviewEndSeconds) {
       const timer = setTimeout(() => {
         setShowPaywall(true);
+        pauseVideo();
       }, freePreviewEndSeconds * 1000);
       return () => clearTimeout(timer);
     }
@@ -62,7 +77,7 @@ export function VideoPlayer({
       {videoId ? (
         <iframe
           ref={iframeRef}
-          src={`https://iframe.videodelivery.net/${videoId}`}
+          src={`https://iframe.videodelivery.net/${videoId}?preload=auto`}
           className="h-full w-full"
           allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"
           allowFullScreen

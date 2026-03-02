@@ -276,6 +276,7 @@ export default function CoursePlayer() {
               hasPurchased={hasPurchased}
               completedLessonIds={completedLessonIds}
               onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
+              isLoggedIn={!!user}
             />
           </div>
         </div>
@@ -290,6 +291,7 @@ export default function CoursePlayer() {
                 hasPurchased={hasPurchased}
                 completedLessonIds={completedLessonIds}
                 onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
+                isLoggedIn={!!user}
               />
             </div>
             <div className="border-t border-border pt-4">
@@ -313,6 +315,7 @@ export default function CoursePlayer() {
                     navigate(`/course/${courseId}/${id}`);
                     setSidebarOpen(false);
                   }}
+                  isLoggedIn={!!user}
                 />
               </div>
               <div className="border-t border-border pt-4">

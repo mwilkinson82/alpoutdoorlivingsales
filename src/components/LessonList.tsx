@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { CheckCircle2, Circle, Lock, PlayCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import type { Tables } from "@/integrations/supabase/types";
 
 interface LessonListProps {
@@ -8,6 +11,7 @@ interface LessonListProps {
   hasPurchased: boolean;
   completedLessonIds: Set<string>;
   onSelectLesson: (lessonId: string) => void;
+  isLoggedIn?: boolean;
 }
 
 export function LessonList({
@@ -16,7 +20,10 @@ export function LessonList({
   hasPurchased,
   completedLessonIds,
   onSelectLesson,
+  isLoggedIn,
 }: LessonListProps) {
+  const [showUpsell, setShowUpsell] = useState(false);
+
   return (
     <div className="space-y-1">
       <h3 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
@@ -30,15 +37,20 @@ export function LessonList({
         return (
           <button
             key={lesson.id}
-            onClick={() => isAccessible && onSelectLesson(lesson.id)}
-            disabled={!isAccessible}
+            onClick={() => {
+              if (isAccessible) {
+                onSelectLesson(lesson.id);
+              } else {
+                setShowUpsell(true);
+              }
+            }}
             className={cn(
               "flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors",
               isCurrent
                 ? "bg-primary/10 text-primary"
                 : isAccessible
                 ? "text-foreground hover:bg-accent"
-                : "cursor-not-allowed text-muted-foreground/50"
+                : "text-muted-foreground/50 hover:bg-accent/50 hover:text-muted-foreground cursor-pointer"
             )}
           >
             <span className="flex h-5 w-5 shrink-0 items-center justify-center">
@@ -64,6 +76,29 @@ export function LessonList({
           </button>
         );
       })}
+
+      {/* Upsell prompt when clicking a locked lesson */}
+      {showUpsell && !hasPurchased && (
+        <div className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-4 animate-fade-in">
+          <p className="font-medium text-foreground text-sm">
+            Unlock all {lessons.length} lessons
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Get full access to the entire course and lifetime updates.
+          </p>
+          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
+            <Button size="sm" className="mt-3 w-full glow-sm font-semibold">
+              Get Full Access
+            </Button>
+          </Link>
+          <button
+            onClick={() => setShowUpsell(false)}
+            className="mt-2 w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
     </div>
   );
 }

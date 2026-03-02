@@ -25,14 +25,9 @@ export function VideoPlayer({
   const [showPaywall, setShowPaywall] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Pause the iframe video via postMessage
+  // Pause the Cloudflare Stream iframe
   const pauseVideo = () => {
     if (iframeRef.current?.contentWindow) {
-      iframeRef.current.contentWindow.postMessage(
-        JSON.stringify({ event: "command", func: "pause" }),
-        "*"
-      );
-      // Cloudflare Stream uses a different API format
       iframeRef.current.contentWindow.postMessage(
         '{"type":"pause"}',
         "*"
@@ -40,16 +35,29 @@ export function VideoPlayer({
     }
   };
 
-  // For free preview without purchase, show paywall at the time limit and pause video
+  // Listen for Cloudflare Stream timeupdate events to enforce the paywall
   useEffect(() => {
-    if (isFreePreview && !hasPurchased && freePreviewEndSeconds) {
-      const timer = setTimeout(() => {
-        setShowPaywall(true);
-        pauseVideo();
-      }, freePreviewEndSeconds * 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [isFreePreview, hasPurchased, freePreviewEndSeconds]);
+    if (!isFreePreview || hasPurchased || !freePreviewEndSeconds) return;
+
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        // Cloudflare Stream sends { type: "timeupdate", seconds: number }
+        if (data?.type === "timeupdate" && typeof data.seconds === "number") {
+          onTimeUpdate?.(data.seconds);
+          if (data.seconds >= freePreviewEndSeconds) {
+            setShowPaywall(true);
+            pauseVideo();
+          }
+        }
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [isFreePreview, hasPurchased, freePreviewEndSeconds, onTimeUpdate]);
 
   // Show locked state
   if (isLocked && !hasPurchased) {

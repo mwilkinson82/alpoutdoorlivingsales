@@ -181,6 +181,7 @@ export default function CoursePlayer() {
             freePreviewEndSeconds={currentLesson?.free_preview_end_seconds}
             hasPurchased={hasPurchased}
             isLocked={isLocked}
+            isLoggedIn={!!user}
           />
 
           {/* Lesson info */}

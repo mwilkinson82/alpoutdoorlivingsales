@@ -26,19 +26,25 @@ export function VideoPlayer({
   const [showPaywall, setShowPaywall] = useState(false);
   const streamRef = useRef<any>(null);
 
-  const handleTimeUpdate = useCallback(
-    (event: Event) => {
-      const el = event.target as HTMLVideoElement;
-      const currentTime = el.currentTime;
-      onTimeUpdate?.(currentTime);
+  const handleTimeUpdate = useCallback(() => {
+    const player = streamRef.current;
+    if (!player) return;
 
-      if (isFreePreview && !hasPurchased && freePreviewEndSeconds && currentTime >= freePreviewEndSeconds) {
-        setShowPaywall(true);
-        el.pause();
-      }
-    },
-    [isFreePreview, hasPurchased, freePreviewEndSeconds, onTimeUpdate]
-  );
+    const currentTime = player.currentTime;
+    console.log("[VideoPlayer] timeupdate:", currentTime);
+    onTimeUpdate?.(currentTime);
+
+    if (
+      isFreePreview &&
+      !hasPurchased &&
+      freePreviewEndSeconds &&
+      currentTime >= freePreviewEndSeconds
+    ) {
+      console.log("[VideoPlayer] Paywall triggered at", currentTime);
+      setShowPaywall(true);
+      player.pause();
+    }
+  }, [isFreePreview, hasPurchased, freePreviewEndSeconds, onTimeUpdate]);
 
   // Show locked state
   if (isLocked && !hasPurchased) {
@@ -67,9 +73,11 @@ export function VideoPlayer({
           src={videoId}
           controls
           preload="auto"
-          className="h-full w-full"
           streamRef={streamRef}
           onTimeUpdate={handleTimeUpdate}
+          responsive={false}
+          width="100%"
+          height="100%"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">

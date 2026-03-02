@@ -75,9 +75,7 @@ export function VideoPlayer({
           preload="auto"
           streamRef={streamRef}
           onTimeUpdate={handleTimeUpdate}
-          responsive={false}
-          width="100%"
-          height="100%"
+          responsive
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">

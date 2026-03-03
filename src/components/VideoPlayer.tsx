@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="w-full overflow-hidden rounded-lg bg-muted aspect-video" style={{ maxHeight: '55vh' }}>
+    <div className="w-full rounded-lg bg-muted lg:max-w-[calc(60vh*16/9)]">
       {videoId ? (
         <Stream
           src={videoId}

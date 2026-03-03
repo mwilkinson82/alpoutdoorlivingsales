@@ -1,16 +1,51 @@
 import { useState } from "react";
-import { Calendar, BookOpen, Users, Download } from "lucide-react";
+import { Calendar, BookOpen, Users, Download, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdvisoryApplicationModal } from "@/components/AdvisoryApplicationModal";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+interface CourseResource {
+  label: string;
+  path: string;
+}
+
+const COURSE_RESOURCES: CourseResource[] = [
+  { label: "Course Slide Deck (PDF)", path: "ALP_Outdoor_Living_Sales_-_Deck.pdf" },
+];
 
 interface UpsellSidebarProps {
   hasPurchased: boolean;
   onCheckout: () => void;
   checkoutLoading: boolean;
+  courseId?: string;
 }
 
-export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading }: UpsellSidebarProps) {
+export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading, courseId }: UpsellSidebarProps) {
   const [advisoryOpen, setAdvisoryOpen] = useState(false);
+  const [downloading, setDownloading] = useState<string | null>(null);
+
+  const handleDownload = async (resource: CourseResource) => {
+    if (!hasPurchased) {
+      onCheckout();
+      return;
+    }
+    if (!courseId) return;
+
+    setDownloading(resource.path);
+    try {
+      const { data, error } = await supabase.storage
+        .from("course-resources")
+        .createSignedUrl(`${courseId}/${resource.path}`, 60);
+
+      if (error) throw error;
+      window.open(data.signedUrl, "_blank");
+    } catch {
+      toast.error("Failed to download resource. Please try again.");
+    } finally {
+      setDownloading(null);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -73,19 +108,31 @@ export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading }: Ups
           <h4 className="font-display text-sm font-semibold text-foreground">Resources</h4>
         </div>
         <ul className="space-y-2 text-xs text-muted-foreground">
-          <li className="flex items-center gap-2 hover:text-foreground cursor-pointer transition-colors">
-            <Download className="h-3 w-3" />
-            Course Cheatsheet (PDF)
-          </li>
-          <li className="flex items-center gap-2 hover:text-foreground cursor-pointer transition-colors">
-            <Download className="h-3 w-3" />
-            Project Templates
-          </li>
-          <li className="flex items-center gap-2 hover:text-foreground cursor-pointer transition-colors">
-            <Download className="h-3 w-3" />
-            Quick Reference Guide
-          </li>
+          {COURSE_RESOURCES.map((resource) => (
+            <li key={resource.path}>
+              <button
+                onClick={() => handleDownload(resource)}
+                disabled={downloading === resource.path}
+                className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
+              >
+                {hasPurchased ? (
+                  <Download className="h-3 w-3 shrink-0" />
+                ) : (
+                  <Lock className="h-3 w-3 shrink-0" />
+                )}
+                <span className="flex-1">{resource.label}</span>
+                {downloading === resource.path && (
+                  <span className="text-[10px]">...</span>
+                )}
+              </button>
+            </li>
+          ))}
         </ul>
+        {!hasPurchased && (
+          <p className="mt-2 text-[10px] text-muted-foreground/70">
+            Purchase the course to access resources
+          </p>
+        )}
       </div>
 
       <AdvisoryApplicationModal open={advisoryOpen} onOpenChange={setAdvisoryOpen} />

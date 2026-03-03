@@ -288,7 +288,7 @@ export default function CoursePlayer() {
 
           {/* Upsell sidebar (below lesson list on mobile) */}
           <div className="mt-6 lg:hidden">
-            <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
+            <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
           </div>
         </div>
 
@@ -307,7 +307,7 @@ export default function CoursePlayer() {
               />
             </div>
             <div className="border-t border-border pt-4">
-              <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
+              <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
             </div>
           </div>
         </aside>
@@ -332,7 +332,7 @@ export default function CoursePlayer() {
                 />
               </div>
               <div className="border-t border-border pt-4">
-                <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
+                <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
               </div>
             </aside>
           </div>

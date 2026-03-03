@@ -70,8 +70,8 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="w-full overflow-hidden rounded-lg bg-muted" style={{ maxWidth: '100%' }}>
-      <div className="relative w-full" style={{ paddingBottom: 'min(56.25%, 40vh)' }}>
+    <div className="mx-auto w-full overflow-hidden rounded-lg bg-muted" style={{ aspectRatio: '16/9', maxHeight: '45vh' }}>
+      <div className="relative w-full h-full">
       {videoId ? (
         <div className="absolute inset-0 w-full h-full">
           <Stream

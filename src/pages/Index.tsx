@@ -39,27 +39,27 @@ const stats = [
 const benefits = [
   {
     icon: DollarSign,
-    title: "Close Bigger Deals",
+    title: "Turn $80K Patio Bids Into $140K Projects",
     description:
-      "Master the art of selling high-ticket outdoor living projects with confidence and authority.",
+      "Stop underbidding outdoor kitchens, pools, and hardscapes. Learn to present premium packages that clients say yes to — without flinching on price.",
   },
   {
     icon: TrendingUp,
-    title: "Scale Your Revenue",
+    title: "End the Feast-or-Famine Cycle",
     description:
-      "Proven frameworks to 2x–5x your sales pipeline without working harder or longer hours.",
+      "No more praying for leads in the off-season. Build a pipeline system that keeps high-ticket backyard projects closing year-round.",
   },
   {
     icon: Target,
-    title: "Eliminate Objections",
+    title: "Stop Hearing 'We Need to Think About It'",
     description:
-      "Learn the exact scripts and pressure techniques that turn 'I need to think about it' into signed contracts.",
+      "Handle every objection — from 'your price is too high' to 'we're getting other bids' — with frameworks that close on the spot.",
   },
   {
     icon: Shield,
-    title: "Build Unshakable Confidence",
+    title: "Stop Competing on Price",
     description:
-      "Show up to every sales meeting knowing you'll walk away with the deal. No more guessing.",
+      "You're not the cheapest. Stop acting like it. Position yourself as the authority so homeowners choose you before they even hear your number.",
   },
 ];
 
@@ -170,13 +170,14 @@ export default function Index() {
               custom={2}
               className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
             >
-              The sales system built specifically for outdoor living pros — by a
-              contractor who's closed over{" "}
+              The sales system built for contractors selling outdoor kitchens,
+              patios, pools, and high-ticket backyard transformations — by
+              someone who's closed over{" "}
               <span className="font-semibold text-foreground">
                 $2.5 billion in deals
               </span>
-              . Stop undercharging, eliminate objections, and start selling projects
-              at the prices you deserve.
+              . Stop underbidding, stop losing to cheaper competitors, and start
+              closing at the prices your craftsmanship deserves.
             </motion.p>
 
             <motion.div
@@ -242,25 +243,97 @@ export default function Index() {
               Marshall Wilkinson
             </h2>
             <p className="mt-2 text-sm font-medium text-primary">
-              Founder of ALP · $2.5B Dealmaker
+              Founder of ALP · $2.5B in Construction Sales
             </p>
             <p className="mx-auto mt-5 max-w-2xl text-muted-foreground leading-relaxed">
-              A second-generation construction leader who has orchestrated
-              over $2.5 billion in construction sales and sealed
-              multimillion-dollar deals for NYC Public Works projects. Marshall
-              created the ALP philosophy —{" "}
+              Second-generation construction leader.{" "}
+              <span className="text-foreground font-medium">$2.5 billion in closed deals.</span>{" "}
+              Multimillion-dollar NYC Public Works contracts. He built the ALP philosophy —{" "}
               <span className="text-foreground font-medium">
                 Altitude. Logic. Pressure.
               </span>{" "}
-              — to give all contractors the exact sales system that
-              built his empire.
+              — to give all contractors the exact sales system that built his empire.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              Now he's on a mission to help outdoor living contractors stop
-              undercharging, stop losing deals, and start closing with
-              confidence.
+              Now he's helping contractors stop leaving money on the table and start closing like the market leaders they are.
             </p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Why Contractors Struggle Section */}
+      <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              The Real Problem
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Why Great Contractors Lose Deals
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              You build world-class outdoor spaces. But building and selling are two different skills.
+            </p>
+          </motion.div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                number: "01",
+                title: "You're a craftsman, not a closer",
+                description: "You got into this business because you love the work — not because you love selling. So every sales call feels like a fight you didn't train for.",
+              },
+              {
+                number: "02",
+                title: "You undercharge because you think price wins jobs",
+                description: "You shave margins on outdoor kitchens and patios because you're afraid of losing the bid. Meanwhile, worse contractors charge more and stay booked.",
+              },
+              {
+                number: "03",
+                title: "You discount instead of reframing value",
+                description: "When a homeowner pushes back on a $120K backyard transformation, you drop the price instead of showing them why it's worth every dollar.",
+              },
+              {
+                number: "04",
+                title: "You avoid confrontation in negotiations",
+                description: "You let clients control the conversation, negotiate line items, and 'think about it' — because you'd rather keep the peace than close the deal.",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={item.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="rounded-xl border border-border bg-card p-6"
+              >
+                <span className="font-display text-2xl font-bold text-primary/30">{item.number}</span>
+                <h3 className="mt-2 font-display text-base font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            className="mt-10 text-center text-lg font-medium text-foreground"
+          >
+            ALP fixes all of it.{" "}
+            <span className="text-muted-foreground">Not with theory — with a system.</span>
+          </motion.p>
         </div>
       </section>
 
@@ -489,13 +562,14 @@ export default function Index() {
           className="relative z-10 mx-auto max-w-2xl px-4 text-center"
         >
           <h2 className="font-display text-3xl font-bold text-foreground lg:text-5xl">
-            Ready to Sell Like
+            Stop Competing on Price.
             <br />
-            <span className="text-gradient">You Were Built To?</span>
+            <span className="text-gradient">Start Closing Like a Market Leader.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">
-            Join hundreds of contractors who are closing more deals, charging
-            what they're worth, and building businesses they're proud of.
+            Hundreds of outdoor living contractors have used ALP to stop
+            underbidding, eliminate objections, and build businesses their
+            competitors envy.
           </p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link to={`/course/${DEMO_COURSE_ID}`}>

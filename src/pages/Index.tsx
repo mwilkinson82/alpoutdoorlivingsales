@@ -251,7 +251,7 @@ export default function Index() {
               <span className="text-foreground font-medium">
                 Altitude. Logic. Pressure.
               </span>{" "}
-              — to give outdoor living contractors the exact sales system that
+              — to give all contractors the exact sales system that
               built his empire.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">

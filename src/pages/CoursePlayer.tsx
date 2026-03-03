@@ -302,7 +302,7 @@ export default function CoursePlayer() {
               />
             </div>
             <div className="border-t border-border pt-4">
-              <UpsellSidebar />
+              <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
             </div>
           </div>
         </aside>
@@ -327,7 +327,7 @@ export default function CoursePlayer() {
                 />
               </div>
               <div className="border-t border-border pt-4">
-                <UpsellSidebar />
+                <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
               </div>
             </aside>
           </div>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CheckCircle2, Circle, Lock, PlayCircle } from "lucide-react";
-import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import type { Tables } from "@/integrations/supabase/types";
@@ -11,7 +10,8 @@ interface LessonListProps {
   hasPurchased: boolean;
   completedLessonIds: Set<string>;
   onSelectLesson: (lessonId: string) => void;
-  isLoggedIn?: boolean;
+  onCheckout: () => void;
+  checkoutLoading?: boolean;
 }
 
 export function LessonList({
@@ -20,7 +20,8 @@ export function LessonList({
   hasPurchased,
   completedLessonIds,
   onSelectLesson,
-  isLoggedIn,
+  onCheckout,
+  checkoutLoading,
 }: LessonListProps) {
   const [showUpsell, setShowUpsell] = useState(false);
 
@@ -86,11 +87,14 @@ export function LessonList({
           <p className="mt-1 text-xs text-muted-foreground">
             Get full access to the entire course and lifetime updates.
           </p>
-          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
-            <Button size="sm" className="mt-3 w-full glow-sm font-semibold">
-              Get Full Access
-            </Button>
-          </Link>
+          <Button
+            size="sm"
+            className="mt-3 w-full glow-sm font-semibold"
+            onClick={onCheckout}
+            disabled={checkoutLoading}
+          >
+            {checkoutLoading ? "Loading..." : "Get Full Access"}
+          </Button>
           <button
             onClick={() => setShowUpsell(false)}
             className="mt-2 w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"

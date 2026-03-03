@@ -1,0 +1,69 @@
+import Stripe from "https://esm.sh/stripe@18.5.0";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
+
+const PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
+      apiVersion: "2025-08-27.basil",
+    });
+
+    const origin = req.headers.get("origin") || "https://id-preview--beb5063a-40b6-4aa1-8c26-422ed9f7f363.lovable.app";
+
+    // Support optional email from body (for logged-in users)
+    let customerEmail: string | undefined;
+    try {
+      const body = await req.json();
+      customerEmail = body?.email;
+    } catch {
+      // No body is fine — guest checkout
+    }
+
+    // Check for existing Stripe customer
+    let customerId: string | undefined;
+    if (customerEmail) {
+      const customers = await stripe.customers.list({ email: customerEmail, limit: 1 });
+      if (customers.data.length > 0) {
+        customerId = customers.data[0].id;
+      }
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      customer: customerId,
+      customer_email: customerId ? undefined : customerEmail,
+      line_items: [{ price: PRICE_ID, quantity: 1 }],
+      mode: "payment",
+      success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/course/a1b2c3d4-e5f6-7890-abcd-ef1234567890`,
+      payment_intent_data: {
+        metadata: {
+          course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        },
+      },
+      metadata: {
+        course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      },
+    });
+
+    return new Response(JSON.stringify({ url: session.url }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 200,
+    });
+  } catch (error: any) {
+    console.error("Checkout error:", error);
+    return new Response(JSON.stringify({ error: error.message }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 500,
+    });
+  }
+});

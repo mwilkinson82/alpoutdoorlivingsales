@@ -1,1 +1,10 @@
 project_id = "htckpzbqswytdileyczv"
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.verify-session]
+verify_jwt = false
+
+[functions.send-advisory-notification]
+verify_jwt = false

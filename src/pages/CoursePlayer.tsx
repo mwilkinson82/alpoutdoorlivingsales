@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { LessonList } from "@/components/LessonList";
+import { useCheckout } from "@/hooks/useCheckout";
 import { UpsellSidebar } from "@/components/UpsellSidebar";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -25,6 +26,7 @@ export default function CoursePlayer() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { startCheckout, loading: checkoutLoading } = useCheckout();
 
   // Fetch course
   const { data: course } = useQuery({
@@ -181,7 +183,8 @@ export default function CoursePlayer() {
             freePreviewEndSeconds={currentLesson?.free_preview_end_seconds}
             hasPurchased={hasPurchased}
             isLocked={isLocked}
-            isLoggedIn={!!user}
+            onCheckout={() => startCheckout(user?.email)}
+            checkoutLoading={checkoutLoading}
           />
 
           {/* Purchase CTA for visitors who haven't bought yet */}
@@ -195,11 +198,13 @@ export default function CoursePlayer() {
                   Get instant access to all {lessons.length} lessons and lifetime updates.
                 </p>
               </div>
-              <Link to={user ? "/checkout" : "/signup"}>
-                <Button className="shrink-0 glow-sm font-semibold">
-                  Get Full Access
-                </Button>
-              </Link>
+              <Button
+                className="shrink-0 glow-sm font-semibold"
+                onClick={() => startCheckout(user?.email)}
+                disabled={checkoutLoading}
+              >
+                {checkoutLoading ? "Loading..." : "Get Full Access"}
+              </Button>
             </div>
           )}
 
@@ -276,7 +281,8 @@ export default function CoursePlayer() {
               hasPurchased={hasPurchased}
               completedLessonIds={completedLessonIds}
               onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
-              isLoggedIn={!!user}
+              onCheckout={() => startCheckout(user?.email)}
+              checkoutLoading={checkoutLoading}
             />
           </div>
         </div>
@@ -291,7 +297,8 @@ export default function CoursePlayer() {
                 hasPurchased={hasPurchased}
                 completedLessonIds={completedLessonIds}
                 onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
-                isLoggedIn={!!user}
+                onCheckout={() => startCheckout(user?.email)}
+                checkoutLoading={checkoutLoading}
               />
             </div>
             <div className="border-t border-border pt-4">
@@ -315,7 +322,8 @@ export default function CoursePlayer() {
                     navigate(`/course/${courseId}/${id}`);
                     setSidebarOpen(false);
                   }}
-                  isLoggedIn={!!user}
+                  onCheckout={() => startCheckout(user?.email)}
+                  checkoutLoading={checkoutLoading}
                 />
               </div>
               <div className="border-t border-border pt-4">

@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,6 +9,9 @@ import { toast } from "sonner";
 import { Eye, EyeOff, LogIn } from "lucide-react";
 
 export default function Login() {
+  const [searchParams] = useSearchParams();
+  const sessionId = searchParams.get("session_id") || "";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -23,6 +27,17 @@ export default function Login() {
     if (error) {
       toast.error(error.message);
     } else {
+      // If there's a Stripe session to link, verify and record purchase
+      if (sessionId) {
+        try {
+          await supabase.functions.invoke("verify-session", {
+            body: { session_id: sessionId },
+          });
+          toast.success("Payment linked! Welcome aboard 🎉");
+        } catch (err) {
+          console.error("Failed to link purchase:", err);
+        }
+      }
       navigate("/library");
     }
   };

@@ -370,7 +370,7 @@ export default function Index() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-10 aspect-video overflow-hidden rounded-xl border border-border bg-card glow-md"
+            className="mt-10 aspect-video max-h-[50vh] overflow-hidden rounded-xl border border-border bg-card glow-md"
           >
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
               <div className="text-center">

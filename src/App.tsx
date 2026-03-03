@@ -11,6 +11,7 @@ import Signup from "./pages/Signup";
 import Library from "./pages/Library";
 import CoursePlayer from "./pages/CoursePlayer";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import Account from "./pages/Account";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/library" element={<ProtectedRoute><Library /></ProtectedRoute>} />
+            <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
             <Route path="/course/:courseId" element={<CoursePlayer />} />
             <Route path="/course/:courseId/:lessonId" element={<CoursePlayer />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />

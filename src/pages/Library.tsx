@@ -4,7 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { BookOpen, Play, LogOut } from "lucide-react";
+import { BookOpen, Play, LogOut, UserCircle } from "lucide-react";
 
 export default function Library() {
   const { user, signOut } = useAuth();
@@ -78,13 +78,22 @@ export default function Library() {
       {/* Header */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md lg:px-8">
         <h1 className="font-display text-lg font-bold text-foreground">My Library</h1>
-        <button
-          onClick={signOut}
-          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <LogOut className="h-4 w-4" />
-          Sign Out
-        </button>
+        <div className="flex items-center gap-3">
+          <Link
+            to="/account"
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <UserCircle className="h-4 w-4" />
+            <span className="hidden sm:inline">Account</span>
+          </Link>
+          <button
+            onClick={signOut}
+            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+            <span className="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 lg:px-8">

@@ -168,12 +168,9 @@ export default function Library() {
                         {course.description}
                       </p>
                     )}
-                    <div className="mt-3 flex items-center justify-between">
-                      <span className="text-sm font-semibold text-primary">
-                        ${(course.price_cents / 100).toFixed(0)}
-                      </span>
+                    <div className="mt-3 flex items-center justify-end">
                       <Button variant="secondary" size="sm" className="text-xs">
-                        Preview
+                        Get Full Access
                       </Button>
                     </div>
                   </div>

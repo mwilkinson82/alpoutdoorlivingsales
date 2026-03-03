@@ -15,6 +15,7 @@ import {
   Mountain,
 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import marshallSpeaking from "@/assets/marshall-speaking.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
@@ -127,23 +128,24 @@ export default function Index() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative flex min-h-screen items-center justify-center pt-16">
-        {/* Background */}
+      <section className="relative flex min-h-screen items-center pt-16">
+        {/* Background — Marshall speaking photo */}
         <div className="absolute inset-0">
           <img
-            src={heroBg}
-            alt=""
-            className="h-full w-full object-cover"
+            src={marshallSpeaking}
+            alt="Marshall Wilkinson speaking at a conference"
+            className="h-full w-full object-cover object-top"
             loading="eager"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/40 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 py-20 text-center lg:py-32">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 lg:px-8 lg:py-32">
           <motion.div
             initial="hidden"
             animate="visible"
-            className="space-y-6"
+            className="max-w-2xl space-y-6"
           >
             <motion.div variants={fadeUp} custom={0}>
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
@@ -155,30 +157,31 @@ export default function Index() {
             <motion.h1
               variants={fadeUp}
               custom={1}
-              className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-7xl"
+              className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
             >
-              Stop Leaving Money
+              Outdoor Living Contractors:
               <br />
-              <span className="text-gradient">On the Table</span>
+              <span className="text-gradient">Close Bigger Deals</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               custom={2}
-              className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
+              className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
             >
-              The sales training system built by a contractor who's closed over{" "}
+              The sales system built specifically for outdoor living pros — by a
+              contractor who's closed over{" "}
               <span className="font-semibold text-foreground">
                 $2.5 billion in deals
               </span>
-              . Learn the exact playbook to close bigger projects, eliminate
-              objections, and take control of your income.
+              . Stop undercharging, eliminate objections, and start selling projects
+              at the prices you deserve.
             </motion.p>
 
             <motion.div
               variants={fadeUp}
               custom={3}
-              className="flex flex-col items-center gap-4 pt-4 sm:flex-row sm:justify-center"
+              className="flex flex-col gap-4 pt-4 sm:flex-row"
             >
               <Link to={`/course/${DEMO_COURSE_ID}`}>
                 <Button
@@ -205,10 +208,10 @@ export default function Index() {
             <motion.div
               variants={fadeUp}
               custom={4}
-              className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-border/50 pt-10"
+              className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-border/50 pt-10"
             >
               {stats.map((stat) => (
-                <div key={stat.label} className="text-center">
+                <div key={stat.label}>
                   <p className="font-display text-2xl font-bold text-primary sm:text-3xl">
                     {stat.value}
                   </p>
@@ -224,67 +227,84 @@ export default function Index() {
 
       {/* About / Authority Section */}
       <section id="about" className="relative border-t border-border/30 py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-4 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Your Instructor
-              </span>
-              <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-                Marshall Wilkinson
-              </h2>
-              <p className="mt-2 text-sm font-medium text-primary">
-                Founder of ALP · $2.5B Dealmaker
-              </p>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                A second-generation construction leader who has orchestrated
-                over $2.5 billion in construction sales and sealed
-                multimillion-dollar deals for NYC Public Works projects. Raised
-                in the heart of the construction world, Marshall created the
-                ALP philosophy —{" "}
-                <span className="text-foreground font-medium">
-                  Altitude. Logic. Pressure.
-                </span>{" "}
-                — to give contractors the exact sales system that built his
-                empire.
-              </p>
-              <p className="mt-4 text-muted-foreground leading-relaxed">
-                Now he's on a mission to help outdoor living contractors and
-                builders stop undercharging, stop losing deals, and start
-                closing with confidence.
-              </p>
-            </motion.div>
+        <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Your Instructor
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Marshall Wilkinson
+            </h2>
+            <p className="mt-2 text-sm font-medium text-primary">
+              Founder of ALP · $2.5B Dealmaker
+            </p>
+            <p className="mx-auto mt-5 max-w-2xl text-muted-foreground leading-relaxed">
+              A second-generation construction leader who has orchestrated
+              over $2.5 billion in construction sales and sealed
+              multimillion-dollar deals for NYC Public Works projects. Marshall
+              created the ALP philosophy —{" "}
+              <span className="text-foreground font-medium">
+                Altitude. Logic. Pressure.
+              </span>{" "}
+              — to give outdoor living contractors the exact sales system that
+              built his empire.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              Now he's on a mission to help outdoor living contractors stop
+              undercharging, stop losing deals, and start closing with
+              confidence.
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-            {/* Video Trailer Placeholder */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="relative"
-            >
-              <div className="aspect-video overflow-hidden rounded-xl border border-border bg-card glow-md">
-                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
-                  <div className="text-center">
-                    <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 border border-primary/20 cursor-pointer hover:bg-primary/20 transition-colors">
-                      <Play className="h-8 w-8 text-primary" />
-                    </div>
-                    <p className="text-sm font-medium text-foreground">
-                      Course Trailer
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Coming soon
-                    </p>
-                  </div>
+      {/* Course Trailer Section */}
+      <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              See What's Inside
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Course Trailer
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Get a taste of what you'll learn inside ALP Outdoor Living Sales.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="mt-10 aspect-video overflow-hidden rounded-xl border border-border bg-card glow-md"
+          >
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
+              <div className="text-center">
+                <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 border border-primary/20">
+                  <Play className="h-8 w-8 text-primary" />
                 </div>
+                <p className="text-sm font-medium text-foreground">
+                  Coming Soon
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Trailer dropping soon — watch the free preview in the meantime
+                </p>
               </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

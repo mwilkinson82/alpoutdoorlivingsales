@@ -3,7 +3,13 @@ import { Calendar, BookOpen, Users, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdvisoryApplicationModal } from "@/components/AdvisoryApplicationModal";
 
-export function UpsellSidebar() {
+interface UpsellSidebarProps {
+  hasPurchased: boolean;
+  onCheckout: () => void;
+  checkoutLoading: boolean;
+}
+
+export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading }: UpsellSidebarProps) {
   const [advisoryOpen, setAdvisoryOpen] = useState(false);
 
   return (
@@ -45,8 +51,18 @@ export function UpsellSidebar() {
         <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
           Connect with fellow students, share progress, and get support.
         </p>
-        <Button variant="secondary" size="sm" className="w-full text-xs">
-          Join Now
+        <Button
+          variant="secondary"
+          size="sm"
+          className="w-full text-xs"
+          disabled={!hasPurchased && checkoutLoading}
+          onClick={() =>
+            hasPurchased
+              ? window.open("https://discord.gg/y9tkaBmq", "_blank")
+              : onCheckout()
+          }
+        >
+          {!hasPurchased && checkoutLoading ? "Loading..." : "Join Now"}
         </Button>
       </div>
 

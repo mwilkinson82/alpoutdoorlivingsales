@@ -1,45 +1,25 @@
 
 
-## Phase 1: Course Player + Student Portal
+## Plan: Add Advisory Application Modal to Course Platform
 
-We're building the core experience first — the course player, student library, and authentication — before the landing page.
+### What We're Building
+Recreate the advisory application modal from the ALP Site directly in this course platform. When a user clicks "Book a Session" in the sidebar, a modal opens with the same application form.
 
-### 1. Course Video Player (YouTube-style layout)
-- **Main area**: Cloudflare Stream embedded video player, dark background, sleek controls
-- **Below the video**: Lesson title, description, and lesson navigation (previous/next)
-- **Right sidebar**: Upsell section with cards for:
-  - Book a coaching/consulting session (CTA button)
-  - Browse other courses (card links)
-  - Join community/membership (CTA)
-  - Downloadable resources (PDF links, checklists, templates)
-- **Free preview**: First lesson plays freely up to the 5:19 mark, then shows a paywall overlay prompting purchase. All other lessons are locked behind purchase
-- **Progress tracking**: "Mark as complete" button, auto-saves progress per lesson
-- **Mobile responsive**: Video stacks on top, sidebar collapses below on mobile
+### Database
+- Create an `advisory_applications` table with columns: `id`, `full_name`, `company_name`, `annual_revenue`, `biggest_challenge`, `already_tried`, `service_applying_for`, `email`, `phone`, `created_at`
+- RLS policy: allow inserts from anyone (anon + authenticated) since this is a lead-gen form; select restricted to service role only
 
-### 2. Student Library / Dashboard
-- Shows purchased courses with cover image, title, and progress bar
-- "Continue where you left off" prominent CTA
-- Course card clicks into the player
-- Clean, dark professional design matching the player
+### Components
+1. **Create `src/components/AdvisoryApplicationModal.tsx`** -- port the modal from the ALP Site with the same fields, Zod validation, and success state. Adapt styling to use this project's existing button variants (no `variant="premium"`). Submit saves to the new `advisory_applications` table in this project's database.
 
-### 3. Authentication (Login / Signup)
-- Email/password login via Supabase Auth
-- Login and signup pages with dark professional styling
-- Protected routes — player and library require authentication
-- Free preview lesson is accessible without login
+2. **Update `src/components/UpsellSidebar.tsx`** -- wire the "Book a Session" button to open the modal via local state.
 
-### 4. Backend (Supabase Cloud)
-- **Database tables**: courses, lessons, user_purchases, lesson_progress
-- **Auth**: Email/password with auto-profile creation
-- **RLS policies**: Users can only view purchased courses (except free preview lesson)
+### Email Notification
+- Create an edge function `send-advisory-notification` that emails you when a new application comes in (same pattern as ALP Site's `send-form-notification`). This requires a Resend API key or similar -- we'll discuss that after the core form is working, or we can skip the email notification initially and just store submissions in the database for you to check.
 
-### Design Direction
-- Dark & professional theme (navy/charcoal backgrounds, white text, accent color CTAs)
-- Modern, cinematic feel — think premium course platform
-- Fully mobile responsive throughout
-
-### What's NOT in this phase
-- Landing/sales page (Phase 2, built around how the player looks)
-- Stripe payment integration (Phase 2)
-- Comments/discussion (future addition)
+### Technical Details
+- Form fields: Full Name, Company Name, Annual Revenue (select), Biggest Challenge (textarea), What Have You Already Tried (textarea), Service Option (select: Strategy Session / Private Advisory), Email, Phone
+- Validation: Zod schema matching the ALP Site (min lengths, email format, etc.)
+- On success: show confirmation screen with CheckCircle icon, "Application Received" message
+- Uses existing project dependencies: react-hook-form, zod, @hookform/resolvers, radix dialog/select components
 

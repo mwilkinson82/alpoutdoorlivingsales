@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="relative w-full rounded-lg bg-muted" style={{ height: 'min(50vh, 56.25vw)' }}>
+    <div className="relative w-full overflow-hidden rounded-lg bg-muted" style={{ height: 'min(40vh, 56.25vw)', maxHeight: '360px' }}>
       {videoId ? (
         <Stream
           src={videoId}
@@ -78,6 +78,8 @@ export function VideoPlayer({
           preload="auto"
           streamRef={streamRef}
           onTimeUpdate={handleTimeUpdate}
+          height="100%"
+          width="100%"
           className="absolute inset-0 h-full w-full"
         />
       ) : (

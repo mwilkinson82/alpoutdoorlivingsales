@@ -168,11 +168,10 @@ export default function Library() {
                         {course.description}
                       </p>
                     )}
-                    <div className="mt-3 flex items-center justify-end">
-                      <Button variant="secondary" size="sm" className="text-xs">
-                        Get Full Access
-                      </Button>
-                    </div>
+                    <Button variant="secondary" size="sm" className="mt-3 w-full gap-2 text-xs text-primary">
+                      <Play className="h-3 w-3" />
+                      Start Course
+                    </Button>
                   </div>
                 </Link>
               ))}

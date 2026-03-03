@@ -67,22 +67,25 @@ const testimonials = [
   {
     name: "Jake R.",
     role: "Outdoor Living Contractor, FL",
+    headline: "Closed 8 out of 10 patio proposals in my first month.",
     quote:
-      "Before ALP, I was closing maybe 30% of my proposals. After implementing Marshall's system, I closed 8 out of 10 in the first month. This changed my entire business.",
+      "Before ALP, I was hovering around a 30% close rate. After implementing the system, my confidence changed — and so did my results.",
     stars: 5,
   },
   {
     name: "Chris D.",
     role: "Hardscape Company Owner, TX",
+    headline: "Scaled from $800K to $2.1M in one season.",
     quote:
-      "I went from $800K to $2.1M in revenue in one season. Marshall doesn't teach theory — he teaches you exactly what to say and when to say it.",
+      "This isn't theory. Marshall teaches exactly what to say, how to position value, and when to apply pressure.",
     stars: 5,
   },
   {
     name: "Mike T.",
     role: "General Contractor, NC",
+    headline: "Stopped discounting and doubled my average project size.",
     quote:
-      "The ALP method gave me the confidence to stop discounting my work. My average ticket jumped from $35K to $78K per project.",
+      "My typical jobs jumped from $35K to $78K. Clients stopped negotiating line items.",
     stars: 5,
   },
 ];
@@ -246,16 +249,20 @@ export default function Index() {
               Founder of ALP · $2.5B in Construction Sales
             </p>
             <p className="mx-auto mt-5 max-w-2xl text-muted-foreground leading-relaxed">
-              Second-generation construction leader.{" "}
-              <span className="text-foreground font-medium">$2.5 billion in closed deals.</span>{" "}
-              Multimillion-dollar NYC Public Works contracts. He built the ALP philosophy —{" "}
-              <span className="text-foreground font-medium">
-                Altitude. Logic. Pressure.
-              </span>{" "}
-              — to give all contractors the exact sales system that built his empire.
+              Marshall Wilkinson is a second-generation construction operator who has overseen more than{" "}
+              <span className="text-foreground font-medium">$2.5 billion in projects and settlements</span>{" "}
+              throughout his career.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-foreground font-medium leading-relaxed">
+              He didn't build his companies by discounting.<br />
+              He built them by controlling the conversation.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              Now he's helping contractors stop leaving money on the table and start closing like the market leaders they are.
+              After decades inside high-stakes construction negotiations, Marshall created the ALP system to teach outdoor living contractors how to close high-ticket backyard projects — without competing on price.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              No gimmicks. No scripts that feel fake.<br />
+              Just a structured, repeatable sales process designed for contractors who want to win bigger jobs and lead their market.
             </p>
           </motion.div>
         </div>
@@ -527,8 +534,11 @@ export default function Index() {
                     />
                   ))}
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground italic">
-                  "{t.quote}"
+                <p className="text-sm font-bold leading-relaxed text-foreground mb-2">
+                  "{t.headline}"
+                </p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {t.quote}
                 </p>
                 <div className="mt-4 border-t border-border pt-4">
                   <p className="text-sm font-semibold text-foreground">

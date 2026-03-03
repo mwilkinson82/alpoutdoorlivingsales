@@ -70,20 +70,16 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="w-full overflow-hidden rounded-lg bg-muted" style={{ maxHeight: '55vh' }}>
-      <div className="relative w-full h-full">
+    <div className="w-full rounded-lg bg-muted aspect-video" style={{ maxHeight: '55vh' }}>
       {videoId ? (
-        <div className="absolute inset-0 w-full h-full">
-          <Stream
-            src={videoId}
-            controls
-            preload="auto"
-            streamRef={streamRef}
-            onTimeUpdate={handleTimeUpdate}
-            height="100%"
-            width="100%"
-          />
-        </div>
+        <Stream
+          src={videoId}
+          controls
+          preload="auto"
+          streamRef={streamRef}
+          onTimeUpdate={handleTimeUpdate}
+          responsive
+        />
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
           <div className="text-center">
@@ -125,7 +121,6 @@ export function VideoPlayer({
           </button>
         </div>
       )}
-      </div>
     </div>
   );
 }

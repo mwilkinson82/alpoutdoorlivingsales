@@ -9,6 +9,22 @@ import { BookOpen, Play, LogOut, UserCircle } from "lucide-react";
 export default function Library() {
   const { user, signOut } = useAuth();
 
+  // Fetch profile for greeting
+  const { data: profile } = useQuery({
+    queryKey: ["profile", user?.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("user_id", user!.id)
+        .single();
+      return data;
+    },
+    enabled: !!user,
+  });
+
+  const firstName = profile?.full_name?.split(" ")[0] || "";
+
   // Fetch purchased courses
   const { data: purchases = [] } = useQuery({
     queryKey: ["purchases", user?.id],
@@ -97,6 +113,14 @@ export default function Library() {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-8 lg:px-8">
+        {/* Greeting */}
+        <div className="mb-8">
+          <h2 className="font-display text-2xl font-bold text-foreground">
+            {firstName ? `Welcome back, ${firstName} 👋` : "Welcome back 👋"}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">Pick up where you left off.</p>
+        </div>
+
         {/* Purchased courses */}
         {purchases.length > 0 && (
           <section className="mb-12">

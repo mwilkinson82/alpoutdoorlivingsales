@@ -35,10 +35,10 @@ export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading }: Ups
           <h4 className="font-display text-sm font-semibold text-foreground">More Courses</h4>
         </div>
         <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
-          Explore our other courses and continue leveling up your skills.
+          New courses are in the works. Stay tuned!
         </p>
-        <Button variant="secondary" size="sm" className="w-full text-xs">
-          Browse Courses
+        <Button variant="secondary" size="sm" className="w-full text-xs" disabled>
+          Coming Soon
         </Button>
       </div>
 

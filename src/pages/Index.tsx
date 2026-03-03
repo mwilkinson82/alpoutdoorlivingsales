@@ -97,7 +97,7 @@ export default function Index() {
           <Link to="/" className="flex items-center gap-3">
             <img src={alpLogo} alt="ALP" className="h-9 w-9" />
             <span className="font-display text-lg font-bold tracking-tight text-foreground">
-              ALP Sales
+              Sales
             </span>
           </Link>
           <div className="flex items-center gap-3">

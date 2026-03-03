@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Calendar, BookOpen, Users, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AdvisoryApplicationModal } from "@/components/AdvisoryApplicationModal";
 
 export function UpsellSidebar() {
+  const [advisoryOpen, setAdvisoryOpen] = useState(false);
+
   return (
     <div className="space-y-4">
       {/* Coaching */}
@@ -13,7 +17,7 @@ export function UpsellSidebar() {
         <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
           Book a private coaching or consulting session for personalized guidance.
         </p>
-        <Button size="sm" className="w-full font-semibold text-xs">
+        <Button size="sm" className="w-full font-semibold text-xs" onClick={() => setAdvisoryOpen(true)}>
           Book a Session
         </Button>
       </div>
@@ -67,6 +71,8 @@ export function UpsellSidebar() {
           </li>
         </ul>
       </div>
+
+      <AdvisoryApplicationModal open={advisoryOpen} onOpenChange={setAdvisoryOpen} />
     </div>
   );
 }

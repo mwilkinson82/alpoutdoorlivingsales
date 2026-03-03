@@ -33,10 +33,18 @@ export default function Signup() {
     if (error) {
       toast.error(error.message);
     } else {
-      // If there's a session_id from Stripe, pass it to login so it can be linked
-      const loginUrl = sessionId ? `/login?session_id=${encodeURIComponent(sessionId)}` : "/login";
-      toast.success("Check your email to confirm your account");
-      navigate(loginUrl);
+      // Auto-confirm is on, user is logged in immediately
+      if (sessionId) {
+        try {
+          await supabase.functions.invoke("verify-session", {
+            body: { session_id: sessionId },
+          });
+        } catch (err) {
+          console.error("Failed to link purchase:", err);
+        }
+      }
+      toast.success("Welcome aboard! 🎉");
+      navigate("/library");
     }
   };
 

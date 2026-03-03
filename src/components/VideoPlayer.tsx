@@ -70,18 +70,20 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-lg bg-muted" style={{ height: 'min(40vh, 56.25vw)', maxHeight: '360px' }}>
+    <div className="w-full overflow-hidden rounded-lg bg-muted" style={{ maxWidth: '100%' }}>
+      <div className="relative w-full" style={{ paddingBottom: 'min(56.25%, 40vh)' }}>
       {videoId ? (
-        <Stream
-          src={videoId}
-          controls
-          preload="auto"
-          streamRef={streamRef}
-          onTimeUpdate={handleTimeUpdate}
-          height="100%"
-          width="100%"
-          className="absolute inset-0 h-full w-full"
-        />
+        <div className="absolute inset-0 w-full h-full">
+          <Stream
+            src={videoId}
+            controls
+            preload="auto"
+            streamRef={streamRef}
+            onTimeUpdate={handleTimeUpdate}
+            height="100%"
+            width="100%"
+          />
+        </div>
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
           <div className="text-center">
@@ -123,6 +125,7 @@ export function VideoPlayer({
           </button>
         </div>
       )}
+      </div>
     </div>
   );
 }

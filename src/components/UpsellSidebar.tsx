@@ -18,10 +18,10 @@ export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading }: Ups
       <div className="rounded-lg border border-border bg-card p-4">
         <div className="mb-3 flex items-center gap-2">
           <Calendar className="h-4 w-4 text-primary" />
-          <h4 className="font-display text-sm font-semibold text-foreground">1-on-1 Coaching</h4>
+          <h4 className="font-display text-sm font-semibold text-foreground">Book a 1-on-1 with Marshall</h4>
         </div>
         <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
-          Book a private coaching or consulting session for personalized guidance.
+          Book a private coaching or consulting session with Marshall for personalized guidance.
         </p>
         <Button size="sm" className="w-full font-semibold text-xs" onClick={() => setAdvisoryOpen(true)}>
           Book a Session

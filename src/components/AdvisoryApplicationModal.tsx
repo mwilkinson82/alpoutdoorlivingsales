@@ -76,6 +76,11 @@ export function AdvisoryApplicationModal({ open, onOpenChange }: AdvisoryApplica
 
       if (error) throw error;
 
+      // Send email notification (fire-and-forget)
+      supabase.functions.invoke("send-advisory-notification", {
+        body: values,
+      }).catch((err) => console.error("Notification error:", err));
+
       setIsSubmitted(true);
       form.reset();
     } catch (err) {

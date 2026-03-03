@@ -1,35 +1,26 @@
 
 
-## Plan: Sharpen Homepage Messaging for Outdoor Living Contractors
+## Plan: Final Homepage Polish — Bio Rewrite + Testimonial Upgrade
 
-Based on the strategic review, three core changes to `src/pages/Index.tsx`:
+Two targeted changes in `src/pages/Index.tsx`:
 
-### 1. Make Hero & Subheadline Hyper-Specific
-- Reference outdoor kitchens, patios, hardscapes, pools directly in the sub-copy
-- Swap generic "sales system" language for contractor-world specifics like "high-ticket backyard transformations" and "seasonal cash flow swings"
+### 1. Replace Authority Bio (lines 248-259)
+Swap current bio with the provided paste-ready version:
+- "Marshall Wilkinson is a second-generation construction operator..."
+- Short-line structure: "He didn't build his companies by discounting. He built them by controlling the conversation."
+- Anchored to outdoor living contractors and high-ticket backyard projects
+- Remove the softer follow-up paragraph (lines 257-259)
 
-### 2. Rewrite Benefits Cards to Be Contractor-Specific
-Replace generic titles/descriptions with pain-point language:
-- "Close Bigger Deals" → "Turn $80K Patio Bids Into $140K Projects"
-- "Scale Your Revenue" → "End the Feast-or-Famine Cycle"
-- "Eliminate Objections" → "Stop Hearing 'We Need to Think About It'"
-- "Build Unshakable Confidence" → "Stop Competing on Price"
+### 2. Upgrade Testimonials (lines 66-88)
+Replace current testimonial data with the headline-result-first format:
+- **Jake R.** — Lead with "Closed 8 out of 10 patio proposals in my first month." Then context about going from 30% close rate.
+- **Chris D.** — Lead with "Scaled from $800K to $2.1M in one season." Then context about practical system.
+- **Mike T.** — Lead with "Stopped discounting and doubled my average project size." Then context about $35K to $78K jump.
 
-Each description rewritten around specific contractor frustrations (underbidding, line-item negotiations, discounting to win jobs).
+Update the testimonial card rendering (lines 530-531) to split the headline quote from the supporting context — bold headline first, then lighter body text beneath it.
 
-### 3. Add "Why Contractors Struggle" Micro-Story Section
-Insert a new section between the Authority bio and the Course Trailer that educates and builds tension:
-- "You're a craftsman, not a closer"
-- "You undercharge because you think price wins jobs"
-- "You discount instead of reframing value"
-- "You avoid confrontation in negotiations"
+### 3. Testimonial Card Layout Update (lines 520-539)
+Add a `headline` field to each testimonial object and render it as a bold, non-italic line above the supporting quote for visual hierarchy.
 
-### 4. Tighten Authority Bio
-Shorter, punchier sentences. Less explanation, more impact.
-
-### 5. Strengthen Final CTA
-Replace current headline with identity-anchored messaging:
-- "Stop Competing on Price. Start Closing Like a Market Leader."
-
-All changes are in `src/pages/Index.tsx` only — no structural or routing changes needed.
+All changes in `src/pages/Index.tsx` only.
 

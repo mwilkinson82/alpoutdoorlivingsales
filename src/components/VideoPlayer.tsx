@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="w-full rounded-lg bg-muted lg:max-w-[calc(60vh*16/9)]">
+    <div className="w-full rounded-lg bg-muted">
       {videoId ? (
         <Stream
           src={videoId}

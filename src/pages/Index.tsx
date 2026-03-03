@@ -96,7 +96,7 @@ export default function Index() {
           <Link to="/" className="flex items-center gap-3">
             <img src={alpLogo} alt="ALP" className="h-9 w-9" />
             <span className="font-display text-lg font-bold tracking-tight text-foreground">
-              ALP University
+              ALP Sales
             </span>
           </Link>
           <div className="flex items-center gap-3">
@@ -512,11 +512,11 @@ export default function Index() {
           <div className="flex items-center gap-2">
             <img src={alpLogo} alt="ALP" className="h-6 w-6" />
             <span className="font-display text-sm font-semibold text-foreground">
-              ALP University
+              ALP Sales
             </span>
           </div>
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} ALP University. All rights reserved.
+            © {new Date().getFullYear()} ALP Sales. All rights reserved.
           </p>
         </div>
       </footer>

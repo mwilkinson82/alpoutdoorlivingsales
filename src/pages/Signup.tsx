@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,8 +9,12 @@ import { toast } from "sonner";
 import { Eye, EyeOff, UserPlus } from "lucide-react";
 
 export default function Signup() {
+  const [searchParams] = useSearchParams();
+  const prefillEmail = searchParams.get("email") || "";
+  const sessionId = searchParams.get("session_id") || "";
+
   const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(prefillEmail);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -28,8 +33,10 @@ export default function Signup() {
     if (error) {
       toast.error(error.message);
     } else {
+      // If there's a session_id from Stripe, pass it to login so it can be linked
+      const loginUrl = sessionId ? `/login?session_id=${encodeURIComponent(sessionId)}` : "/login";
       toast.success("Check your email to confirm your account");
-      navigate("/login");
+      navigate(loginUrl);
     }
   };
 

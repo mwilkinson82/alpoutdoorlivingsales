@@ -2,7 +2,6 @@ import { useState, useRef, useCallback } from "react";
 import { Stream } from "@cloudflare/stream-react";
 import { Lock, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
 
 interface VideoPlayerProps {
   videoId?: string | null;
@@ -10,7 +9,8 @@ interface VideoPlayerProps {
   freePreviewEndSeconds?: number | null;
   hasPurchased: boolean;
   isLocked: boolean;
-  isLoggedIn: boolean;
+  onCheckout: () => void;
+  checkoutLoading?: boolean;
   onTimeUpdate?: (seconds: number) => void;
 }
 
@@ -20,7 +20,8 @@ export function VideoPlayer({
   freePreviewEndSeconds,
   hasPurchased,
   isLocked,
-  isLoggedIn,
+  onCheckout,
+  checkoutLoading,
   onTimeUpdate,
 }: VideoPlayerProps) {
   const [showPaywall, setShowPaywall] = useState(false);
@@ -56,11 +57,13 @@ export function VideoPlayer({
           <p className="max-w-xs text-center text-sm text-muted-foreground">
             Purchase the course to unlock all lessons
           </p>
-          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
-            <Button className="mt-2 glow-sm font-semibold">
-              Unlock Full Course
-            </Button>
-          </Link>
+          <Button
+            className="mt-2 glow-sm font-semibold"
+            onClick={onCheckout}
+            disabled={checkoutLoading}
+          >
+            {checkoutLoading ? "Loading..." : "Unlock Full Course"}
+          </Button>
         </div>
       </div>
     );
@@ -103,11 +106,14 @@ export function VideoPlayer({
               Get full access to all lessons, resources, and lifetime updates.
             </p>
           </div>
-          <Link to={isLoggedIn ? "/checkout" : "/signup"}>
-            <Button size="lg" className="mt-2 glow-md font-semibold text-base px-8">
-              Get Full Access
-            </Button>
-          </Link>
+          <Button
+            size="lg"
+            className="mt-2 glow-md font-semibold text-base px-8"
+            onClick={onCheckout}
+            disabled={checkoutLoading}
+          >
+            {checkoutLoading ? "Loading..." : "Get Full Access"}
+          </Button>
           <button
             onClick={() => setShowPaywall(false)}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"

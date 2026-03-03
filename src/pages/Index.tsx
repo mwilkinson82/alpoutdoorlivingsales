@@ -17,6 +17,7 @@ import {
 import heroBg from "@/assets/hero-bg.jpg";
 import marshallSpeaking from "@/assets/marshall-speaking.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
+import courseCover from "@/assets/course-cover.jpg";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -386,19 +387,14 @@ export default function Index() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-sm"
           >
-            <div className="aspect-video bg-gradient-to-br from-secondary to-background flex items-center justify-center">
-              <Link
-                to={`/course/${DEMO_COURSE_ID}`}
-                className="flex flex-col items-center gap-4 group"
-              >
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 border border-primary/20 group-hover:bg-primary/20 transition-colors glow-md">
-                  <Play className="h-8 w-8 text-primary" />
+            <Link to={`/course/${DEMO_COURSE_ID}`} className="block aspect-video relative overflow-hidden group">
+              <img src={courseCover} alt="ALP Outdoor Living Sales" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm border border-white/30 group-hover:bg-white/30 transition-colors">
+                  <Play className="h-8 w-8 text-white" />
                 </div>
-                <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
-                  Watch the free preview →
-                </span>
-              </Link>
-            </div>
+              </div>
+            </Link>
             <div className="p-6 sm:p-8">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>

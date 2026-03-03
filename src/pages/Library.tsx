@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { BookOpen, Play, LogOut, UserCircle } from "lucide-react";
+import courseCover from "@/assets/course-cover.jpg";
 
 export default function Library() {
   const { user, signOut } = useAuth();
@@ -139,8 +140,11 @@ export default function Library() {
                     className="group rounded-lg border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:glow-sm"
                   >
                     {/* Cover image */}
-                    <div className="aspect-video bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
-                      <Play className="h-10 w-10 text-primary opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <div className="aspect-video relative overflow-hidden">
+                      <img src={course.cover_image_url || courseCover} alt={course.title} className="h-full w-full object-cover" />
+                      <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                        <Play className="h-10 w-10 text-white opacity-60 group-hover:opacity-100 transition-opacity" />
+                      </div>
                     </div>
                     <div className="p-4">
                       <h3 className="font-display font-semibold text-foreground text-sm">
@@ -180,8 +184,11 @@ export default function Library() {
                   to={`/course/${course.id}`}
                   className="group rounded-lg border border-border bg-card overflow-hidden hover:border-primary/30 transition-all hover:glow-sm"
                 >
-                  <div className="aspect-video bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
-                    <BookOpen className="h-10 w-10 text-muted-foreground opacity-40 group-hover:opacity-70 transition-opacity" />
+                  <div className="aspect-video relative overflow-hidden">
+                    <img src={course.cover_image_url || courseCover} alt={course.title} className="h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                      <BookOpen className="h-10 w-10 text-white opacity-40 group-hover:opacity-70 transition-opacity" />
+                    </div>
                   </div>
                   <div className="p-4">
                     <h3 className="font-display font-semibold text-foreground text-sm">

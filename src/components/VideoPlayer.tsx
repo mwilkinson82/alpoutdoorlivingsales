@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="mx-auto overflow-hidden rounded-lg bg-muted" style={{ width: 'min(100%, calc(55vh * 16 / 9))', aspectRatio: '16/9' }}>
+    <div className="w-full overflow-hidden rounded-lg bg-muted" style={{ maxHeight: '55vh' }}>
       <div className="relative w-full h-full">
       {videoId ? (
         <div className="absolute inset-0 w-full h-full">

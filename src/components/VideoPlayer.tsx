@@ -50,7 +50,7 @@ export function VideoPlayer({
   // Show locked state
   if (isLocked && !hasPurchased) {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
+      <div className="relative aspect-video w-full max-h-[65vh] overflow-hidden rounded-lg bg-muted">
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-background/90 backdrop-blur-sm">
           <Lock className="h-12 w-12 text-muted-foreground" />
           <p className="text-lg font-medium text-foreground">This lesson is locked</p>
@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="relative aspect-video w-full rounded-lg bg-muted">
+    <div className="relative aspect-video w-full max-h-[65vh] rounded-lg bg-muted">
       {videoId ? (
         <Stream
           src={videoId}

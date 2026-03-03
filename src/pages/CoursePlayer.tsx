@@ -285,6 +285,11 @@ export default function CoursePlayer() {
               checkoutLoading={checkoutLoading}
             />
           </div>
+
+          {/* Upsell sidebar (below lesson list on mobile) */}
+          <div className="mt-6 lg:hidden">
+            <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} />
+          </div>
         </div>
 
         {/* Right sidebar — desktop */}

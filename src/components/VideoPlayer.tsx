@@ -70,7 +70,7 @@ export function VideoPlayer({
   }
 
   return (
-    <div className="relative aspect-video w-full max-h-[50vh] rounded-lg bg-muted">
+    <div className="relative w-full rounded-lg bg-muted" style={{ height: 'min(50vh, 56.25vw)' }}>
       {videoId ? (
         <Stream
           src={videoId}
@@ -78,7 +78,6 @@ export function VideoPlayer({
           preload="auto"
           streamRef={streamRef}
           onTimeUpdate={handleTimeUpdate}
-          responsive
           className="absolute inset-0 h-full w-full"
         />
       ) : (

@@ -376,15 +376,7 @@ export default function Index() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-md"
           >
-            <div style={{ position: "relative", paddingTop: "56.25%" }}>
-              <iframe
-                src="https://iframe.cloudflarestream.com/4b5427aae37bacf10f0c31f235869f76"
-                loading="lazy"
-                style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
-                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-                allowFullScreen
-              />
-            </div>
+            <TrailerPlayer />
           </motion.div>
         </div>
       </section>

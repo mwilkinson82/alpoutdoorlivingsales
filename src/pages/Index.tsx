@@ -374,13 +374,15 @@ export default function Index() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-md"
           >
-            <Stream
-              src="4b5427aae37bacf10f0c31f235869f76"
-              controls
-              preload="auto"
-              responsive
-              poster={trailerCover}
-            />
+            <div style={{ position: "relative", paddingTop: "56.25%" }}>
+              <iframe
+                src="https://customer-el0nidl3lmnd0hk0.cloudflarestream.com/4b5427aae37bacf10f0c31f235869f76/iframe?poster=https%3A%2F%2Fcustomer-el0nidl3lmnd0hk0.cloudflarestream.com%2F4b5427aae37bacf10f0c31f235869f76%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D0s"
+                loading="lazy"
+                style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
+                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                allowFullScreen
+              />
+            </div>
           </motion.div>
         </div>
       </section>

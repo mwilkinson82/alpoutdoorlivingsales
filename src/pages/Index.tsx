@@ -376,7 +376,7 @@ export default function Index() {
           >
             <div style={{ position: "relative", paddingTop: "56.25%" }}>
               <iframe
-                src="https://customer-el0nidl3lmnd0hk0.cloudflarestream.com/4b5427aae37bacf10f0c31f235869f76/iframe?poster=https%3A%2F%2Fcustomer-el0nidl3lmnd0hk0.cloudflarestream.com%2F4b5427aae37bacf10f0c31f235869f76%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D0s"
+                src="https://iframe.cloudflarestream.com/4b5427aae37bacf10f0c31f235869f76"
                 loading="lazy"
                 style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"

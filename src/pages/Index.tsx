@@ -19,6 +19,7 @@ import heroBg from "@/assets/hero-bg.jpg";
 import marshallSpeaking from "@/assets/marshall-speaking.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import courseCover from "@/assets/course-cover.jpg";
+import trailerCover from "@/assets/trailer-cover.jpg";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -378,6 +379,7 @@ export default function Index() {
               controls
               preload="auto"
               responsive
+              poster={trailerCover}
             />
           </motion.div>
         </div>

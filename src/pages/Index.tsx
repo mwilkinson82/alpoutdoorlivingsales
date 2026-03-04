@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Stream } from "@cloudflare/stream-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -370,21 +371,14 @@ export default function Index() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-10 aspect-video max-h-[50vh] overflow-hidden rounded-xl border border-border bg-card glow-md"
+            className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-md"
           >
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-secondary to-background">
-              <div className="text-center">
-                <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 border border-primary/20">
-                  <Play className="h-8 w-8 text-primary" />
-                </div>
-                <p className="text-sm font-medium text-foreground">
-                  Coming Soon
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Trailer dropping soon — watch the free preview in the meantime
-                </p>
-              </div>
-            </div>
+            <Stream
+              src="4b5427aae37bacf10f0c31f235869f76"
+              controls
+              preload="auto"
+              responsive
+            />
           </motion.div>
         </div>
       </section>

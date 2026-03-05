@@ -12,6 +12,10 @@ interface CourseResource {
 
 const COURSE_RESOURCES: CourseResource[] = [
   { label: "Course Slide Deck (PDF)", path: "ALP_Outdoor_Living_Sales_-_Deck.pdf" },
+  { label: "5 Ways Contractors Destroy Authority (PDF)", path: "ALP_5_Ways_Contractors_Destroy_Authority_v2.pdf" },
+  { label: "15 Sales Questions (PDF)", path: "ALP_15_Sales_Questions_v2.pdf" },
+  { label: "Deal Making Dominance (PDF)", path: "ALP_Deal_Making_Dominance_v3.pdf" },
+  { label: "Sales Call Field Sheet (PDF)", path: "ALP_Sales_Call_Field_Sheet_v2.pdf" },
 ];
 
 interface UpsellSidebarProps {

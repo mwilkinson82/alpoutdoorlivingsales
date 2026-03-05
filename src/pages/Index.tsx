@@ -839,8 +839,10 @@ export default function Index() {
               Become ALP Certified
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Students who complete this training earn the designation{" "}
-              <span className="text-foreground font-medium">ALP Certified Outdoor Living Sales Professional</span>.
+              Students who complete this training earn the designation:
+            </p>
+            <p className="mx-auto mt-2 text-lg font-bold text-foreground">
+              ALP Certified Outdoor Living Sales Professional
             </p>
             <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
               A professional designation demonstrating mastery of the ALP Decision Ladder sales framework.

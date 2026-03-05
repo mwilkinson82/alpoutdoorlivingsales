@@ -838,15 +838,15 @@ export default function Index() {
             <div className="p-6 sm:p-8 border-t border-primary/20">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-foreground">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
                     ALP Outdoor Living Sales
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Watch the first module free — no account required. See the system before you commit.
                   </p>
                 </div>
-                <Link to={`/course/${DEMO_COURSE_ID}`}>
-                  <Button size="lg" className="shrink-0 gap-2 font-bold glow-md text-base px-6">
+                <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto shrink-0 gap-2 font-bold glow-md text-base px-6">
                     <Play className="h-4 w-4" />
                     Watch Free Preview
                   </Button>

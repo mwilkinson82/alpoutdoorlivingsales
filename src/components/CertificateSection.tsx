@@ -62,7 +62,14 @@ export function CertificateSection({
       });
       toast.success("Your ALP Certification has been generated!");
       if (data?.certificate?.pdf_url) {
-        window.open(data.certificate.pdf_url, "_blank");
+        const link = document.createElement("a");
+        link.href = data.certificate.pdf_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.download = `ALP-Certificate.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       }
     },
     onError: (err: Error) => {

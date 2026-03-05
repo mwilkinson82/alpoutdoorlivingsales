@@ -4,7 +4,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { BookOpen, Play, LogOut, UserCircle } from "lucide-react";
+import { BookOpen, Play, LogOut, UserCircle, ShieldCheck, Award, FileText } from "lucide-react";
+import { useCheckout } from "@/hooks/useCheckout";
 import courseCover from "@/assets/course-cover.jpg";
 
 export default function Library() {

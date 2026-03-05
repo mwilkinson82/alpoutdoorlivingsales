@@ -345,25 +345,25 @@ export default function Index() {
               custom={3}
               className="flex flex-col gap-4 pt-4 sm:flex-row"
             >
+              <Button
+                size="lg"
+                className="gap-2 px-8 text-base font-bold glow-md"
+                onClick={() => startCheckout()}
+                disabled={checkoutLoading}
+              >
+                <DollarSign className="h-4 w-4" />
+                {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+              </Button>
               <Link to={`/course/${DEMO_COURSE_ID}`}>
                 <Button
+                  variant="outline"
                   size="lg"
-                  className="gap-2 px-8 text-base font-bold glow-md"
+                  className="gap-2 px-8 text-base"
                 >
                   <Play className="h-4 w-4" />
                   Watch Free Preview
                 </Button>
               </Link>
-              <a href="#problem" className="group">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="gap-2 text-base text-muted-foreground"
-                >
-                  Learn More
-                  <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </a>
             </motion.div>
 
             {/* Stats */}

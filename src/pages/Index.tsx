@@ -239,6 +239,7 @@ function TrailerPlayer() {
 
 export default function Index() {
   const { user } = useAuth();
+  const { startCheckout, loading: checkoutLoading } = useCheckout();
   const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
 
   return (

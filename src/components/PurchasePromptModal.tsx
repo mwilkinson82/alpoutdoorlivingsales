@@ -54,7 +54,7 @@ export function PurchasePromptModal({ open, onOpenChange }: PurchasePromptModalP
             onClick={() => startCheckout()}
             disabled={loading}
           >
-            {loading ? "Loading…" : "Purchase Course — $497"}
+            {loading ? "Loading…" : "Purchase Course — $297"}
           </Button>
           <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full">
             <Button variant="ghost" size="sm" className="w-full gap-2 text-muted-foreground">

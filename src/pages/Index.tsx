@@ -632,8 +632,11 @@ export default function Index() {
           </motion.div>
 
           {/* Interactive cover carousel */}
-          <div className="mt-12">
-            <div className="flex items-center justify-center gap-4 sm:gap-6 overflow-x-auto pb-4 px-4 snap-x snap-mandatory scrollbar-hide">
+          <div className="mt-12 relative">
+            <div
+              className="flex gap-6 overflow-x-auto pb-6 px-8 snap-x snap-mandatory"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
+            >
               {coverMockups.map((cover, i) => (
                 <motion.div
                   key={cover.alt}
@@ -647,16 +650,19 @@ export default function Index() {
                     <img
                       src={cover.src}
                       alt={cover.alt}
-                      className="h-[220px] sm:h-[260px] lg:h-[300px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
+                      className="h-[260px] sm:h-[300px] lg:h-[340px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
                       loading="lazy"
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[160px]">
+                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[180px]">
                     {cover.alt}
                   </p>
                 </motion.div>
               ))}
             </div>
+            {/* Scroll hint gradients */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent" />
           </div>
         </div>
       </section>

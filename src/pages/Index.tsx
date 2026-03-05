@@ -609,6 +609,59 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
+          3.6. WHAT'S INCLUDED — VISUAL RESOURCE STRIP
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-16 lg:py-20 overflow-hidden">
+        <div className="mx-auto max-w-5xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Included With the Course
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-bold text-foreground lg:text-3xl">
+              Professional Tools You'll Use on Every Job
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+              Scripts, frameworks, and field tools — designed for outdoor living contractors who close high-ticket projects.
+            </p>
+          </motion.div>
+
+          {/* Fanned cover mockups */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mt-12 flex items-center justify-center"
+          >
+            <div className="relative flex items-end justify-center" style={{ height: 320 }}>
+              {coverMockups.map((cover, i) => (
+                <motion.img
+                  key={cover.alt}
+                  src={cover.src}
+                  alt={cover.alt}
+                  className="absolute h-[260px] sm:h-[300px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30"
+                  style={{
+                    transform: `rotate(${cover.rotate}deg) translateX(${(i - 1.5) * 90}px)`,
+                    zIndex: i === 0 ? 4 : 4 - i,
+                  }}
+                  initial={{ opacity: 0, y: 40, rotate: 0 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: cover.rotate }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
           4. COURSE TRAILER
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">

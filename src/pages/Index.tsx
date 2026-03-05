@@ -253,25 +253,26 @@ export default function Index() {
               Sales
             </span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {user ? (
               <Link to="/library">
                 <Button variant="ghost" size="sm" className="gap-2 text-sm">
                   <Library className="h-4 w-4" />
-                  My Library
+                  <span className="hidden sm:inline">My Library</span>
                 </Button>
               </Link>
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant="ghost" size="sm" className="gap-2 text-sm">
+                  <Button variant="ghost" size="sm" className="gap-1.5 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
                     <LogIn className="h-4 w-4" />
-                    Sign In
+                    <span className="hidden xs:inline">Sign In</span>
                   </Button>
                 </Link>
                 <Link to={`/course/${DEMO_COURSE_ID}`}>
-                  <Button size="sm" className="font-semibold text-sm glow-sm">
-                    Watch Free Preview
+                  <Button size="sm" className="font-semibold text-xs sm:text-sm glow-sm px-3 sm:px-4">
+                    <span className="hidden sm:inline">Watch Free Preview</span>
+                    <span className="sm:hidden">Preview</span>
                   </Button>
                 </Link>
               </>
@@ -344,22 +345,22 @@ export default function Index() {
             <motion.div
               variants={fadeUp}
               custom={3}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
+              className="flex flex-col gap-3 pt-4 sm:flex-row sm:gap-4"
             >
               <Button
                 size="lg"
-                className="gap-2 px-8 text-base font-bold glow-md"
+                className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
                 onClick={() => startCheckout()}
                 disabled={checkoutLoading}
               >
                 <DollarSign className="h-4 w-4" />
                 {checkoutLoading ? "Loading…" : "Buy Now — $297"}
               </Button>
-              <Link to={`/course/${DEMO_COURSE_ID}`}>
+              <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="gap-2 px-8 text-base"
+                  className="w-full sm:w-auto gap-2 px-8 text-base"
                 >
                   <Play className="h-4 w-4" />
                   Watch Free Preview
@@ -636,24 +637,24 @@ export default function Index() {
 
           {/* Interactive cover carousel */}
           <div className="mt-12 relative" id="included-carousel">
-            {/* Left arrow */}
+            {/* Left arrow — hidden on small mobile */}
             <button
               onClick={() => {
                 const el = document.getElementById('included-scroll');
                 if (el) el.scrollBy({ left: -280, behavior: 'smooth' });
               }}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
               aria-label="Scroll left"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            {/* Right arrow */}
+            {/* Right arrow — hidden on small mobile */}
             <button
               onClick={() => {
                 const el = document.getElementById('included-scroll');
                 if (el) el.scrollBy({ left: 280, behavior: 'smooth' });
               }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
               aria-label="Scroll right"
             >
               <ChevronRight className="h-5 w-5" />
@@ -661,7 +662,7 @@ export default function Index() {
 
             <div
               id="included-scroll"
-              className="flex gap-6 overflow-x-auto pb-6 px-14 snap-x snap-mandatory"
+              className="flex gap-4 sm:gap-6 overflow-x-auto pb-6 px-4 sm:px-14 snap-x snap-mandatory"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
               {coverMockups.map((cover, i) => (
@@ -677,19 +678,19 @@ export default function Index() {
                     <img
                       src={cover.src}
                       alt={cover.alt}
-                      className="h-[260px] sm:h-[300px] lg:h-[340px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
+                      className="h-[220px] sm:h-[300px] lg:h-[340px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
                       loading="lazy"
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[180px]">
+                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[160px] sm:max-w-[180px]">
                     {cover.alt}
                   </p>
                 </motion.div>
               ))}
             </div>
             {/* Scroll hint gradients */}
-            <div className="pointer-events-none absolute inset-y-0 left-10 w-8 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-10 w-8 bg-gradient-to-l from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 sm:left-10 w-6 sm:w-8 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 sm:right-10 w-6 sm:w-8 bg-gradient-to-l from-background to-transparent" />
 
             {/* Swipe hint */}
             <p className="text-center text-xs text-muted-foreground/60 mt-1 flex items-center justify-center gap-1.5">
@@ -837,15 +838,15 @@ export default function Index() {
             <div className="p-6 sm:p-8 border-t border-primary/20">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-foreground">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
                     ALP Outdoor Living Sales
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Watch the first module free — no account required. See the system before you commit.
                   </p>
                 </div>
-                <Link to={`/course/${DEMO_COURSE_ID}`}>
-                  <Button size="lg" className="shrink-0 gap-2 font-bold glow-md text-base px-6">
+                <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto shrink-0 gap-2 font-bold glow-md text-base px-6">
                     <Play className="h-4 w-4" />
                     Watch Free Preview
                   </Button>
@@ -1154,21 +1155,21 @@ export default function Index() {
             Watch the first lesson free.
           </p>
 
-          <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
             <Button
               size="lg"
-              className="gap-2 px-8 text-base font-bold glow-md"
+              className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
               onClick={() => startCheckout()}
               disabled={checkoutLoading}
             >
               <DollarSign className="h-4 w-4" />
               {checkoutLoading ? "Loading…" : "Buy Now — $297"}
             </Button>
-            <Link to={`/course/${DEMO_COURSE_ID}`}>
+            <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 px-8 text-base"
+                className="w-full sm:w-auto gap-2 px-8 text-base"
               >
                 <Play className="h-4 w-4" />
                 Watch Free Preview

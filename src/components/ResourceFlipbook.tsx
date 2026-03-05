@@ -1,19 +1,30 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 
 interface ResourceFlipbookProps {
   pages: string[];
   alt: string;
+  /** If set, show a lock overlay on the last visible page and call onPurchasePrompt when user tries to go further */
+  gatedAfter?: number;
+  onPurchasePrompt?: () => void;
 }
 
-export function ResourceFlipbook({ pages, alt }: ResourceFlipbookProps) {
+export function ResourceFlipbook({ pages, alt, gatedAfter, onPurchasePrompt }: ResourceFlipbookProps) {
   const [currentPage, setCurrentPage] = useState(0);
   const [direction, setDirection] = useState(0);
 
+  const isGated = gatedAfter !== undefined;
+  const isLastPage = currentPage === pages.length - 1;
+
   const paginate = (newDirection: number) => {
     const next = currentPage + newDirection;
-    if (next < 0 || next >= pages.length) return;
+    if (next < 0) return;
+    // If trying to go past last page and gated, trigger purchase prompt
+    if (next >= pages.length) {
+      if (isGated && onPurchasePrompt) onPurchasePrompt();
+      return;
+    }
     setDirection(newDirection);
     setCurrentPage(next);
   };
@@ -53,6 +64,19 @@ export function ResourceFlipbook({ pages, alt }: ResourceFlipbookProps) {
               loading="lazy"
             />
           </AnimatePresence>
+
+          {/* Frosted lock overlay on last page when gated */}
+          {isGated && isLastPage && (
+            <div className="absolute inset-0 bg-background/60 backdrop-blur-[6px] flex flex-col items-center justify-center gap-3 z-10">
+              <div className="h-10 w-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center">
+                <Lock className="h-4.5 w-4.5 text-primary" />
+              </div>
+              <p className="text-sm font-semibold text-foreground">Purchase to unlock</p>
+              <p className="text-xs text-muted-foreground max-w-[180px] text-center leading-relaxed">
+                Get the full resource with your course purchase
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Navigation arrows — visible on hover */}
@@ -61,15 +85,15 @@ export function ResourceFlipbook({ pages, alt }: ResourceFlipbookProps) {
             <button
               onClick={(e) => { e.stopPropagation(); paginate(-1); }}
               disabled={currentPage === 0}
-              className="absolute left-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-0 hover:bg-background"
+              className="absolute left-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-0 hover:bg-background z-20"
               aria-label="Previous page"
             >
               <ChevronLeft className="h-3.5 w-3.5 text-foreground" />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); paginate(1); }}
-              disabled={currentPage === pages.length - 1}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-0 hover:bg-background"
+              disabled={false}
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-background z-20"
               aria-label="Next page"
             >
               <ChevronRight className="h-3.5 w-3.5 text-foreground" />

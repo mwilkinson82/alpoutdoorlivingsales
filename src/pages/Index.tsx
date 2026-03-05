@@ -344,22 +344,22 @@ export default function Index() {
             <motion.div
               variants={fadeUp}
               custom={3}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
+              className="flex flex-col gap-3 pt-4 sm:flex-row sm:gap-4"
             >
               <Button
                 size="lg"
-                className="gap-2 px-8 text-base font-bold glow-md"
+                className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
                 onClick={() => startCheckout()}
                 disabled={checkoutLoading}
               >
                 <DollarSign className="h-4 w-4" />
                 {checkoutLoading ? "Loading…" : "Buy Now — $297"}
               </Button>
-              <Link to={`/course/${DEMO_COURSE_ID}`}>
+              <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="gap-2 px-8 text-base"
+                  className="w-full sm:w-auto gap-2 px-8 text-base"
                 >
                   <Play className="h-4 w-4" />
                   Watch Free Preview

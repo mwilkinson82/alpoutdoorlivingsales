@@ -7,6 +7,7 @@ import { VideoPlayer } from "@/components/VideoPlayer";
 import { LessonList } from "@/components/LessonList";
 import { useCheckout } from "@/hooks/useCheckout";
 import { UpsellSidebar } from "@/components/UpsellSidebar";
+import { CertificateSection } from "@/components/CertificateSection";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
@@ -74,6 +75,20 @@ export default function CoursePlayer() {
   });
 
   const hasPurchased = !!purchase;
+
+  // Fetch profile for default certificate name
+  const { data: profile } = useQuery({
+    queryKey: ["profile", user?.id],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("full_name")
+        .eq("user_id", user!.id)
+        .single();
+      return data;
+    },
+    enabled: !!user,
+  });
 
   // Fetch progress
   const { data: progressData = [] } = useQuery({
@@ -290,6 +305,18 @@ export default function CoursePlayer() {
           <div className="mt-6 lg:hidden">
             <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
           </div>
+          {/* Certificate (mobile) */}
+          {user && hasPurchased && courseId && (
+            <div className="mt-6 lg:hidden">
+              <CertificateSection
+                courseId={courseId}
+                userId={user.id}
+                overallProgress={overallProgress}
+                totalLessons={lessons.length}
+                defaultName={profile?.full_name || ""}
+              />
+            </div>
+          )}
         </div>
 
         {/* Right sidebar — desktop */}
@@ -309,6 +336,17 @@ export default function CoursePlayer() {
             <div className="border-t border-border pt-4">
               <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
             </div>
+            {user && hasPurchased && courseId && (
+              <div className="border-t border-border pt-4 mt-4">
+                <CertificateSection
+                  courseId={courseId}
+                  userId={user.id}
+                  overallProgress={overallProgress}
+                  totalLessons={lessons.length}
+                  defaultName={profile?.full_name || ""}
+                />
+              </div>
+            )}
           </div>
         </aside>
 
@@ -334,6 +372,17 @@ export default function CoursePlayer() {
               <div className="border-t border-border pt-4">
                 <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
               </div>
+              {user && hasPurchased && courseId && (
+                <div className="border-t border-border pt-4 mt-4">
+                  <CertificateSection
+                    courseId={courseId}
+                    userId={user.id}
+                    overallProgress={overallProgress}
+                    totalLessons={lessons.length}
+                    defaultName={profile?.full_name || ""}
+                  />
+                </div>
+              )}
             </aside>
           </div>
         )}

@@ -29,6 +29,15 @@ import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import courseCover from "@/assets/course-cover.jpg";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
 import certificateMockup from "@/assets/certificate-mockup.png";
+import { ResourceFlipbook } from "@/components/ResourceFlipbook";
+
+import dealMakingP1 from "@/assets/resources/deal-making-p1.jpg";
+import dealMakingP2 from "@/assets/resources/deal-making-p2.jpg";
+import questionsP1 from "@/assets/resources/15-questions-p1.jpg";
+import questionsP2 from "@/assets/resources/15-questions-p2.jpg";
+import waysP1 from "@/assets/resources/5-ways-p1.jpg";
+import waysP2 from "@/assets/resources/5-ways-p2.jpg";
+import fieldSheetP1 from "@/assets/resources/field-sheet-p1.jpg";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 

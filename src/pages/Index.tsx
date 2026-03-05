@@ -1154,26 +1154,25 @@ export default function Index() {
           </p>
 
           <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Button
+              size="lg"
+              className="gap-2 px-8 text-base font-bold glow-md"
+              onClick={() => startCheckout()}
+              disabled={checkoutLoading}
+            >
+              <DollarSign className="h-4 w-4" />
+              {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+            </Button>
             <Link to={`/course/${DEMO_COURSE_ID}`}>
               <Button
+                variant="outline"
                 size="lg"
-                className="gap-2 px-8 text-base font-bold glow-md"
+                className="gap-2 px-8 text-base"
               >
                 <Play className="h-4 w-4" />
                 Watch Free Preview
               </Button>
             </Link>
-            {!user && (
-              <Link to="/signup">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="gap-2 text-base"
-                >
-                  Create Free Account
-                </Button>
-              </Link>
-            )}
           </div>
         </motion.div>
       </section>

@@ -15,7 +15,6 @@ export function ResourceFlipbook({ pages, alt, gatedAfter, onPurchasePrompt }: R
   const [direction, setDirection] = useState(0);
 
   const isGated = gatedAfter !== undefined;
-  const isLastPage = currentPage === pages.length - 1;
 
   const paginate = (newDirection: number) => {
     const next = currentPage + newDirection;

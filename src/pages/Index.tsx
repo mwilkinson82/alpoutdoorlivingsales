@@ -142,28 +142,28 @@ const toolkitCards = [
     title: "Deal Making Dominance",
     subtitle: "High-Ticket Sales Scripts & Decision Control Word Tracks",
     description: "The professional operating manual for controlling high-ticket contractor sales conversations.",
-    pages: [dealMakingP1, dealMakingP2, dealMakingP3],
+    pages: [coverDealMaking, dealMakingP1, dealMakingP2, dealMakingP3],
   },
   {
     tag: "The Diagnostic",
     title: "15 High-Ticket Sales Questions",
     subtitle: "The Professional Discovery Framework",
     description: "Uncover the real motivations behind backyard transformation projects.",
-    pages: [questionsP1, questionsP2, questionsP3],
+    pages: [cover15Questions, questionsP1, questionsP2, questionsP3],
   },
   {
     tag: "The Mindset",
     title: "5 Ways Contractors Destroy Authority",
     subtitle: "Authority Protection Guide",
     description: "The most common behaviors that cause homeowners to lose confidence in a contractor.",
-    pages: [waysP1, waysP2, waysP3],
+    pages: [cover5Ways, waysP1, waysP2, waysP3],
   },
   {
     tag: "The Field Tool",
     title: "Sales Call Field Sheet",
     subtitle: "Discovery & Decision Control Worksheet",
     description: "The on-site diagnostic sheet for structuring every sales conversation.",
-    pages: [fieldSheetP1],
+    pages: [coverFieldSheet, fieldSheetP1],
   },
 ];
 

@@ -106,7 +106,7 @@ const benefits = [
     icon: Target,
     title: "Stop Hearing 'We Need to Think About It'",
     description:
-      "Handle every objection — from 'your price is too high' to 'we're getting other bids' — with frameworks that close on the spot.",
+      "Learn how to stabilize the decision before objections appear — so homeowners move forward instead of delaying.",
   },
   {
     icon: Shield,
@@ -309,11 +309,19 @@ export default function Index() {
               custom={2}
               className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
             >
-              The sales system built for outdoor living contractors who want to{" "}
+              The high-ticket sales system for outdoor living contractors who want to{" "}
               <span className="font-semibold text-foreground">
-                control the sequence of decisions
+                control the decisions
               </span>{" "}
-              that lead homeowners to say yes to patios, pools, outdoor kitchens, and backyard transformations.
+              that lead homeowners to say yes.
+            </motion.p>
+
+            <motion.p
+              variants={fadeUp}
+              custom={2.5}
+              className="max-w-xl text-base leading-relaxed text-muted-foreground"
+            >
+              Close larger patio, pool, and backyard projects without discounting, chasing, or losing authority.
             </motion.p>
 
             <motion.div
@@ -414,11 +422,13 @@ export default function Index() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="mt-12 text-center"
           >
-            <p className="text-lg font-medium text-foreground">
-              Sales is not persuasion.{" "}
+            <p className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+              Sales is not persuasion.
+            </p>
+            <p className="font-display text-2xl font-bold sm:text-3xl mt-2">
               <span className="text-gradient">Sales is the control of the next decision.</span>
             </p>
-            <p className="mt-3 text-muted-foreground">
+            <p className="mt-4 text-muted-foreground text-sm">
               That's what the ALP Decision Ladder teaches.
             </p>
           </motion.div>
@@ -447,6 +457,17 @@ export default function Index() {
               Every high-ticket homeowner decision follows a sequence. When one step becomes unstable, objections appear.
             </p>
           </motion.div>
+
+          {/* Ladder Priming */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15, duration: 0.5 }}
+            className="mt-10 text-center text-muted-foreground leading-relaxed max-w-2xl mx-auto"
+          >
+            Every homeowner decision follows a predictable psychological sequence. When one step becomes unstable, objections appear.
+          </motion.p>
 
           {/* Ladder Visual */}
           <motion.div
@@ -534,7 +555,7 @@ export default function Index() {
             {/* What contractors usually do */}
             <div className="rounded-xl border border-border bg-card p-6">
               <h3 className="font-display text-base font-bold text-muted-foreground mb-4">
-                What Contractors Usually Do
+                Typical Contractor Sales Process
               </h3>
               <ul className="space-y-3">
                 {[
@@ -553,7 +574,7 @@ export default function Index() {
             {/* What ALP contractors do */}
             <div className="rounded-xl border border-primary/30 bg-card p-6 glow-sm">
               <h3 className="font-display text-base font-bold text-primary mb-4">
-                What ALP Contractors Do
+                The ALP Sales Method
               </h3>
               <ul className="space-y-3">
                 {[
@@ -741,15 +762,13 @@ export default function Index() {
             className="text-center"
           >
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              The ALP Sales Toolkit
+              Included Resources
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-              Professional Field Tools Inside This Course
+              The ALP Sales Toolkit
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              Every student receives the exact frameworks, scripts, and diagnostic tools used in high-ticket outdoor living sales. These are not generic worksheets — they are{" "}
-              <span className="text-foreground font-medium">field-tested sales systems</span>{" "}
-              designed to stabilize decisions, uncover homeowner motivation, and close projects with authority.
+              The exact frameworks, scripts, and diagnostic tools used to close high-ticket outdoor living projects.
             </p>
           </motion.div>
 
@@ -821,6 +840,9 @@ export default function Index() {
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
               Students who complete this training earn the designation{" "}
               <span className="text-foreground font-medium">ALP Certified Outdoor Living Sales Professional</span>.
+            </p>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
+              A professional designation demonstrating mastery of the ALP Decision Ladder sales framework.
             </p>
           </motion.div>
 
@@ -901,7 +923,7 @@ export default function Index() {
               <span className="text-foreground font-medium">$2.5 billion in projects and settlements</span>{" "}
               throughout his career.
             </p>
-            <p className="mx-auto mt-4 max-w-2xl text-foreground font-medium leading-relaxed">
+            <p className="mx-auto mt-6 max-w-2xl font-display text-xl font-bold text-foreground leading-relaxed sm:text-2xl">
               He didn't build his companies by discounting.<br />
               He built them by controlling the conversation.
             </p>
@@ -994,23 +1016,43 @@ export default function Index() {
           className="relative z-10 mx-auto max-w-2xl px-4 text-center"
         >
           <h2 className="font-display text-3xl font-bold text-foreground lg:text-5xl">
-            Stop Competing on Price.
+            Ready to Control
             <br />
-            <span className="text-gradient">Start Closing Like a Market Leader.</span>
+            <span className="text-gradient">the Deal?</span>
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">
-            Hundreds of outdoor living contractors have used ALP to stop
-            underbidding, eliminate objections, and build businesses their
-            competitors envy.
+            Stop hoping homeowners say yes. Learn how to control the decisions that lead to commitment.
           </p>
-          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
+            Deal Making Dominance teaches the structured system behind high-ticket outdoor living sales.
+          </p>
+
+          <ul className="mt-8 inline-flex flex-col gap-2.5 text-left">
+            {[
+              "Diagnose the real problem",
+              "Anchor investment conversations",
+              "Stabilize homeowner decisions",
+              "Close premium backyard projects with authority",
+            ].map((item) => (
+              <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+                <Check className="h-4 w-4 text-primary shrink-0" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 text-sm text-muted-foreground">
+            Watch the first lesson free.
+          </p>
+
+          <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link to={`/course/${DEMO_COURSE_ID}`}>
               <Button
                 size="lg"
                 className="gap-2 px-8 text-base font-bold glow-md"
               >
                 <Play className="h-4 w-4" />
-                Start Free Preview
+                Watch Free Preview
               </Button>
             </Link>
             {!user && (

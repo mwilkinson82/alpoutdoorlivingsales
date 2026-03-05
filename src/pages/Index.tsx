@@ -850,7 +850,12 @@ export default function Index() {
                 className="rounded-xl border border-border bg-card p-5 flex flex-col"
               >
                 <div className="mb-4">
-                  <ResourceFlipbook pages={card.pages} alt={card.title} />
+                  <ResourceFlipbook
+                    pages={card.pages}
+                    alt={card.title}
+                    gatedAfter={card.pages.length > 1 ? card.pages.length - 1 : undefined}
+                    onPurchasePrompt={() => setPurchaseModalOpen(true)}
+                  />
                 </div>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">
                   {card.tag}

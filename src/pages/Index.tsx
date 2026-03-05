@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Stream } from "@cloudflare/stream-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -15,12 +14,19 @@ import {
   ChevronRight,
   Star,
   Mountain,
+  Award,
+  FileText,
+  BookOpen,
+  Search,
+  Ghost,
+  ArrowUp,
+  Check,
+  X,
 } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import marshallSpeaking from "@/assets/marshall-speaking.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import courseCover from "@/assets/course-cover.jpg";
-import trailerCover from "@/assets/trailer-cover.jpg";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
@@ -38,6 +44,49 @@ const stats = [
   { value: "$2.5B+", label: "In Construction Sales" },
   { value: "1,000+", label: "Contractors Trained" },
   { value: "20+", label: "Years in the Industry" },
+];
+
+const dealKillers = [
+  {
+    number: "01",
+    title: "No Authority",
+    description:
+      "The contractor allows the homeowner to control the meeting. Instead of leading the consultation, they react to questions and jump between topics. Authority disappears immediately.",
+  },
+  {
+    number: "02",
+    title: "Weak Discovery",
+    description:
+      "The contractor asks about features instead of diagnosing the real problems behind the project. Without pain, the project remains optional.",
+  },
+  {
+    number: "03",
+    title: "Price Without Context",
+    description:
+      "The contractor presents a number before the homeowner understands the financial landscape. Price shock becomes inevitable.",
+  },
+  {
+    number: "04",
+    title: "Negotiating Execution",
+    description:
+      "When the homeowner pushes back on price, the contractor starts discounting. Margins collapse and authority disappears.",
+  },
+  {
+    number: "05",
+    title: "Disappearing After The Proposal",
+    description:
+      "The contractor sends the proposal and waits for a response. During that silence, uncertainty grows and competitors enter the conversation.",
+  },
+];
+
+const ladderSteps = [
+  { title: "Commitment", description: "The homeowner decides to move forward." },
+  { title: "Execution Confidence", description: "They believe you can deliver the project." },
+  { title: "Investment Alignment", description: "The investment matches the expected outcome." },
+  { title: "Vision", description: "They can clearly see the finished transformation." },
+  { title: "Pain Identification", description: "They understand the problem must be solved." },
+  { title: "Problem Clarity", description: "They recognize what is not working in the space." },
+  { title: "Authority", description: "They trust you as the professional advisor." },
 ];
 
 const benefits = [
@@ -64,6 +113,51 @@ const benefits = [
     title: "Stop Competing on Price",
     description:
       "You're not the cheapest. Stop acting like it. Position yourself as the authority so homeowners choose you before they even hear your number.",
+  },
+];
+
+const toolkitCards = [
+  {
+    tag: "The System",
+    title: "Deal Making Dominance",
+    subtitle: "High-Ticket Sales Scripts & Decision Control Word Tracks",
+    description: "The professional operating manual for controlling high-ticket contractor sales conversations.",
+    bullets: [
+      "The ALP Decision Ladder framework",
+      "Walkthrough control scripts",
+      "Pain discovery word tracks",
+      "Investment tier anchoring scripts",
+      "Budget shock response strategies",
+      "Scope reduction negotiation control",
+      "Objection decision scripts",
+      "The Gap Authority follow-up strategy",
+    ],
+  },
+  {
+    tag: "The Diagnostic",
+    title: "15 High-Ticket Sales Questions",
+    subtitle: "The Professional Discovery Framework",
+    description: "Uncover the real motivations behind backyard transformation projects.",
+    bullets: [
+      "Functional frustrations with the space",
+      "Social pain when hosting guests",
+      "Emotional drivers behind the project",
+      "Urgency that moves homeowners to act",
+      "The real problem the project must solve",
+    ],
+  },
+  {
+    tag: "The Mindset",
+    title: "5 Ways Contractors Destroy Authority",
+    subtitle: "Authority Protection Guide",
+    description: "The most common behaviors that cause homeowners to lose confidence in a contractor.",
+    bullets: [
+      "Losing control of the meeting structure",
+      "Answering questions too early",
+      "Discussing price without context",
+      "Negotiating execution standards",
+      "Disappearing after the proposal",
+    ],
   },
 ];
 
@@ -169,9 +263,10 @@ export default function Index() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* ══════════════════════════════════════════════
+          1. HERO
+      ══════════════════════════════════════════════ */}
       <section className="relative flex min-h-screen items-center pt-16">
-        {/* Background — Marshall speaking photo */}
         <div className="absolute inset-0">
           <img
             src={marshallSpeaking}
@@ -189,10 +284,10 @@ export default function Index() {
             animate="visible"
             className="max-w-2xl space-y-6"
           >
-            <motion.div variants={fadeUp} custom={0}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+            <motion.div variants={fadeUp} custom={0} className="flex flex-col gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary w-fit">
                 <Mountain className="h-3.5 w-3.5" />
-                Altitude · Logic · Pressure
+                An ALP Training
               </span>
             </motion.div>
 
@@ -201,9 +296,9 @@ export default function Index() {
               custom={1}
               className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
             >
-              Outdoor Living Contractors:
+              Deal Making
               <br />
-              <span className="text-gradient">Close Bigger Deals</span>
+              <span className="text-gradient">Dominance</span>
             </motion.h1>
 
             <motion.p
@@ -211,14 +306,11 @@ export default function Index() {
               custom={2}
               className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
             >
-              The sales system built for contractors selling outdoor kitchens,
-              patios, pools, and high-ticket backyard transformations — by
-              someone who's closed over{" "}
+              The high-ticket sales system that teaches contractors how to{" "}
               <span className="font-semibold text-foreground">
-                $2.5 billion in deals
-              </span>
-              . Stop underbidding, stop losing to cheaper competitors, and start
-              closing at the prices your craftsmanship deserves.
+                control the sequence of decisions
+              </span>{" "}
+              that lead homeowners to say yes.
             </motion.p>
 
             <motion.div
@@ -235,7 +327,7 @@ export default function Index() {
                   Watch Free Preview
                 </Button>
               </Link>
-              <a href="#about" className="group">
+              <a href="#problem" className="group">
                 <Button
                   variant="ghost"
                   size="lg"
@@ -268,47 +360,11 @@ export default function Index() {
         </div>
       </section>
 
-      {/* About / Authority Section */}
-      <section id="about" className="relative border-t border-border/30 py-20 lg:py-28">
-        <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              Your Instructor
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-              Marshall Wilkinson
-            </h2>
-            <p className="mt-2 text-sm font-medium text-primary">
-              Founder of ALP · $2.5B in Construction Sales
-            </p>
-            <p className="mx-auto mt-5 max-w-2xl text-muted-foreground leading-relaxed">
-              Marshall Wilkinson is a second-generation construction operator who has overseen more than{" "}
-              <span className="text-foreground font-medium">$2.5 billion in projects and settlements</span>{" "}
-              throughout his career.
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-foreground font-medium leading-relaxed">
-              He didn't build his companies by discounting.<br />
-              He built them by controlling the conversation.
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              After decades inside high-stakes construction negotiations, Marshall created the ALP system to teach outdoor living contractors how to close high-ticket backyard projects — without competing on price.
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
-              No gimmicks. No scripts that feel fake.<br />
-              Just a structured, repeatable sales process designed for contractors who want to win bigger jobs and lead their market.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Why Contractors Struggle Section */}
-      <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+      {/* ══════════════════════════════════════════════
+          2. WHY CONTRACTORS LOSE DEALS
+      ══════════════════════════════════════════════ */}
+      <section id="problem" className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-5xl px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -320,42 +376,21 @@ export default function Index() {
               The Real Problem
             </span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-              Why Great Contractors Lose Deals
+              Why Most Contractors Lose Deals
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              You build world-class outdoor spaces. But building and selling are two different skills.
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              It's usually not the price. It's the process. Most contractors arrive, answer questions, quote a number, and hope the homeowner says yes. There is no structure. No process. No control over the decisions the homeowner must make before committing.
             </p>
           </motion.div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {[
-              {
-                number: "01",
-                title: "You're a craftsman, not a closer",
-                description: "You got into this business because you love the work — not because you love selling. So every sales call feels like a fight you didn't train for.",
-              },
-              {
-                number: "02",
-                title: "You undercharge because you think price wins jobs",
-                description: "You shave margins on outdoor kitchens and patios because you're afraid of losing the bid. Meanwhile, worse contractors charge more and stay booked.",
-              },
-              {
-                number: "03",
-                title: "You discount instead of reframing value",
-                description: "When a homeowner pushes back on a $120K backyard transformation, you drop the price instead of showing them why it's worth every dollar.",
-              },
-              {
-                number: "04",
-                title: "You avoid confrontation in negotiations",
-                description: "You let clients control the conversation, negotiate line items, and 'think about it' — because you'd rather keep the peace than close the deal.",
-              },
-            ].map((item, i) => (
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {dealKillers.map((item, i) => (
               <motion.div
                 key={item.number}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
                 className="rounded-xl border border-border bg-card p-6"
               >
                 <span className="font-display text-2xl font-bold text-primary/30">{item.number}</span>
@@ -369,21 +404,176 @@ export default function Index() {
             ))}
           </div>
 
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.5 }}
-            className="mt-10 text-center text-lg font-medium text-foreground"
+            className="mt-12 text-center"
           >
-            ALP fixes all of it.{" "}
-            <span className="text-muted-foreground">Not with theory — with a system.</span>
-          </motion.p>
+            <p className="text-lg font-medium text-foreground">
+              Sales is not persuasion.{" "}
+              <span className="text-gradient">Sales is the control of the next decision.</span>
+            </p>
+            <p className="mt-3 text-muted-foreground">
+              That's what the ALP Decision Ladder teaches.
+            </p>
+          </motion.div>
         </div>
       </section>
 
-      {/* Course Trailer Section */}
-      <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
+      {/* ══════════════════════════════════════════════
+          3. ALP DECISION LADDER
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              The Framework
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              The ALP Decision Ladder™
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              Every high-ticket homeowner decision follows a sequence. When one step becomes unstable, objections appear.
+            </p>
+          </motion.div>
+
+          {/* Ladder Visual */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mt-14 relative"
+          >
+            <div className="space-y-0">
+              {ladderSteps.map((step, i) => (
+                <motion.div
+                  key={step.title}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.1, duration: 0.4 }}
+                  className="relative flex items-stretch"
+                >
+                  {/* Gold line + dot */}
+                  <div className="flex flex-col items-center mr-5 sm:mr-8">
+                    <div className="w-3 h-3 rounded-full bg-primary border-2 border-primary shadow-[0_0_12px_hsl(38_92%_60%/0.4)] shrink-0 mt-6" />
+                    {i < ladderSteps.length - 1 && (
+                      <div className="w-0.5 flex-1 bg-gradient-to-b from-primary/60 to-primary/20" />
+                    )}
+                  </div>
+                  {/* Content */}
+                  <div className={`pb-6 ${i === 0 ? "pt-4" : "pt-2"}`}>
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-xs font-bold uppercase tracking-widest text-primary/50">
+                        {String(ladderSteps.length - i).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground pl-8 sm:pl-9">
+                      {step.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Arrow indicator */}
+            <div className="absolute left-[5px] top-0 -translate-y-2">
+              <ArrowUp className="h-5 w-5 text-primary" />
+            </div>
+          </motion.div>
+
+          {/* Copy under ladder */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="mt-14 max-w-2xl mx-auto space-y-4"
+          >
+            <p className="text-foreground font-medium leading-relaxed">
+              High-ticket sales rarely fail because of price.
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              They fail because a decision earlier in the process was never stabilized. A homeowner who objects to price usually never experienced proper investment alignment. A homeowner who wants more bids usually never felt enough authority.
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              The ALP Sales Method teaches contractors how to stabilize every step in this sequence, so the{" "}
+              <span className="text-foreground font-medium">final commitment becomes the natural conclusion</span>.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          3.5. COMPARISON BLOCK
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 bg-card/50 py-16 lg:py-20">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid gap-6 md:grid-cols-2"
+          >
+            {/* What contractors usually do */}
+            <div className="rounded-xl border border-border bg-card p-6">
+              <h3 className="font-display text-base font-bold text-muted-foreground mb-4">
+                What Contractors Usually Do
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  "Show up",
+                  "Answer questions",
+                  "Quote a number",
+                  "Hope for a yes",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <X className="h-4 w-4 text-destructive/60 shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {/* What ALP contractors do */}
+            <div className="rounded-xl border border-primary/30 bg-card p-6 glow-sm">
+              <h3 className="font-display text-base font-bold text-primary mb-4">
+                What ALP Contractors Do
+              </h3>
+              <ul className="space-y-3">
+                {[
+                  "Control the meeting structure",
+                  "Diagnose the real problem",
+                  "Anchor the investment window",
+                  "Stabilize every decision in the ladder",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          4. COURSE TRAILER
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -415,7 +605,9 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Benefits Section */}
+      {/* ══════════════════════════════════════════════
+          5. BENEFITS / WHAT YOU'LL GAIN
+      ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
           <motion.div
@@ -463,7 +655,9 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Featured Course */}
+      {/* ══════════════════════════════════════════════
+          6. FEATURED COURSE
+      ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
           <motion.div
@@ -524,8 +718,198 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* ══════════════════════════════════════════════
+          7. ALP SALES TOOLKIT
+      ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              The ALP Sales Toolkit
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Professional Field Tools Inside This Course
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              Every student receives the exact frameworks, scripts, and diagnostic tools used in high-ticket outdoor living sales. These are not generic worksheets — they are{" "}
+              <span className="text-foreground font-medium">field-tested sales systems</span>{" "}
+              designed to stabilize decisions, uncover homeowner motivation, and close projects with authority.
+            </p>
+          </motion.div>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {toolkitCards.map((card, i) => (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12, duration: 0.5 }}
+                className="rounded-xl border border-border bg-card p-6 flex flex-col"
+              >
+                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-4">
+                  {card.tag}
+                </span>
+                <h3 className="font-display text-lg font-bold text-foreground">
+                  {card.title}
+                </h3>
+                <p className="text-xs font-semibold text-primary/70 mt-1">
+                  {card.subtitle}
+                </p>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  {card.description}
+                </p>
+                <ul className="mt-4 space-y-2 flex-1">
+                  {card.bullets.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2 text-sm text-muted-foreground">
+                      <Check className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            className="mt-10 text-center text-sm text-muted-foreground max-w-2xl mx-auto"
+          >
+            These three resources form the foundation of the{" "}
+            <span className="text-foreground font-medium">ALP Sales Method</span> — a structured system for controlling decisions and closing high-ticket contractor deals.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          8. ALP CERTIFICATION
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Professional Designation
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Become ALP Certified
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Students who complete this training earn the designation{" "}
+              <span className="text-foreground font-medium">ALP Certified Outdoor Living Sales Professional</span>.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="mt-14 flex flex-col items-center gap-12 md:flex-row md:items-start"
+          >
+            {/* Badge */}
+            <div className="shrink-0">
+              <div className="relative w-52 h-52 rounded-full border-2 border-primary/40 flex items-center justify-center bg-card glow-md">
+                <div className="text-center px-4">
+                  <Award className="h-8 w-8 text-primary mx-auto mb-2" />
+                  <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+                    ALP Certified
+                  </p>
+                  <p className="font-display text-sm font-bold text-foreground leading-tight mt-1">
+                    Outdoor Living
+                  </p>
+                  <p className="font-display text-sm font-bold text-foreground leading-tight">
+                    Sales Professional
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="flex-1">
+              <p className="text-muted-foreground leading-relaxed">
+                The ALP certification demonstrates that you understand how to conduct a professional outdoor living sales consultation using the ALP Decision Ladder™ framework.
+              </p>
+              <p className="mt-4 text-sm font-semibold text-foreground">
+                Certified students are trained to:
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {[
+                  "Control the structure of the sales meeting",
+                  "Diagnose homeowner pain points",
+                  "Anchor investment conversations",
+                  "Stabilize decisions throughout the process",
+                  "Close high-ticket outdoor living projects with authority",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
+                    <Check className="h-4 w-4 text-primary shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          9. ABOUT / AUTHORITY
+      ══════════════════════════════════════════════ */}
+      <section id="about" className="relative border-t border-border/30 bg-card/50 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Your Instructor
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Marshall Wilkinson
+            </h2>
+            <p className="mt-2 text-sm font-medium text-primary">
+              Founder of ALP · $2.5B in Construction Sales
+            </p>
+            <p className="mx-auto mt-5 max-w-2xl text-muted-foreground leading-relaxed">
+              Marshall Wilkinson is a second-generation construction operator who has overseen more than{" "}
+              <span className="text-foreground font-medium">$2.5 billion in projects and settlements</span>{" "}
+              throughout his career.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-foreground font-medium leading-relaxed">
+              He didn't build his companies by discounting.<br />
+              He built them by controlling the conversation.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              After decades inside high-stakes construction negotiations, Marshall created the ALP system to teach outdoor living contractors how to close high-ticket backyard projects — without competing on price.
+            </p>
+            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+              No gimmicks. No scripts that feel fake.<br />
+              Just a structured, repeatable sales process designed for contractors who want to win bigger jobs and lead their market.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          10. TESTIMONIALS
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -578,7 +962,9 @@ export default function Index() {
         </div>
       </section>
 
-      {/* Final CTA */}
+      {/* ══════════════════════════════════════════════
+          11. FINAL CTA
+      ══════════════════════════════════════════════ */}
       <section className="relative border-t border-border/30 py-20 lg:py-28">
         <div className="absolute inset-0 opacity-30">
           <img

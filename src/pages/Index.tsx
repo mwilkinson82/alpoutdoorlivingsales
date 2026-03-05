@@ -636,24 +636,24 @@ export default function Index() {
 
           {/* Interactive cover carousel */}
           <div className="mt-12 relative" id="included-carousel">
-            {/* Left arrow */}
+            {/* Left arrow — hidden on small mobile */}
             <button
               onClick={() => {
                 const el = document.getElementById('included-scroll');
                 if (el) el.scrollBy({ left: -280, behavior: 'smooth' });
               }}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
               aria-label="Scroll left"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            {/* Right arrow */}
+            {/* Right arrow — hidden on small mobile */}
             <button
               onClick={() => {
                 const el = document.getElementById('included-scroll');
                 if (el) el.scrollBy({ left: 280, behavior: 'smooth' });
               }}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
               aria-label="Scroll right"
             >
               <ChevronRight className="h-5 w-5" />
@@ -661,7 +661,7 @@ export default function Index() {
 
             <div
               id="included-scroll"
-              className="flex gap-6 overflow-x-auto pb-6 px-14 snap-x snap-mandatory"
+              className="flex gap-4 sm:gap-6 overflow-x-auto pb-6 px-4 sm:px-14 snap-x snap-mandatory"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
               {coverMockups.map((cover, i) => (
@@ -677,19 +677,19 @@ export default function Index() {
                     <img
                       src={cover.src}
                       alt={cover.alt}
-                      className="h-[260px] sm:h-[300px] lg:h-[340px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
+                      className="h-[220px] sm:h-[300px] lg:h-[340px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
                       loading="lazy"
                     />
                   </div>
-                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[180px]">
+                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[160px] sm:max-w-[180px]">
                     {cover.alt}
                   </p>
                 </motion.div>
               ))}
             </div>
             {/* Scroll hint gradients */}
-            <div className="pointer-events-none absolute inset-y-0 left-10 w-8 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-10 w-8 bg-gradient-to-l from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 sm:left-10 w-6 sm:w-8 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 sm:right-10 w-6 sm:w-8 bg-gradient-to-l from-background to-transparent" />
 
             {/* Swipe hint */}
             <p className="text-center text-xs text-muted-foreground/60 mt-1 flex items-center justify-center gap-1.5">

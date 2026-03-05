@@ -12,6 +12,7 @@ import {
   DollarSign,
   Shield,
   ChevronRight,
+  ChevronLeft,
   Star,
   Mountain,
   Award,

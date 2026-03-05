@@ -804,7 +804,7 @@ export default function Index() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="mt-10 text-center text-sm text-muted-foreground max-w-2xl mx-auto"
           >
-            These three resources form the foundation of the{" "}
+            These resources form the foundation of the{" "}
             <span className="text-foreground font-medium">ALP Sales Method</span> — a structured system for controlling decisions and closing high-ticket contractor deals.
           </motion.p>
         </div>

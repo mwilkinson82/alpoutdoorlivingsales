@@ -29,6 +29,15 @@ import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import courseCover from "@/assets/course-cover.jpg";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
 import certificateMockup from "@/assets/certificate-mockup.png";
+import { ResourceFlipbook } from "@/components/ResourceFlipbook";
+
+import dealMakingP1 from "@/assets/resources/deal-making-p1.jpg";
+import dealMakingP2 from "@/assets/resources/deal-making-p2.jpg";
+import questionsP1 from "@/assets/resources/15-questions-p1.jpg";
+import questionsP2 from "@/assets/resources/15-questions-p2.jpg";
+import waysP1 from "@/assets/resources/5-ways-p1.jpg";
+import waysP2 from "@/assets/resources/5-ways-p2.jpg";
+import fieldSheetP1 from "@/assets/resources/field-sheet-p1.jpg";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -123,42 +132,28 @@ const toolkitCards = [
     title: "Deal Making Dominance",
     subtitle: "High-Ticket Sales Scripts & Decision Control Word Tracks",
     description: "The professional operating manual for controlling high-ticket contractor sales conversations.",
-    bullets: [
-      "The ALP Decision Ladder framework",
-      "Walkthrough control scripts",
-      "Pain discovery word tracks",
-      "Investment tier anchoring scripts",
-      "Budget shock response strategies",
-      "Scope reduction negotiation control",
-      "Objection decision scripts",
-      "The Gap Authority follow-up strategy",
-    ],
+    pages: [dealMakingP1, dealMakingP2],
   },
   {
     tag: "The Diagnostic",
     title: "15 High-Ticket Sales Questions",
     subtitle: "The Professional Discovery Framework",
     description: "Uncover the real motivations behind backyard transformation projects.",
-    bullets: [
-      "Functional frustrations with the space",
-      "Social pain when hosting guests",
-      "Emotional drivers behind the project",
-      "Urgency that moves homeowners to act",
-      "The real problem the project must solve",
-    ],
+    pages: [questionsP1, questionsP2],
   },
   {
     tag: "The Mindset",
     title: "5 Ways Contractors Destroy Authority",
     subtitle: "Authority Protection Guide",
     description: "The most common behaviors that cause homeowners to lose confidence in a contractor.",
-    bullets: [
-      "Losing control of the meeting structure",
-      "Answering questions too early",
-      "Discussing price without context",
-      "Negotiating execution standards",
-      "Disappearing after the proposal",
-    ],
+    pages: [waysP1, waysP2],
+  },
+  {
+    tag: "The Field Tool",
+    title: "Sales Call Field Sheet",
+    subtitle: "Discovery & Decision Control Worksheet",
+    description: "The on-site diagnostic sheet for structuring every sales conversation.",
+    pages: [fieldSheetP1],
   },
 ];
 
@@ -773,7 +768,7 @@ export default function Index() {
             </p>
           </motion.div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
             {toolkitCards.map((card, i) => (
               <motion.div
                 key={card.title}
@@ -781,9 +776,12 @@ export default function Index() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="rounded-xl border border-border bg-card p-6 flex flex-col"
+                className="rounded-xl border border-border bg-card p-5 flex flex-col"
               >
-                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-4">
+                <div className="mb-4">
+                  <ResourceFlipbook pages={card.pages} alt={card.title} />
+                </div>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">
                   {card.tag}
                 </span>
                 <h3 className="font-display text-lg font-bold text-foreground">
@@ -795,14 +793,6 @@ export default function Index() {
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                   {card.description}
                 </p>
-                <ul className="mt-4 space-y-2 flex-1">
-                  {card.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <Check className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
               </motion.div>
             ))}
           </div>
@@ -814,7 +804,7 @@ export default function Index() {
             transition={{ delay: 0.4, duration: 0.5 }}
             className="mt-10 text-center text-sm text-muted-foreground max-w-2xl mx-auto"
           >
-            These three resources form the foundation of the{" "}
+            These resources form the foundation of the{" "}
             <span className="text-foreground font-medium">ALP Sales Method</span> — a structured system for controlling decisions and closing high-ticket contractor deals.
           </motion.p>
         </div>

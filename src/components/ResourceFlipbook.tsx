@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+interface ResourceFlipbookProps {
+  pages: string[];
+  alt: string;
+}
+
+export function ResourceFlipbook({ pages, alt }: ResourceFlipbookProps) {
+  const [currentPage, setCurrentPage] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const paginate = (newDirection: number) => {
+    const next = currentPage + newDirection;
+    if (next < 0 || next >= pages.length) return;
+    setDirection(newDirection);
+    setCurrentPage(next);
+  };
+
+  const variants = {
+    enter: (dir: number) => ({
+      x: dir > 0 ? 40 : -40,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (dir: number) => ({
+      x: dir > 0 ? -40 : 40,
+      opacity: 0,
+    }),
+  };
+
+  return (
+    <div className="relative group">
+      {/* Page container with shadow/depth effect */}
+      <div className="relative overflow-hidden rounded-lg bg-background/50 shadow-[0_8px_30px_-12px_hsl(var(--glow)/0.15)] border border-border/50">
+        <div className="aspect-[8.5/11] relative overflow-hidden">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.img
+              key={currentPage}
+              src={pages[currentPage]}
+              alt={`${alt} — page ${currentPage + 1}`}
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="absolute inset-0 w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+          </AnimatePresence>
+        </div>
+
+        {/* Navigation arrows — visible on hover */}
+        {pages.length > 1 && (
+          <>
+            <button
+              onClick={(e) => { e.stopPropagation(); paginate(-1); }}
+              disabled={currentPage === 0}
+              className="absolute left-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-0 hover:bg-background"
+              aria-label="Previous page"
+            >
+              <ChevronLeft className="h-3.5 w-3.5 text-foreground" />
+            </button>
+            <button
+              onClick={(e) => { e.stopPropagation(); paginate(1); }}
+              disabled={currentPage === pages.length - 1}
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity disabled:opacity-0 hover:bg-background"
+              aria-label="Next page"
+            >
+              <ChevronRight className="h-3.5 w-3.5 text-foreground" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Page indicator dots */}
+      {pages.length > 1 && (
+        <div className="flex items-center justify-center gap-1.5 mt-2">
+          {pages.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => { setDirection(i > currentPage ? 1 : -1); setCurrentPage(i); }}
+              className={`h-1.5 rounded-full transition-all duration-200 ${
+                i === currentPage
+                  ? "w-4 bg-primary"
+                  : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/50"
+              }`}
+              aria-label={`Page ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

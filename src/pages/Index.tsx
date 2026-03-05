@@ -289,6 +289,9 @@ export default function Index() {
                 <Mountain className="h-3.5 w-3.5" />
                 An ALP Training
               </span>
+              <span className="text-sm font-medium tracking-wide text-primary/80">
+                High-Ticket Outdoor Living Sales Training
+              </span>
             </motion.div>
 
             <motion.h1
@@ -306,11 +309,11 @@ export default function Index() {
               custom={2}
               className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
             >
-              The high-ticket sales system that teaches contractors how to{" "}
+              The sales system built for outdoor living contractors who want to{" "}
               <span className="font-semibold text-foreground">
                 control the sequence of decisions
               </span>{" "}
-              that lead homeowners to say yes.
+              that lead homeowners to say yes to patios, pools, outdoor kitchens, and backyard transformations.
             </motion.p>
 
             <motion.div

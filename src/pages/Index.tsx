@@ -33,11 +33,21 @@ import { ResourceFlipbook } from "@/components/ResourceFlipbook";
 
 import dealMakingP1 from "@/assets/resources/deal-making-p1.jpg";
 import dealMakingP2 from "@/assets/resources/deal-making-p2.jpg";
+import dealMakingP3 from "@/assets/resources/deal-making-p3.jpg";
 import questionsP1 from "@/assets/resources/15-questions-p1.jpg";
 import questionsP2 from "@/assets/resources/15-questions-p2.jpg";
+import questionsP3 from "@/assets/resources/15-questions-p3.jpg";
 import waysP1 from "@/assets/resources/5-ways-p1.jpg";
 import waysP2 from "@/assets/resources/5-ways-p2.jpg";
+import waysP3 from "@/assets/resources/5-ways-p3.jpg";
 import fieldSheetP1 from "@/assets/resources/field-sheet-p1.jpg";
+
+import coverDealMaking from "@/assets/resources/cover-deal-making.jpg";
+import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
+import cover5Ways from "@/assets/resources/cover-5-ways.jpg";
+import coverFieldSheet from "@/assets/resources/cover-field-sheet.jpg";
+
+import { PurchasePromptModal } from "@/components/PurchasePromptModal";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -132,21 +142,21 @@ const toolkitCards = [
     title: "Deal Making Dominance",
     subtitle: "High-Ticket Sales Scripts & Decision Control Word Tracks",
     description: "The professional operating manual for controlling high-ticket contractor sales conversations.",
-    pages: [dealMakingP1, dealMakingP2],
+    pages: [dealMakingP1, dealMakingP2, dealMakingP3],
   },
   {
     tag: "The Diagnostic",
     title: "15 High-Ticket Sales Questions",
     subtitle: "The Professional Discovery Framework",
     description: "Uncover the real motivations behind backyard transformation projects.",
-    pages: [questionsP1, questionsP2],
+    pages: [questionsP1, questionsP2, questionsP3],
   },
   {
     tag: "The Mindset",
     title: "5 Ways Contractors Destroy Authority",
     subtitle: "Authority Protection Guide",
     description: "The most common behaviors that cause homeowners to lose confidence in a contractor.",
-    pages: [waysP1, waysP2],
+    pages: [waysP1, waysP2, waysP3],
   },
   {
     tag: "The Field Tool",
@@ -155,6 +165,13 @@ const toolkitCards = [
     description: "The on-site diagnostic sheet for structuring every sales conversation.",
     pages: [fieldSheetP1],
   },
+];
+
+const coverMockups = [
+  { src: coverDealMaking, alt: "Deal Making Dominance", rotate: -6 },
+  { src: cover15Questions, alt: "15 High-Ticket Sales Questions", rotate: -2 },
+  { src: cover5Ways, alt: "5 Ways Contractors Destroy Authority", rotate: 2 },
+  { src: coverFieldSheet, alt: "Sales Call Field Sheet", rotate: 6 },
 ];
 
 const testimonials = [
@@ -220,6 +237,7 @@ function TrailerPlayer() {
 
 export default function Index() {
   const { user } = useAuth();
+  const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -591,6 +609,59 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
+          3.6. WHAT'S INCLUDED — VISUAL RESOURCE STRIP
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-16 lg:py-20 overflow-hidden">
+        <div className="mx-auto max-w-5xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              Included With the Course
+            </span>
+            <h2 className="mt-3 font-display text-2xl font-bold text-foreground lg:text-3xl">
+              Professional Tools You'll Use on Every Job
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+              Scripts, frameworks, and field tools — designed for outdoor living contractors who close high-ticket projects.
+            </p>
+          </motion.div>
+
+          {/* Fanned cover mockups */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="mt-12 flex items-center justify-center"
+          >
+            <div className="relative flex items-end justify-center" style={{ height: 320 }}>
+              {coverMockups.map((cover, i) => (
+                <motion.img
+                  key={cover.alt}
+                  src={cover.src}
+                  alt={cover.alt}
+                  className="absolute h-[260px] sm:h-[300px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30"
+                  style={{
+                    transform: `rotate(${cover.rotate}deg) translateX(${(i - 1.5) * 90}px)`,
+                    zIndex: i === 0 ? 4 : 4 - i,
+                  }}
+                  initial={{ opacity: 0, y: 40, rotate: 0 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: cover.rotate }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
           4. COURSE TRAILER
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">
@@ -779,7 +850,12 @@ export default function Index() {
                 className="rounded-xl border border-border bg-card p-5 flex flex-col"
               >
                 <div className="mb-4">
-                  <ResourceFlipbook pages={card.pages} alt={card.title} />
+                  <ResourceFlipbook
+                    pages={card.pages}
+                    alt={card.title}
+                    gatedAfter={card.pages.length > 1 ? card.pages.length - 1 : undefined}
+                    onPurchasePrompt={() => setPurchaseModalOpen(true)}
+                  />
                 </div>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">
                   {card.tag}
@@ -1077,6 +1153,9 @@ export default function Index() {
           </p>
         </div>
       </footer>
+
+      {/* Purchase prompt modal */}
+      <PurchasePromptModal open={purchaseModalOpen} onOpenChange={setPurchaseModalOpen} />
     </div>
   );
 }

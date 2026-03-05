@@ -1,48 +1,17 @@
 
 
-## Section Reorder Plan
+## Conversion Polish — 9 Changes (Step 5 Removed)
 
-Your thinking is spot-on. Right now the page has a long stretch of text-heavy content (Problem → Philosophy → Ladder → Comparison → Included Strip) before the visitor hits any video. Inserting the trailer earlier creates a visual "breather" and re-engages attention. Moving the Featured Course card higher does the same thing before the benefits list.
+All changes in `src/pages/Index.tsx`. Copy and styling tweaks only.
 
-### Current order:
-```text
-1. Hero
-2. Why Contractors Lose Deals (+ philosophy quote)
-3. ALP Decision Ladder
-3.5 Comparison Block
-3.6 What's Included Strip
-4. Course Trailer          ← currently buried
-5. Benefits / What You'll Gain
-6. Featured Course         ← currently below benefits
-7. ALP Sales Toolkit
-8. Certification
-9. About Instructor
-10. Testimonials
-11. Final CTA
-```
-
-### Proposed order:
-```text
-1. Hero
-2. Why Contractors Lose Deals (+ philosophy quote)
-3. ** Course Trailer **     ← moved up, breaks the text
-4. ALP Decision Ladder
-5. Comparison Block
-6. What's Included Strip
-7. ** Featured Course **    ← moved above benefits
-8. Benefits / What You'll Gain
-9. ALP Sales Toolkit
-10. Certification
-11. About Instructor
-12. Testimonials
-13. Final CTA
-```
-
-### What this achieves:
-- **Text → Video → Text → Video** rhythm keeps visitors engaged
-- The trailer sits right after the bold philosophy statement — "Here's what that looks like in practice"
-- Featured Course appears before the benefits list, so visitors see the product before the value props reinforce it
-
-### Implementation:
-Single file change in `src/pages/Index.tsx` — cut and paste two section blocks to their new positions. No logic changes, no new components. Section comment numbers will be updated for clarity.
+1. **Hero** — Shorten subheadline, add sub-line about "no discounting, no chasing, no losing authority"
+2. **Quote Isolation** — Visually isolate "Sales is not persuasion / Sales is the control of the next decision" as a standalone philosophy block with "That's what the ALP Decision Ladder teaches" below
+3. **Ladder Priming** — Add "Every homeowner decision follows a predictable psychological sequence. When one step becomes unstable, objections appear." directly above the ladder graphic
+4. **Comparison Headers** — Rename to "Typical Contractor Sales Process" and "The ALP Sales Method"
+5. ~~Trailer CTA~~ — **Skipped** (trailer is a course overview, not the free preview)
+6. **Benefits Card** — Update "Stop Hearing 'We Need to Think About It'" description to "Learn how to stabilize the decision before objections appear — so homeowners move forward instead of delaying."
+7. **Toolkit Heading** — Main heading becomes "The ALP Sales Toolkit", tag becomes "Included Resources", subtitle becomes "The exact frameworks, scripts, and diagnostic tools used to close high-ticket outdoor living projects."
+8. **Certification Line** — Add "A professional designation demonstrating mastery of the ALP Decision Ladder sales framework."
+9. **Instructor Thesis** — Bold/enlarge "He didn't build his companies by discounting. He built them by controlling the conversation."
+10. **Final CTA** — Rewrite to "Ready to Control the Deal?" with bullet checklist and "Watch the first lesson free" sub-line
 

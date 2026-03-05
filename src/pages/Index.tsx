@@ -1154,21 +1154,21 @@ export default function Index() {
             Watch the first lesson free.
           </p>
 
-          <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
             <Button
               size="lg"
-              className="gap-2 px-8 text-base font-bold glow-md"
+              className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
               onClick={() => startCheckout()}
               disabled={checkoutLoading}
             >
               <DollarSign className="h-4 w-4" />
               {checkoutLoading ? "Loading…" : "Buy Now — $297"}
             </Button>
-            <Link to={`/course/${DEMO_COURSE_ID}`}>
+            <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
               <Button
                 variant="outline"
                 size="lg"
-                className="gap-2 px-8 text-base"
+                className="w-full sm:w-auto gap-2 px-8 text-base"
               >
                 <Play className="h-4 w-4" />
                 Watch Free Preview

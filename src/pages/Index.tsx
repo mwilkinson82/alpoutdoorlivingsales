@@ -80,13 +80,13 @@ const dealKillers = [
 ];
 
 const ladderSteps = [
-  { title: "Commitment", description: "The homeowner decides to move forward." },
-  { title: "Execution Confidence", description: "They believe you can deliver the project." },
-  { title: "Investment Alignment", description: "The investment matches the expected outcome." },
-  { title: "Vision", description: "They can clearly see the finished transformation." },
-  { title: "Pain Identification", description: "They understand the problem must be solved." },
-  { title: "Problem Clarity", description: "They recognize what is not working in the space." },
   { title: "Authority", description: "They trust you as the professional advisor." },
+  { title: "Problem Clarity", description: "They recognize what is not working in the space." },
+  { title: "Pain Identification", description: "They understand the problem must be solved." },
+  { title: "Vision", description: "They can clearly see the finished transformation." },
+  { title: "Investment Alignment", description: "The investment matches the expected outcome." },
+  { title: "Execution Confidence", description: "They believe you can deliver the project." },
+  { title: "Commitment", description: "The homeowner decides to move forward." },
 ];
 
 const benefits = [
@@ -477,7 +477,7 @@ export default function Index() {
                   <div className={`pb-6 ${i === 0 ? "pt-4" : "pt-2"}`}>
                     <div className="flex items-center gap-3">
                       <span className="font-display text-xs font-bold uppercase tracking-widest text-primary/50">
-                        {String(ladderSteps.length - i).padStart(2, "0")}
+                        {String(i + 1).padStart(2, "0")}
                       </span>
                       <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
                         {step.title}
@@ -491,8 +491,8 @@ export default function Index() {
               ))}
             </div>
 
-            {/* Arrow indicator */}
-            <div className="absolute left-[5px] top-0 -translate-y-2">
+            {/* Arrow indicator at bottom pointing up */}
+            <div className="absolute left-[5px] bottom-0 translate-y-2">
               <ArrowUp className="h-5 w-5 text-primary" />
             </div>
           </motion.div>
@@ -688,31 +688,38 @@ export default function Index() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-sm"
+            className="mt-10 overflow-hidden rounded-xl border border-primary/30 bg-card glow-md relative"
           >
+            {/* Free Preview Banner */}
+            <div className="absolute top-4 right-4 z-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/30">
+                <Play className="h-3.5 w-3.5" />
+                Free Preview Available
+              </span>
+            </div>
+
             <Link to={`/course/${DEMO_COURSE_ID}`} className="block aspect-video relative overflow-hidden group">
               <img src={courseCover} alt="ALP Outdoor Living Sales" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm border border-white/30 group-hover:bg-white/30 transition-colors">
-                  <Play className="h-8 w-8 text-white" />
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/20 backdrop-blur-sm border-2 border-primary/50 group-hover:bg-primary/30 transition-colors glow-md">
+                  <Play className="h-8 w-8 text-primary" />
                 </div>
               </div>
             </Link>
-            <div className="p-6 sm:p-8">
+            <div className="p-6 sm:p-8 border-t border-primary/20">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="font-display text-xl font-bold text-foreground">
                     ALP Outdoor Living Sales
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Master the complete sales cycle for high-ticket outdoor
-                    living projects
+                    Watch the first module free — no account required. See the system before you commit.
                   </p>
                 </div>
                 <Link to={`/course/${DEMO_COURSE_ID}`}>
-                  <Button className="shrink-0 gap-2 font-bold glow-sm">
+                  <Button size="lg" className="shrink-0 gap-2 font-bold glow-md text-base px-6">
                     <Play className="h-4 w-4" />
-                    Start Free Preview
+                    Watch Free Preview
                   </Button>
                 </Link>
               </div>

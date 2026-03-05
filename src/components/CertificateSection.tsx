@@ -132,15 +132,21 @@ export function CertificateSection({
           })}
         </p>
         {existingCert.pdf_url && (
-          <Button
-            size="sm"
-            variant="secondary"
-            className="gap-2 w-full"
-            onClick={() => window.open(existingCert.pdf_url!, "_blank")}
+          <a
+            href={existingCert.pdf_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={`ALP-Certificate-${existingCert.certificate_number}.pdf`}
           >
-            <Download className="h-3.5 w-3.5" />
-            Download Certificate
-          </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              className="gap-2 w-full"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Download Certificate
+            </Button>
+          </a>
         )}
       </div>
     );

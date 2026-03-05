@@ -768,7 +768,7 @@ export default function Index() {
             </p>
           </motion.div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
             {toolkitCards.map((card, i) => (
               <motion.div
                 key={card.title}
@@ -776,9 +776,12 @@ export default function Index() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="rounded-xl border border-border bg-card p-6 flex flex-col"
+                className="rounded-xl border border-border bg-card p-5 flex flex-col"
               >
-                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-4">
+                <div className="mb-4">
+                  <ResourceFlipbook pages={card.pages} alt={card.title} />
+                </div>
+                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">
                   {card.tag}
                 </span>
                 <h3 className="font-display text-lg font-bold text-foreground">
@@ -790,14 +793,6 @@ export default function Index() {
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
                   {card.description}
                 </p>
-                <ul className="mt-4 space-y-2 flex-1">
-                  {card.bullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <Check className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
               </motion.div>
             ))}
           </div>

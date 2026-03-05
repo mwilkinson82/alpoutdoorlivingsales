@@ -455,7 +455,12 @@ export default function Index() {
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.7 }}
             className="mt-14 relative"
-          >
+           >
+            {/* Arrow indicator at top pointing down */}
+            <div className="absolute left-[5px] top-0 -translate-y-6">
+              <ArrowUp className="h-5 w-5 text-primary rotate-180" />
+            </div>
+
             <div className="space-y-0">
               {ladderSteps.map((step, i) => (
                 <motion.div
@@ -489,11 +494,6 @@ export default function Index() {
                   </div>
                 </motion.div>
               ))}
-            </div>
-
-            {/* Arrow indicator at bottom pointing up */}
-            <div className="absolute left-[5px] bottom-0 translate-y-2">
-              <ArrowUp className="h-5 w-5 text-primary" />
             </div>
           </motion.div>
 

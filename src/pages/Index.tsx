@@ -728,10 +728,10 @@ export default function Index() {
             <div className="pointer-events-none absolute inset-y-0 right-0 sm:right-10 w-6 sm:w-8 bg-gradient-to-l from-background to-transparent" />
 
             {/* Swipe hint */}
-            <p className="text-center text-xs text-muted-foreground/60 mt-1 flex items-center justify-center gap-1.5">
-              <ChevronLeft className="h-3 w-3" />
+            <p className="text-center text-sm font-semibold text-primary mt-2 flex items-center justify-center gap-2">
+              <ChevronLeft className="h-4 w-4" />
               Swipe to explore all tools
-              <ChevronRight className="h-3 w-3" />
+              <ChevronRight className="h-4 w-4" />
             </p>
           </div>
         </div>

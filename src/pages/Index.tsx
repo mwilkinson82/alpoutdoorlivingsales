@@ -632,32 +632,31 @@ export default function Index() {
           </motion.div>
 
           {/* Fanned cover mockups */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.7 }}
-            className="mt-12 flex items-center justify-center"
-          >
-            <div className="relative flex items-end justify-center" style={{ height: 320 }}>
-              {coverMockups.map((cover, i) => (
-                <motion.img
-                  key={cover.alt}
-                  src={cover.src}
-                  alt={cover.alt}
-                  className="absolute h-[260px] sm:h-[300px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30"
-                  style={{
-                    transform: `rotate(${cover.rotate}deg) translateX(${(i - 1.5) * 90}px)`,
-                    zIndex: i === 0 ? 4 : 4 - i,
-                  }}
-                  initial={{ opacity: 0, y: 40, rotate: 0 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: cover.rotate }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                />
-              ))}
+          <div className="mt-12 flex items-center justify-center">
+            <div className="relative flex items-end justify-center" style={{ height: 340, width: '100%', maxWidth: 600 }}>
+              {coverMockups.map((cover, i) => {
+                const offsets = [-140, -47, 47, 140];
+                return (
+                  <motion.img
+                    key={cover.alt}
+                    src={cover.src}
+                    alt={cover.alt}
+                    className="absolute bottom-0 h-[240px] sm:h-[280px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover"
+                    style={{
+                      left: '50%',
+                      marginLeft: offsets[i],
+                      transform: `translateX(-50%) rotate(${cover.rotate}deg)`,
+                      zIndex: i === 0 ? 4 : 4 - i,
+                    }}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                  />
+                );
+              })}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

@@ -10,7 +10,7 @@ import courseCover from "@/assets/course-cover.jpg";
 
 export default function Library() {
   const { user, signOut } = useAuth();
-
+  const { startCheckout, loading: checkoutLoading } = useCheckout();
   // Fetch profile for greeting
   const { data: profile } = useQuery({
     queryKey: ["profile", user?.id],

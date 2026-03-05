@@ -123,6 +123,71 @@ export default function Library() {
           <p className="mt-1 text-sm text-muted-foreground">Pick up where you left off.</p>
         </div>
 
+        {/* Upsell hero for non-purchasers */}
+        {purchases.length === 0 && allCourses.length > 0 && (
+          <section className="mb-12">
+            <div className="relative rounded-xl border border-primary/20 bg-gradient-to-br from-card via-card to-primary/5 overflow-hidden">
+              <div className="flex flex-col md:flex-row">
+                {/* Course image */}
+                <div className="md:w-2/5 aspect-video md:aspect-auto relative overflow-hidden">
+                  <img
+                    src={allCourses[0].cover_image_url || courseCover}
+                    alt={allCourses[0].title}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card/80 hidden md:block" />
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 p-6 md:p-8 flex flex-col justify-center">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary mb-2">
+                    Ready to Start?
+                  </span>
+                  <h3 className="font-display text-xl md:text-2xl font-bold text-foreground mb-2">
+                    {allCourses[0].title}
+                  </h3>
+                  {allCourses[0].description && (
+                    <p className="text-sm text-muted-foreground mb-5 line-clamp-3">
+                      {allCourses[0].description}
+                    </p>
+                  )}
+
+                  <ul className="space-y-2 mb-6 text-sm text-muted-foreground">
+                    <li className="flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 text-primary flex-shrink-0" />
+                      Complete ALP Decision Ladder framework
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-primary flex-shrink-0" />
+                      Professional sales toolkit &amp; field sheets
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Award className="h-4 w-4 text-primary flex-shrink-0" />
+                      ALP Certification upon completion
+                    </li>
+                  </ul>
+
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                    <Button
+                      onClick={() => startCheckout(user?.email)}
+                      disabled={checkoutLoading}
+                      className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6"
+                    >
+                      {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+                    </Button>
+                    <Link to={`/course/${allCourses[0].id}`}>
+                      <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
+                        <Play className="h-3 w-3" />
+                        Watch Free Preview
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Purchased courses */}
         {purchases.length > 0 && (
           <section className="mb-12">

@@ -237,6 +237,7 @@ function TrailerPlayer() {
 
 export default function Index() {
   const { user } = useAuth();
+  const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">

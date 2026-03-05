@@ -1153,6 +1153,9 @@ export default function Index() {
           </p>
         </div>
       </footer>
+
+      {/* Purchase prompt modal */}
+      <PurchasePromptModal open={purchaseModalOpen} onOpenChange={setPurchaseModalOpen} />
     </div>
   );
 }

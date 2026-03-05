@@ -12,6 +12,7 @@ import {
   DollarSign,
   Shield,
   ChevronRight,
+  ChevronLeft,
   Star,
   Mountain,
   Award,
@@ -632,9 +633,33 @@ export default function Index() {
           </motion.div>
 
           {/* Interactive cover carousel */}
-          <div className="mt-12 relative">
+          <div className="mt-12 relative" id="included-carousel">
+            {/* Left arrow */}
+            <button
+              onClick={() => {
+                const el = document.getElementById('included-scroll');
+                if (el) el.scrollBy({ left: -280, behavior: 'smooth' });
+              }}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            {/* Right arrow */}
+            <button
+              onClick={() => {
+                const el = document.getElementById('included-scroll');
+                if (el) el.scrollBy({ left: 280, behavior: 'smooth' });
+              }}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-card/90 backdrop-blur-sm border border-border/50 flex items-center justify-center text-foreground shadow-lg hover:bg-card transition-colors"
+              aria-label="Scroll right"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+
             <div
-              className="flex gap-6 overflow-x-auto pb-6 px-8 snap-x snap-mandatory"
+              id="included-scroll"
+              className="flex gap-6 overflow-x-auto pb-6 px-14 snap-x snap-mandatory"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
               {coverMockups.map((cover, i) => (
@@ -661,8 +686,15 @@ export default function Index() {
               ))}
             </div>
             {/* Scroll hint gradients */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-background to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-10 w-8 bg-gradient-to-r from-background to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-10 w-8 bg-gradient-to-l from-background to-transparent" />
+
+            {/* Swipe hint */}
+            <p className="text-center text-xs text-muted-foreground/60 mt-1 flex items-center justify-center gap-1.5">
+              <ChevronLeft className="h-3 w-3" />
+              Swipe to explore all tools
+              <ChevronRight className="h-3 w-3" />
+            </p>
           </div>
         </div>
       </section>

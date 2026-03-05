@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ResourceFlipbookProps {
   pages: string[];
@@ -15,7 +15,6 @@ export function ResourceFlipbook({ pages, alt, gatedAfter, onPurchasePrompt }: R
   const [direction, setDirection] = useState(0);
 
   const isGated = gatedAfter !== undefined;
-  const isLastPage = currentPage === pages.length - 1;
 
   const paginate = (newDirection: number) => {
     const next = currentPage + newDirection;
@@ -65,18 +64,6 @@ export function ResourceFlipbook({ pages, alt, gatedAfter, onPurchasePrompt }: R
             />
           </AnimatePresence>
 
-          {/* Frosted lock overlay on last page when gated */}
-          {isGated && isLastPage && (
-            <div className="absolute inset-0 bg-background/60 backdrop-blur-[6px] flex flex-col items-center justify-center gap-3 z-10">
-              <div className="h-10 w-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center">
-                <Lock className="h-4.5 w-4.5 text-primary" />
-              </div>
-              <p className="text-sm font-semibold text-foreground">Purchase to unlock</p>
-              <p className="text-xs text-muted-foreground max-w-[180px] text-center leading-relaxed">
-                Get the full resource with your course purchase
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Navigation arrows — visible on hover */}

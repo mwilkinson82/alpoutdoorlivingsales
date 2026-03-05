@@ -142,21 +142,21 @@ const toolkitCards = [
     title: "Deal Making Dominance",
     subtitle: "High-Ticket Sales Scripts & Decision Control Word Tracks",
     description: "The professional operating manual for controlling high-ticket contractor sales conversations.",
-    pages: [coverDealMaking, dealMakingP1, dealMakingP2, dealMakingP3],
+    pages: [coverDealMaking, dealMakingP1, dealMakingP2],
   },
   {
     tag: "The Diagnostic",
     title: "15 High-Ticket Sales Questions",
     subtitle: "The Professional Discovery Framework",
     description: "Uncover the real motivations behind backyard transformation projects.",
-    pages: [cover15Questions, questionsP1, questionsP2, questionsP3],
+    pages: [cover15Questions, questionsP1, questionsP2],
   },
   {
     tag: "The Mindset",
     title: "5 Ways Contractors Destroy Authority",
     subtitle: "Authority Protection Guide",
     description: "The most common behaviors that cause homeowners to lose confidence in a contractor.",
-    pages: [cover5Ways, waysP1, waysP2, waysP3],
+    pages: [cover5Ways, waysP1, waysP2],
   },
   {
     tag: "The Field Tool",
@@ -631,30 +631,31 @@ export default function Index() {
             </p>
           </motion.div>
 
-          {/* Fanned cover mockups */}
-          <div className="mt-12 flex items-center justify-center">
-            <div className="relative flex items-end justify-center" style={{ height: 340, width: '100%', maxWidth: 600 }}>
-              {coverMockups.map((cover, i) => {
-                const offsets = [-140, -47, 47, 140];
-                return (
-                  <motion.img
-                    key={cover.alt}
-                    src={cover.src}
-                    alt={cover.alt}
-                    className="absolute bottom-0 h-[240px] sm:h-[280px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover"
-                    style={{
-                      left: '50%',
-                      marginLeft: offsets[i],
-                      transform: `translateX(-50%) rotate(${cover.rotate}deg)`,
-                      zIndex: i === 0 ? 4 : 4 - i,
-                    }}
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-                  />
-                );
-              })}
+          {/* Interactive cover carousel */}
+          <div className="mt-12">
+            <div className="flex items-center justify-center gap-4 sm:gap-6 overflow-x-auto pb-4 px-4 snap-x snap-mandatory scrollbar-hide">
+              {coverMockups.map((cover, i) => (
+                <motion.div
+                  key={cover.alt}
+                  className="snap-center shrink-0 flex flex-col items-center gap-3"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + i * 0.1, duration: 0.5 }}
+                >
+                  <div className="relative group cursor-pointer">
+                    <img
+                      src={cover.src}
+                      alt={cover.alt}
+                      className="h-[220px] sm:h-[260px] lg:h-[300px] w-auto rounded-lg shadow-[0_12px_40px_-12px_hsl(var(--glow)/0.25)] border border-border/30 object-cover transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground font-medium text-center max-w-[160px]">
+                    {cover.alt}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>

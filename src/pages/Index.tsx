@@ -454,7 +454,42 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          3. ALP DECISION LADDER
+          3. COURSE TRAILER
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
+        <div className="mx-auto max-w-4xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              See What's Inside
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Course Trailer
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              Get a taste of what you'll learn inside ALP Outdoor Living Sales.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-md"
+          >
+            <TrailerPlayer />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          4. ALP DECISION LADDER
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
@@ -559,7 +594,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          3.5. COMPARISON BLOCK
+          5. COMPARISON BLOCK
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 bg-card/50 py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
@@ -613,7 +648,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          3.6. WHAT'S INCLUDED — VISUAL RESOURCE STRIP
+          6. WHAT'S INCLUDED — VISUAL RESOURCE STRIP
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-16 lg:py-20 overflow-hidden">
         <div className="mx-auto max-w-5xl px-4 lg:px-8">
@@ -703,94 +738,9 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          4. COURSE TRAILER
-      ══════════════════════════════════════════════ */}
-      <section className="border-t border-border/30 py-20 lg:py-28">
-        <div className="mx-auto max-w-4xl px-4 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              See What's Inside
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-              Course Trailer
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Get a taste of what you'll learn inside ALP Outdoor Living Sales.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-10 overflow-hidden rounded-xl border border-border bg-card glow-md"
-          >
-            <TrailerPlayer />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════
-          5. BENEFITS / WHAT YOU'LL GAIN
+          7. FEATURED COURSE
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-4 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              What You'll Gain
-            </span>
-            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
-              Built for Contractors Who Want More
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              This isn't generic sales advice. Every lesson is built from
-              real-world experience selling and closing high-ticket outdoor
-              living projects.
-            </p>
-          </motion.div>
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            {benefits.map((b, i) => (
-              <motion.div
-                key={b.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:glow-sm"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
-                  <b.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {b.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════
-          6. FEATURED COURSE
-      ══════════════════════════════════════════════ */}
-      <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -858,7 +808,57 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          7. ALP SALES TOOLKIT
+          8. BENEFITS / WHAT YOU'LL GAIN
+      ══════════════════════════════════════════════ */}
+      <section className="border-t border-border/30 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-primary">
+              What You'll Gain
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold text-foreground lg:text-4xl">
+              Built for Contractors Who Want More
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              This isn't generic sales advice. Every lesson is built from
+              real-world experience selling and closing high-ticket outdoor
+              living projects.
+            </p>
+          </motion.div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2">
+            {benefits.map((b, i) => (
+              <motion.div
+                key={b.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:glow-sm"
+              >
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
+                  <b.icon className="h-5 w-5 text-primary" />
+                </div>
+                <h3 className="font-display text-lg font-semibold text-foreground">
+                  {b.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {b.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════
+          9. ALP SALES TOOLKIT
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 bg-card/50 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
@@ -928,7 +928,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          8. ALP CERTIFICATION
+          10. ALP CERTIFICATION
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 lg:px-8">
@@ -1009,7 +1009,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          9. ABOUT / AUTHORITY
+          11. ABOUT / AUTHORITY
       ══════════════════════════════════════════════ */}
       <section id="about" className="relative border-t border-border/30 bg-card/50 py-20 lg:py-28">
         <div className="mx-auto max-w-4xl px-4 text-center lg:px-8">
@@ -1049,7 +1049,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          10. TESTIMONIALS
+          12. TESTIMONIALS
       ══════════════════════════════════════════════ */}
       <section className="border-t border-border/30 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
@@ -1105,7 +1105,7 @@ export default function Index() {
       </section>
 
       {/* ══════════════════════════════════════════════
-          11. FINAL CTA
+          13. FINAL CTA
       ══════════════════════════════════════════════ */}
       <section className="relative border-t border-border/30 py-20 lg:py-28">
         <div className="absolute inset-0 opacity-30">

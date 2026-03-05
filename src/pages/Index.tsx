@@ -33,11 +33,21 @@ import { ResourceFlipbook } from "@/components/ResourceFlipbook";
 
 import dealMakingP1 from "@/assets/resources/deal-making-p1.jpg";
 import dealMakingP2 from "@/assets/resources/deal-making-p2.jpg";
+import dealMakingP3 from "@/assets/resources/deal-making-p3.jpg";
 import questionsP1 from "@/assets/resources/15-questions-p1.jpg";
 import questionsP2 from "@/assets/resources/15-questions-p2.jpg";
+import questionsP3 from "@/assets/resources/15-questions-p3.jpg";
 import waysP1 from "@/assets/resources/5-ways-p1.jpg";
 import waysP2 from "@/assets/resources/5-ways-p2.jpg";
+import waysP3 from "@/assets/resources/5-ways-p3.jpg";
 import fieldSheetP1 from "@/assets/resources/field-sheet-p1.jpg";
+
+import coverDealMaking from "@/assets/resources/cover-deal-making.jpg";
+import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
+import cover5Ways from "@/assets/resources/cover-5-ways.jpg";
+import coverFieldSheet from "@/assets/resources/cover-field-sheet.jpg";
+
+import { PurchasePromptModal } from "@/components/PurchasePromptModal";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 

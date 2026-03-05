@@ -28,6 +28,7 @@ import marshallSpeaking from "@/assets/marshall-speaking.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import courseCover from "@/assets/course-cover.jpg";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
+import certificateMockup from "@/assets/certificate-mockup.png";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -846,31 +847,31 @@ export default function Index() {
             </p>
           </motion.div>
 
+          {/* Certificate mockup image */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="mt-14 flex flex-col items-center gap-12 md:flex-row md:items-start"
+            className="mt-12"
           >
-            {/* Badge */}
-            <div className="shrink-0">
-              <div className="relative w-52 h-52 rounded-full border-2 border-primary/40 flex items-center justify-center bg-card glow-md">
-                <div className="text-center px-4">
-                  <Award className="h-8 w-8 text-primary mx-auto mb-2" />
-                  <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
-                    ALP Certified
-                  </p>
-                  <p className="font-display text-sm font-bold text-foreground leading-tight mt-1">
-                    Outdoor Living
-                  </p>
-                  <p className="font-display text-sm font-bold text-foreground leading-tight">
-                    Sales Professional
-                  </p>
-                </div>
-              </div>
+            <div className="mx-auto max-w-3xl rounded-lg border border-primary/20 overflow-hidden glow-md">
+              <img
+                src={certificateMockup}
+                alt="ALP Certified Outdoor Living Sales Professional certificate — dark navy background with gold accents, awarded upon course completion"
+                className="w-full h-auto"
+                loading="lazy"
+              />
             </div>
+          </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="mt-12 flex flex-col items-center gap-10 md:flex-row md:items-start"
+          >
             {/* Content */}
             <div className="flex-1">
               <p className="text-muted-foreground leading-relaxed">

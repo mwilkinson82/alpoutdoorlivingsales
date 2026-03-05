@@ -253,25 +253,26 @@ export default function Index() {
               Sales
             </span>
           </Link>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {user ? (
               <Link to="/library">
                 <Button variant="ghost" size="sm" className="gap-2 text-sm">
                   <Library className="h-4 w-4" />
-                  My Library
+                  <span className="hidden sm:inline">My Library</span>
                 </Button>
               </Link>
             ) : (
               <>
                 <Link to="/login">
-                  <Button variant="ghost" size="sm" className="gap-2 text-sm">
+                  <Button variant="ghost" size="sm" className="gap-1.5 sm:gap-2 text-xs sm:text-sm px-2 sm:px-3">
                     <LogIn className="h-4 w-4" />
-                    Sign In
+                    <span className="hidden xs:inline">Sign In</span>
                   </Button>
                 </Link>
                 <Link to={`/course/${DEMO_COURSE_ID}`}>
-                  <Button size="sm" className="font-semibold text-sm glow-sm">
-                    Watch Free Preview
+                  <Button size="sm" className="font-semibold text-xs sm:text-sm glow-sm px-3 sm:px-4">
+                    <span className="hidden sm:inline">Watch Free Preview</span>
+                    <span className="sm:hidden">Preview</span>
                   </Button>
                 </Link>
               </>

@@ -384,21 +384,29 @@ export default function FifteenQuestions() {
           variants={fadeUp}
           className="mx-auto mt-12 max-w-xl text-center"
         >
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-8">
-              <p className="text-base italic text-foreground/85 md:text-lg leading-relaxed">
+          <div className="grid gap-6 md:grid-cols-3">
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-6 py-7">
+              <p className="text-sm italic text-foreground/85 md:text-base leading-relaxed">
                 "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
               </p>
               <p className="mt-4 text-sm font-medium text-primary">
                 — Outdoor Living Contractor, Texas
               </p>
             </div>
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-8">
-              <p className="text-base italic text-foreground/85 md:text-lg leading-relaxed">
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-6 py-7">
+              <p className="text-sm italic text-foreground/85 md:text-base leading-relaxed">
                 "I've been with Marshall for years now, he never ceases to amaze how much knowledge and understanding he has about every aspect of construction. He's the best salesperson and operator I've ever come across. Crazy that this is free."
               </p>
               <p className="mt-4 text-sm font-medium text-primary">
                 — Outdoor Design Build Contractor, Kentucky
+              </p>
+            </div>
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-6 py-7">
+              <p className="text-sm italic text-foreground/85 md:text-base leading-relaxed">
+                "The Outdoor Living Contractor Sales Course has changed my entire perspective on how to sell our services. I am much more confident, at ease and successful! Thank you Marshall!"
+              </p>
+              <p className="mt-4 text-sm font-medium text-primary">
+                — Hardscape Contractor, New Jersey
               </p>
             </div>
           </div>

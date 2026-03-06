@@ -6,7 +6,8 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
+const COURSE_PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
+const PROPOSAL_KIT_PRICE_ID = "price_1T82iqJdDAUSVXbNJiIeRTIR";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -20,11 +21,12 @@ Deno.serve(async (req) => {
 
     const origin = req.headers.get("origin") || "https://id-preview--beb5063a-40b6-4aa1-8c26-422ed9f7f363.lovable.app";
 
-    // Support optional email from body (for logged-in users)
     let customerEmail: string | undefined;
+    let includeProposalKit = false;
     try {
       const body = await req.json();
       customerEmail = body?.email;
+      includeProposalKit = body?.include_proposal_kit === true;
     } catch {
       // No body is fine — guest checkout
     }
@@ -38,10 +40,19 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Build line items
+    const lineItems: Array<{ price: string; quantity: number }> = [
+      { price: COURSE_PRICE_ID, quantity: 1 },
+    ];
+
+    if (includeProposalKit) {
+      lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
+    }
+
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : customerEmail,
-      line_items: [{ price: PRICE_ID, quantity: 1 }],
+      line_items: lineItems,
       mode: "payment",
       success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/course/a1b2c3d4-e5f6-7890-abcd-ef1234567890`,
@@ -52,6 +63,7 @@ Deno.serve(async (req) => {
       },
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        include_proposal_kit: includeProposalKit ? "true" : "false",
       },
     });
 

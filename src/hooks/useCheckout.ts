@@ -5,11 +5,14 @@ import { toast } from "sonner";
 export function useCheckout() {
   const [loading, setLoading] = useState(false);
 
-  const startCheckout = async (email?: string) => {
+  const startCheckout = async (email?: string, includeProposalKit?: boolean) => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("create-checkout", {
-        body: email ? { email } : {},
+        body: {
+          ...(email ? { email } : {}),
+          ...(includeProposalKit ? { include_proposal_kit: true } : {}),
+        },
       });
 
       if (error) throw error;

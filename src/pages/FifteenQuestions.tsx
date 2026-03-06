@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb, Play } from "lucide-react";
 import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
-import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
+import videoCover from "@/assets/video-cover.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import { toast } from "sonner";
 
@@ -49,7 +49,7 @@ function WelcomeVideo() {
           onClick={() => setIsPlaying(true)}
         >
           <img
-            src={trailerThumbnail}
+            src={videoCover}
             alt="Marshall Wilkinson welcome video"
             className="w-full h-full object-cover"
           />

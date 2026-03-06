@@ -127,6 +127,42 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          converted: boolean
+          email: string
+          id: string
+          name: string
+          opted_in_at: string
+          source: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          converted?: boolean
+          email: string
+          id?: string
+          name: string
+          opted_in_at?: string
+          source?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          converted?: boolean
+          email?: string
+          id?: string
+          name?: string
+          opted_in_at?: string
+          source?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
       lesson_progress: {
         Row: {
           completed_at: string | null

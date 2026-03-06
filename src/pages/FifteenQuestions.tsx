@@ -183,11 +183,26 @@ export default function FifteenQuestions() {
             className="flex flex-col items-center"
           >
             <div className="relative mb-8">
-              <div className="absolute -inset-4 rounded-2xl bg-primary/5 blur-2xl" />
+              {/* Decorative glow rings */}
+              <div className="absolute -inset-8 rounded-3xl bg-primary/8 blur-3xl" />
+              <div className="absolute -inset-16 rounded-full bg-primary/4 blur-[60px]" />
+              {/* Subtle grid pattern behind */}
+              <div
+                className="absolute -inset-12 opacity-[0.03]"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)",
+                  backgroundSize: "24px 24px",
+                }}
+              />
+              {/* Floating accent dots */}
+              <div className="absolute -top-6 -right-6 h-3 w-3 rounded-full bg-primary/30 blur-[2px]" />
+              <div className="absolute -bottom-4 -left-8 h-2 w-2 rounded-full bg-primary/20 blur-[1px]" />
+              <div className="absolute top-1/3 -right-10 h-1.5 w-1.5 rounded-full bg-primary/25" />
               <img
                 src={cover15Questions}
                 alt="15 High-Ticket Sales Questions guide cover"
-                className="relative w-64 rounded-lg shadow-2xl md:w-72 lg:w-80"
+                className="relative w-72 rounded-lg shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.25)] ring-1 ring-primary/10 md:w-80 lg:w-96"
               />
             </div>
 

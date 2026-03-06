@@ -376,6 +376,24 @@ export default function FifteenQuestions() {
           ))}
         </motion.div>
 
+        {/* ── Testimonial ── */}
+        <motion.div
+          custom={7}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="mx-auto mt-12 max-w-xl text-center"
+        >
+          <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-8">
+            <p className="text-base italic text-foreground/85 md:text-lg leading-relaxed">
+              "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
+            </p>
+            <p className="mt-4 text-sm font-medium text-primary">
+              — Outdoor Living Contractor, Texas
+            </p>
+          </div>
+        </motion.div>
+
         {/* Marshall credit */}
         <p className="mt-10 text-center text-sm text-muted-foreground">
           Created by <span className="font-medium text-foreground">Marshall Wilkinson</span> — Founder, ALP Outdoor Living Sales

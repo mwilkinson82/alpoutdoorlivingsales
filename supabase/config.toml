@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.send-advisory-notification]
 verify_jwt = false
+
+[functions.push-to-kajabi]
+verify_jwt = false

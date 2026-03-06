@@ -37,6 +37,7 @@ const App = () => (
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/fifteenquestions" element={<FifteenQuestions />} />
             <Route path="/fifteenquestions-thankyou" element={<FifteenQuestionsThankYou />} />
+            <Route path="/enroll" element={<Enroll />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

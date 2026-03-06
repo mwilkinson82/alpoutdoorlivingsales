@@ -12,6 +12,8 @@ import Library from "./pages/Library";
 import CoursePlayer from "./pages/CoursePlayer";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import Account from "./pages/Account";
+import FifteenQuestions from "./pages/FifteenQuestions";
+import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();

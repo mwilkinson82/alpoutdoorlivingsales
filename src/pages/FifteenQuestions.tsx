@@ -24,10 +24,11 @@ const bullets = [
   "How to uncover the real reason homeowners buy — before presenting price",
   "The questions that make homeowners sell themselves on premium solutions",
   "Why most contractors lose the deal in the first 10 minutes — and how to fix it",
+  "Why homeowners say \"let me think about it\" — and what it actually means",
 ];
 
 const stats = [
-  { value: "$2.5B+", label: "In Construction Sales" },
+  { value: "$2.5B+", label: "Closed in Construction Sales" },
   { value: "1,000+", label: "Contractors Trained" },
   { value: "20+", label: "Years in the Industry" },
 ];
@@ -110,7 +111,7 @@ function OptInForm({
         type="submit"
         size="lg"
         disabled={loading}
-        className="w-full glow-md text-base font-semibold h-12"
+        className="w-full glow-md font-semibold h-14 text-[15px]"
       >
         {loading ? (
           <Loader2 className="h-5 w-5 animate-spin" />
@@ -123,6 +124,9 @@ function OptInForm({
       </Button>
       <p className="text-center text-[11px] text-muted-foreground/70">
         Free instant download · No spam · Unsubscribe anytime
+      </p>
+      <p className="text-center text-[11px] text-muted-foreground/50">
+        Takes less than 10 seconds.
       </p>
     </form>
   );
@@ -194,7 +198,7 @@ export default function FifteenQuestions() {
               className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
             >
               The 15 Questions That Separate{" "}
-              <span className="text-gradient">$35K Contractors</span> From{" "}
+              <span className="text-gradient">$35K Outdoor Living Contractors</span> From{" "}
               <span className="text-gradient">$140K Contractors</span>
             </motion.h1>
 
@@ -307,7 +311,7 @@ export default function FifteenQuestions() {
           className="mx-auto mt-20 max-w-2xl"
         >
           <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-primary">
-            Hear it from Marshall
+            Watch: Why Most Contractors Lose the Sale
           </p>
           <WelcomeVideo />
           <p className="mt-4 text-center text-sm italic text-muted-foreground">
@@ -324,12 +328,13 @@ export default function FifteenQuestions() {
           className="mx-auto mt-20 max-w-2xl text-center"
         >
           <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-            Why Most Contractors <span className="text-gradient">Lose the Sale</span>
+            Why Most Outdoor Living Contractors <span className="text-gradient">Lose the Sale</span>
           </h2>
           <div className="mx-auto mt-1 h-px w-12 bg-primary/40" />
           <p className="mt-5 text-base text-muted-foreground md:text-lg">
-            Most contractors try to <span className="italic">sell</span> projects.{" "}
-            <span className="font-medium text-foreground">Professionals diagnose problems.</span>
+            Most contractors try to <span className="italic">sell</span> projects.
+            <br />
+            <span className="font-medium text-foreground">Professionals diagnose problems first.</span>
           </p>
           <p className="mt-3 text-base text-muted-foreground md:text-lg">
             When you ask the right questions, homeowners reveal:

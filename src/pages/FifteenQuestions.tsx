@@ -38,6 +38,40 @@ const whyPoints = [
   { icon: MessageSquare, text: "What problem they need solved" },
 ];
 
+function WelcomeVideo() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <div className="relative overflow-hidden rounded-xl" style={{ paddingTop: "56.25%" }}>
+      {!isPlaying ? (
+        <div
+          className="absolute inset-0 cursor-pointer group"
+          onClick={() => setIsPlaying(true)}
+        >
+          <img
+            src={trailerThumbnail}
+            alt="Marshall Wilkinson welcome video"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/40">
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <Play className="w-7 h-7 md:w-9 md:h-9 text-primary-foreground ml-1" fill="currentColor" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <iframe
+          src="https://iframe.cloudflarestream.com/4b5427aae37bacf10f0c31f235869f76?autoplay=true"
+          loading="lazy"
+          style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+          allowFullScreen
+        />
+      )}
+    </div>
+  );
+}
+
 function OptInForm({
   name,
   setName,

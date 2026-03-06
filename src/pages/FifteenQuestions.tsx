@@ -49,7 +49,7 @@ function WelcomeVideo() {
           onClick={() => setIsPlaying(true)}
         >
           <img
-            src={trailerThumbnail}
+            src={videoCover}
             alt="Marshall Wilkinson welcome video"
             className="w-full h-full object-cover"
           />

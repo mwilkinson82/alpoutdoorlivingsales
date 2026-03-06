@@ -263,6 +263,24 @@ export default function FifteenQuestions() {
           </motion.div>
         </div>
 
+
+        {/* ── Video Section ── */}
+        <motion.div
+          custom={5}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="mx-auto mt-20 max-w-2xl"
+        >
+          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-primary">
+            Hear it from Marshall
+          </p>
+          <WelcomeVideo />
+          <p className="mt-4 text-center text-sm italic text-muted-foreground">
+            "Contractors lose deals because they start talking before they diagnose the problem."
+          </p>
+        </motion.div>
+
         {/* ── Why Contractors Lose Deals Section ── */}
         <motion.div
           custom={5}

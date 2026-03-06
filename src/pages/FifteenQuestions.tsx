@@ -382,30 +382,30 @@ export default function FifteenQuestions() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mx-auto mt-12 max-w-xl text-center"
+          className="mx-auto mt-12 max-w-2xl"
         >
-          <div className="space-y-5 max-w-2xl mx-auto">
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-6 flex flex-col sm:flex-row sm:items-start sm:gap-6">
-              <p className="flex-1 text-base italic text-foreground/85 leading-relaxed">
+          <div className="space-y-4">
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
+              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
                 "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
               </p>
-              <p className="mt-3 sm:mt-0 text-sm font-medium text-primary whitespace-nowrap">
+              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
                 — Outdoor Living Contractor, TX
               </p>
             </div>
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-6 flex flex-col sm:flex-row sm:items-start sm:gap-6">
-              <p className="flex-1 text-base italic text-foreground/85 leading-relaxed">
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
+              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
                 "I've been with Marshall for years now, he never ceases to amaze how much knowledge and understanding he has about every aspect of construction. He's the best salesperson and operator I've ever come across. Crazy that this is free."
               </p>
-              <p className="mt-3 sm:mt-0 text-sm font-medium text-primary whitespace-nowrap">
+              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
                 — Design Build Contractor, KY
               </p>
             </div>
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-8 py-6 flex flex-col sm:flex-row sm:items-start sm:gap-6">
-              <p className="flex-1 text-base italic text-foreground/85 leading-relaxed">
+            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
+              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
                 "The Outdoor Living Contractor Sales Course has changed my entire perspective on how to sell our services. I am much more confident, at ease and successful! Thank you Marshall!"
               </p>
-              <p className="mt-3 sm:mt-0 text-sm font-medium text-primary whitespace-nowrap">
+              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
                 — Hardscape Contractor, NJ
               </p>
             </div>

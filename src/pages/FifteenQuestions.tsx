@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Loader2 } from "lucide-react";
+import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb } from "lucide-react";
 import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import { toast } from "sonner";
@@ -20,8 +20,8 @@ const fadeUp = {
 
 const bullets = [
   "The exact discovery framework used to close $100K+ outdoor living projects",
-  "How to uncover the real pain behind a backyard transformation — before presenting price",
-  "The questions that make homeowners sell themselves on premium packages",
+  "How to uncover the real reason homeowners buy — before presenting price",
+  "The questions that make homeowners sell themselves on premium solutions",
   "Why most contractors lose the deal in the first 10 minutes — and how to fix it",
 ];
 
@@ -30,6 +30,68 @@ const stats = [
   { value: "1,000+", label: "Contractors Trained" },
   { value: "20+", label: "Years in the Industry" },
 ];
+
+const whyPoints = [
+  { icon: Search, text: "What they actually want" },
+  { icon: Lightbulb, text: "Why the project matters now" },
+  { icon: MessageSquare, text: "What problem they need solved" },
+];
+
+function OptInForm({
+  name,
+  setName,
+  email,
+  setEmail,
+  loading,
+  onSubmit,
+  className = "",
+}: {
+  name: string;
+  setName: (v: string) => void;
+  email: string;
+  setEmail: (v: string) => void;
+  loading: boolean;
+  onSubmit: (e: React.FormEvent) => void;
+  className?: string;
+}) {
+  return (
+    <form onSubmit={onSubmit} className={`space-y-3 ${className}`}>
+      <Input
+        placeholder="Your first name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+        className="h-12 bg-secondary/50 border-border/50 text-base"
+      />
+      <Input
+        type="email"
+        placeholder="Your best email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+        className="h-12 bg-secondary/50 border-border/50 text-base"
+      />
+      <Button
+        type="submit"
+        size="lg"
+        disabled={loading}
+        className="w-full glow-md text-base font-semibold h-12"
+      >
+        {loading ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <>
+            Get the 15 Sales Questions
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </>
+        )}
+      </Button>
+      <p className="text-center text-[11px] text-muted-foreground/70">
+        Free instant download · No spam · Unsubscribe anytime
+      </p>
+    </form>
+  );
+}
 
 export default function FifteenQuestions() {
   const navigate = useNavigate();
@@ -44,7 +106,6 @@ export default function FifteenQuestions() {
 
     setLoading(true);
     try {
-      // Save lead to database
       const { error } = await supabase.from("leads").insert({
         name: name.trim(),
         email: email.trim(),
@@ -56,7 +117,6 @@ export default function FifteenQuestions() {
 
       if (error) throw error;
 
-      // Call push-to-kajabi edge function (non-blocking)
       supabase.functions.invoke("push-to-kajabi", {
         body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
       }).catch(console.error);
@@ -77,6 +137,7 @@ export default function FifteenQuestions() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+        {/* ── Hero Section ── */}
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left — Copy */}
           <div>
@@ -102,6 +163,17 @@ export default function FifteenQuestions() {
               <span className="text-gradient">$140K Contractors</span>
             </motion.h1>
 
+            {/* Authority line */}
+            <motion.p
+              custom={1.5}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="mt-3 text-sm font-medium text-primary/80 md:text-base"
+            >
+              Used to close over $2.5B in construction sales and train 1,000+ contractors nationwide.
+            </motion.p>
+
             <motion.p
               custom={2}
               initial="hidden"
@@ -109,8 +181,8 @@ export default function FifteenQuestions() {
               variants={fadeUp}
               className="mt-4 text-base text-muted-foreground md:text-lg"
             >
-              The professional discovery framework used to close high-ticket
-              outdoor living projects — without discounting, chasing, or
+              The discovery questions used to diagnose homeowner pain and close
+              $100K+ outdoor living projects — without discounting, chasing, or
               losing authority.
             </motion.p>
 
@@ -129,49 +201,23 @@ export default function FifteenQuestions() {
               ))}
             </motion.ul>
 
-            {/* Form — mobile only (shows below bullets on small screens) */}
-            <motion.form
+            {/* Form — mobile only */}
+            <motion.div
               custom={4}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              onSubmit={handleSubmit}
-              className="mt-8 space-y-3 lg:hidden"
+              className="mt-8 lg:hidden"
             >
-              <Input
-                placeholder="Your first name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="h-12 bg-secondary/50 border-border/50 text-base"
+              <OptInForm
+                name={name}
+                setName={setName}
+                email={email}
+                setEmail={setEmail}
+                loading={loading}
+                onSubmit={handleSubmit}
               />
-              <Input
-                type="email"
-                placeholder="Your best email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-12 bg-secondary/50 border-border/50 text-base"
-              />
-              <Button
-                type="submit"
-                size="lg"
-                disabled={loading}
-                className="w-full glow-md text-base font-semibold h-12"
-              >
-                {loading ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <>
-                    Send Me the Guide
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Free instant download. No spam. Unsubscribe anytime.
-              </p>
-            </motion.form>
+            </motion.div>
           </div>
 
           {/* Right — PDF mockup + form (desktop) */}
@@ -183,10 +229,8 @@ export default function FifteenQuestions() {
             className="flex flex-col items-center"
           >
             <div className="relative mb-8">
-              {/* Decorative glow rings */}
               <div className="absolute -inset-8 rounded-3xl bg-primary/8 blur-3xl" />
               <div className="absolute -inset-16 rounded-full bg-primary/4 blur-[60px]" />
-              {/* Subtle grid pattern behind */}
               <div
                 className="absolute -inset-12 opacity-[0.03]"
                 style={{
@@ -195,7 +239,6 @@ export default function FifteenQuestions() {
                   backgroundSize: "24px 24px",
                 }}
               />
-              {/* Floating accent dots */}
               <div className="absolute -top-6 -right-6 h-3 w-3 rounded-full bg-primary/30 blur-[2px]" />
               <div className="absolute -bottom-4 -left-8 h-2 w-2 rounded-full bg-primary/20 blur-[1px]" />
               <div className="absolute top-1/3 -right-10 h-1.5 w-1.5 rounded-full bg-primary/25" />
@@ -207,50 +250,57 @@ export default function FifteenQuestions() {
             </div>
 
             {/* Form — desktop only */}
-            <form
+            <OptInForm
+              name={name}
+              setName={setName}
+              email={email}
+              setEmail={setEmail}
+              loading={loading}
               onSubmit={handleSubmit}
-              className="hidden w-full max-w-sm space-y-3 lg:block"
-            >
-              <Input
-                placeholder="Your first name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                className="h-12 bg-secondary/50 border-border/50 text-base"
-              />
-              <Input
-                type="email"
-                placeholder="Your best email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="h-12 bg-secondary/50 border-border/50 text-base"
-              />
-              <Button
-                type="submit"
-                size="lg"
-                disabled={loading}
-                className="w-full glow-md text-base font-semibold h-12"
-              >
-                {loading ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  <>
-                    Send Me the Guide
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Free instant download. No spam. Unsubscribe anytime.
-              </p>
-            </form>
+              className="hidden w-full max-w-sm lg:block"
+            />
           </motion.div>
         </div>
 
-        {/* Credibility bar */}
+        {/* ── Why Contractors Lose Deals Section ── */}
         <motion.div
           custom={5}
+          initial="hidden"
+          animate="visible"
+          variants={fadeUp}
+          className="mx-auto mt-20 max-w-2xl text-center"
+        >
+          <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
+            Why Most Contractors <span className="text-gradient">Lose the Sale</span>
+          </h2>
+          <div className="mx-auto mt-1 h-px w-12 bg-primary/40" />
+          <p className="mt-5 text-base text-muted-foreground md:text-lg">
+            Most contractors try to <span className="italic">sell</span> projects.{" "}
+            <span className="font-medium text-foreground">Professionals diagnose problems.</span>
+          </p>
+          <p className="mt-3 text-base text-muted-foreground md:text-lg">
+            When you ask the right questions, homeowners reveal:
+          </p>
+
+          <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+            {whyPoints.map((p, i) => (
+              <div key={i} className="flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+                  <p.icon className="h-4 w-4 text-primary" />
+                </div>
+                <span className="text-sm font-medium text-foreground/90">{p.text}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-base font-medium text-foreground/80">
+            This guide gives you the 15 questions that reveal those answers.
+          </p>
+        </motion.div>
+
+        {/* ── Credibility bar ── */}
+        <motion.div
+          custom={6}
           initial="hidden"
           animate="visible"
           variants={fadeUp}

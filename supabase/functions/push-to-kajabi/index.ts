@@ -22,7 +22,8 @@ Deno.serve(async (req) => {
     // --- Send PDF via Resend ---
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
     if (resendApiKey) {
-      const pdfUrl = `${Deno.env.get("SUPABASE_URL")?.replace("/rest/v1", "")}/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf`;
+      const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
+      const pdfUrl = `${supabaseUrl}/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf`;
 
       await fetch("https://api.resend.com/emails", {
         method: "POST",

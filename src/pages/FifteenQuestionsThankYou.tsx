@@ -78,6 +78,17 @@ export default function FifteenQuestionsThankYou() {
             The <span className="font-medium text-foreground">15 High-Ticket Sales Questions</span> guide
             is on its way to your inbox. Check your email in the next few minutes.
           </p>
+          <a
+            href="https://htckpzbqswytdileyczv.supabase.co/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-block"
+          >
+            <Button variant="outline" size="sm" className="text-sm">
+              Download Now
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            </Button>
+          </a>
         </motion.div>
 
         {/* Video section */}

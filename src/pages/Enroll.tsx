@@ -201,7 +201,7 @@ export default function Enroll() {
           <div className="rounded-xl border border-border bg-card p-6">
             <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Typical Contractor Sales Process</h3>
             <ul className="space-y-3">
-              {["Show up", "Answer questions", "Quote a number", "Hope for a yes"].map((item) => (
+              {["Show up unprepared", "Answer homeowner questions", "Drop a price", "Chase the deal"].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
                   <X className="h-4 w-4 text-destructive/60 shrink-0" /> {item}
                 </li>

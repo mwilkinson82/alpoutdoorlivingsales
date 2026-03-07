@@ -14,13 +14,9 @@ import {
   Shield,
   Target,
   TrendingUp,
-  ArrowUp,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import marshallSpeaking from "@/assets/marshall-speaking.jpg";
-import courseCover from "@/assets/course-cover.jpg";
 import certificateMockup from "@/assets/certificate-mockup.png";
 
 import coverDealMaking from "@/assets/resources/cover-deal-making.jpg";
@@ -37,6 +33,31 @@ const fadeUp = {
     y: 0,
     transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
   }),
+};
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const staggerItem = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, ease: "easeOut" as const },
+  },
 };
 
 const ladderSteps = [
@@ -156,7 +177,8 @@ export default function Enroll() {
           <motion.div custom={3} initial="hidden" animate="visible" variants={fadeUp} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button size="lg" className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md" onClick={handleBuyNow} disabled={checkoutLoading}>
               <DollarSign className="h-4 w-4" />
-              {checkoutLoading ? "Loading…" : `Start Closing High-Ticket Projects Today — $${totalPrice}`}
+              <span className="sm:hidden">{checkoutLoading ? "Loading…" : `Get Instant Access — $${totalPrice}`}</span>
+              <span className="hidden sm:inline">{checkoutLoading ? "Loading…" : `Start Closing High-Ticket Projects Today — $${totalPrice}`}</span>
             </Button>
             <Link to={`/course/${DEMO_COURSE_ID}`}>
               <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 px-8 text-base">
@@ -168,16 +190,28 @@ export default function Enroll() {
       </section>
 
       {/* ── DECISION LADDER ── */}
-      <section className="border-t border-border/30 py-16 lg:py-24">
+      <motion.section
+        className="border-t border-border/30 py-16 lg:py-24"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-3xl px-4">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">The Framework</span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground">The ALP Decision Ladder™</h2>
             <p className="mt-4 text-muted-foreground">Every homeowner decision follows a predictable psychological sequence. When one step becomes unstable, objections appear.</p>
           </div>
-          <div className="mt-12 space-y-0">
+          <motion.div
+            className="mt-12 space-y-0"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer}
+          >
             {ladderSteps.map((step, i) => (
-              <div key={step.title} className="relative flex items-stretch">
+              <motion.div key={step.title} className="relative flex items-stretch" variants={staggerItem}>
                 <div className="flex flex-col items-center mr-5 sm:mr-8">
                   <div className="w-3 h-3 rounded-full bg-primary border-2 border-primary shadow-[0_0_12px_hsl(38_92%_60%/0.4)] shrink-0 mt-6" />
                   {i < ladderSteps.length - 1 && <div className="w-0.5 flex-1 bg-gradient-to-b from-primary/60 to-primary/20" />}
@@ -189,16 +223,22 @@ export default function Enroll() {
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground pl-8 sm:pl-9">{step.description}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── COMPARISON ── */}
-      <section className="border-t border-border/30 bg-card/50 py-16">
+      <motion.section
+        className="border-t border-border/30 bg-card/50 py-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-4xl px-4 grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <motion.div className="rounded-xl border border-border bg-card p-6" variants={staggerItem}>
             <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Typical Contractor Sales Process</h3>
             <ul className="space-y-3">
               {["Show up unprepared", "Answer homeowner questions", "Drop a price", "Chase the deal"].map((item) => (
@@ -207,8 +247,8 @@ export default function Enroll() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="rounded-xl border border-primary/30 bg-card p-6 glow-sm">
+          </motion.div>
+          <motion.div className="rounded-xl border border-primary/30 bg-card p-6 glow-sm" variants={staggerItem}>
             <h3 className="font-display text-base font-bold text-primary mb-4">The ALP Sales Method</h3>
             <ul className="space-y-3">
               {["Control the meeting structure", "Diagnose the real problem", "Anchor the investment window", "Stabilize every decision in the ladder"].map((item) => (
@@ -217,57 +257,93 @@ export default function Enroll() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── BENEFITS ── */}
-      <section className="border-t border-border/30 py-16 lg:py-24">
+      <motion.section
+        className="border-t border-border/30 py-16 lg:py-24"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-5xl px-4">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">What You'll Gain</span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground">Built for Contractors Who Want More</h2>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          <motion.div
+            className="mt-12 grid gap-6 sm:grid-cols-2"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer}
+          >
             {benefits.map((b) => (
-              <div key={b.title} className="rounded-xl border border-border bg-card p-6">
+              <motion.div key={b.title} className="rounded-xl border border-border bg-card p-6" variants={staggerItem}>
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
                   <b.icon className="h-5 w-5 text-primary" />
                 </div>
                 <h3 className="font-display text-lg font-semibold text-foreground">{b.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{b.description}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── TOOLKIT PREVIEW ── */}
-      <section className="border-t border-border/30 bg-card/50 py-16">
+      <motion.section
+        className="border-t border-border/30 bg-card/50 py-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-5xl px-4">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">Included Resources</span>
             <h2 className="mt-3 font-display text-2xl font-bold text-foreground">The ALP Sales Toolkit</h2>
             <p className="mt-3 text-sm text-muted-foreground">Scripts, frameworks, and field tools — included with your enrollment.</p>
           </div>
-          <div className="mt-10 flex justify-center gap-4 flex-wrap">
+          <motion.div
+            className="mt-10 flex justify-center gap-4 flex-wrap"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer}
+          >
             {coverMockups.map((c) => (
-              <img key={c.alt} src={c.src} alt={c.alt} className="h-40 w-auto rounded-lg shadow-lg border border-border/30 md:h-52" loading="lazy" />
+              <motion.img key={c.alt} src={c.src} alt={c.alt} className="h-40 w-auto rounded-lg shadow-lg border border-border/30 md:h-52" loading="lazy" variants={staggerItem} />
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── TESTIMONIALS ── */}
-      <section className="border-t border-border/30 py-16 lg:py-24">
+      <motion.section
+        className="border-t border-border/30 py-16 lg:py-24"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-5xl px-4">
           <div className="text-center">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">Results That Speak</span>
             <h2 className="mt-3 font-display text-3xl font-bold text-foreground">Contractors Are Winning</h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <motion.div
+            className="mt-12 grid gap-6 md:grid-cols-3"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={staggerContainer}
+          >
             {testimonials.map((t) => (
-              <div key={t.name} className="rounded-xl border border-border bg-card p-6">
+              <motion.div key={t.name} className="rounded-xl border border-border bg-card p-6" variants={staggerItem}>
                 <div className="mb-3 flex gap-0.5">
                   {Array.from({ length: t.stars }).map((_, j) => (
                     <Star key={j} className="h-4 w-4 fill-primary text-primary" />
@@ -279,14 +355,20 @@ export default function Enroll() {
                   <p className="text-sm font-semibold text-foreground">{t.name}</p>
                   <p className="text-xs text-muted-foreground">{t.role}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── CERTIFICATION ── */}
-      <section className="border-t border-border/30 bg-card/50 py-16">
+      <motion.section
+        className="border-t border-border/30 bg-card/50 py-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-3xl px-4 text-center">
           <Award className="mx-auto h-10 w-10 text-primary mb-4" />
           <h2 className="font-display text-2xl font-bold text-foreground">Become ALP Certified</h2>
@@ -296,12 +378,18 @@ export default function Enroll() {
             <img src={certificateMockup} alt="ALP Certificate" className="w-full h-auto" loading="lazy" />
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── WHO THIS IS FOR ── */}
-      <section className="border-t border-border/30 py-16">
+      <motion.section
+        className="border-t border-border/30 py-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-4xl px-4 grid gap-6 md:grid-cols-2">
-          <div className="rounded-xl border border-primary/30 bg-card p-6">
+          <motion.div className="rounded-xl border border-primary/30 bg-card p-6" variants={staggerItem}>
             <h3 className="font-display text-base font-bold text-primary mb-4">This Is For</h3>
             <ul className="space-y-3">
               {["Outdoor living contractors", "Pool builders", "Hardscape companies", "Landscape design/build firms", "Outdoor kitchen installers"].map((item) => (
@@ -310,8 +398,8 @@ export default function Enroll() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-6">
+          </motion.div>
+          <motion.div className="rounded-xl border border-border bg-card p-6" variants={staggerItem}>
             <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Not For</h3>
             <ul className="space-y-3">
               {["Low-bid contractors", "Companies competing on price", "DIY homeowners"].map((item) => (
@@ -320,12 +408,18 @@ export default function Enroll() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── FINAL CTA WITH ORDER BUMP ── */}
-      <section className="border-t border-border/30 py-16 lg:py-24">
+      <motion.section
+        className="border-t border-border/30 py-16 lg:py-24"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+      >
         <div className="mx-auto max-w-xl px-4 text-center">
           <h2 className="font-display text-3xl font-bold text-foreground lg:text-4xl">
             Ready to Control <span className="text-gradient">the Deal?</span>
@@ -362,7 +456,8 @@ export default function Enroll() {
               disabled={checkoutLoading}
             >
               <DollarSign className="h-5 w-5" />
-              {checkoutLoading ? "Loading…" : `Get Instant Access to the ALP Sales System — $${totalPrice}`}
+              <span className="sm:hidden">{checkoutLoading ? "Loading…" : `Get Instant Access — $${totalPrice}`}</span>
+              <span className="hidden sm:inline">{checkoutLoading ? "Loading…" : `Get Instant Access to the ALP Sales System — $${totalPrice}`}</span>
             </Button>
             {includeProposalKit && (
               <p className="text-xs text-muted-foreground">
@@ -377,7 +472,7 @@ export default function Enroll() {
             Watch the first lesson free →
           </Link>
         </div>
-      </section>
+      </motion.section>
 
       {/* Footer */}
       <footer className="border-t border-border bg-card/50 py-8">

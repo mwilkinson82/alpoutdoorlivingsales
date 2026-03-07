@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Dialog,
   DialogContent,
@@ -214,30 +215,44 @@ export function OrderBumpModal({
         </DialogContent>
       </Dialog>
 
-      {/* Lightbox overlay */}
-      {lightboxOpen && (
+      {/* Lightbox overlay — portaled to document.body to escape Dialog z-index */}
+      {lightboxOpen && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+          className="fixed inset-0 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+          style={{ zIndex: 99999 }}
           onClick={() => setLightboxOpen(false)}
+          onTouchEnd={(e) => {
+            if (e.target === e.currentTarget) {
+              setLightboxOpen(false);
+            }
+          }}
         >
           <button
             type="button"
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               setLightboxOpen(false);
             }}
-            className="absolute top-3 right-3 z-[110] flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white active:bg-white/40 transition-colors"
+            onTouchEnd={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setLightboxOpen(false);
+            }}
+            className="absolute top-4 right-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/25 text-white active:bg-white/50 transition-colors"
+            style={{ zIndex: 100000 }}
             aria-label="Close preview"
           >
-            <X className="h-6 w-6" />
+            <X className="h-7 w-7" />
           </button>
           <img
             src={proposalKitOverview}
             alt="ALP Proposal Template Kit Overview"
-            className="max-h-[90vh] max-w-full rounded-lg shadow-2xl object-contain"
+            className="max-h-[85vh] max-w-full rounded-lg shadow-2xl object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

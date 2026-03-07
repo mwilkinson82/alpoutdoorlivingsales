@@ -170,11 +170,10 @@ export default function Library() {
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                     <Button
-                      onClick={() => startCheckout(user?.email)}
-                      disabled={checkoutLoading}
+                      onClick={() => setOrderBumpOpen(true)}
                       className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6"
                     >
-                      {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+                      Buy Now — $297
                     </Button>
                     <Link to={`/course/${allCourses[0].id}`}>
                       <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">

@@ -1,0 +1,1 @@
+UPDATE leads SET email_delivered = true, delivered_at = now() WHERE id = 'e4ab1786-23ff-46a1-9d4f-95931dcc9cdf';

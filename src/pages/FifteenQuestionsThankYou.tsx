@@ -80,8 +80,7 @@ export default function FifteenQuestionsThankYou() {
           </p>
           <a
             href="/resources/ALP_15_Sales_Questions_v2.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            download="ALP_15_Sales_Questions.pdf"
             className="mt-4 inline-block"
           >
             <Button variant="outline" size="sm" className="text-sm">

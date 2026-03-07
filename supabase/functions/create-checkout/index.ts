@@ -23,10 +23,12 @@ Deno.serve(async (req) => {
 
     let customerEmail: string | undefined;
     let includeProposalKit = false;
+    let upsellPriceId: string | undefined;
     try {
       const body = await req.json();
       customerEmail = body?.email;
       includeProposalKit = body?.include_proposal_kit === true;
+      upsellPriceId = body?.upsell_price_id;
     } catch {
       // No body is fine — guest checkout
     }
@@ -41,12 +43,16 @@ Deno.serve(async (req) => {
     }
 
     // Build line items
-    const lineItems: Array<{ price: string; quantity: number }> = [
-      { price: COURSE_PRICE_ID, quantity: 1 },
-    ];
+    const lineItems: Array<{ price: string; quantity: number }> = [];
 
-    if (includeProposalKit) {
-      lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
+    if (upsellPriceId) {
+      // Upsell-only checkout (e.g. Live Q&A)
+      lineItems.push({ price: upsellPriceId, quantity: 1 });
+    } else {
+      lineItems.push({ price: COURSE_PRICE_ID, quantity: 1 });
+      if (includeProposalKit) {
+        lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
+      }
     }
 
     const session = await stripe.checkout.sessions.create({

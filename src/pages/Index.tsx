@@ -1191,8 +1191,8 @@ export default function Index() {
         </div>
       </footer>
 
-      {/* Purchase prompt modal */}
-      <PurchasePromptModal open={purchaseModalOpen} onOpenChange={setPurchaseModalOpen} />
+      {/* Order bump modal */}
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} />
     </div>
   );
 }

@@ -28,6 +28,7 @@ export default function CoursePlayer() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [orderBumpOpen, setOrderBumpOpen] = useState(false);
   const { startCheckout, loading: checkoutLoading } = useCheckout();
 
   // Fetch course

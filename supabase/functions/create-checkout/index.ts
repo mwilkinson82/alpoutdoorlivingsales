@@ -80,6 +80,7 @@ Deno.serve(async (req) => {
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
         include_proposal_kit: includeProposalKit ? "true" : "false",
+        include_live_qa: includeLiveQa ? "true" : "false",
         is_live_qa_upsell: isUpsell ? "true" : "false",
       },
     });

@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
         // Check if purchase already exists
         const { data: existing } = await adminClient
           .from("user_purchases")
-          .select("id")
+          .select("id, has_proposal_kit")
           .eq("user_id", user.id)
           .eq("course_id", courseId)
           .maybeSingle();

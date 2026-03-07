@@ -13,7 +13,7 @@ const PROPOSAL_KIT_FILES = [
   { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
 ];
 
-const COURSE_URL = "https://alpoutdoorlivingsales.lovable.app";
+const COURSE_URL = "https://alpsalestraining.com";
 
 async function generateSignedUrls(supabaseUrl: string, serviceRoleKey: string): Promise<{ label: string; url: string }[]> {
   const results: { label: string; url: string }[] = [];

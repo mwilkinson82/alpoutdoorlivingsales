@@ -56,6 +56,27 @@ Deno.serve(async (req) => {
         });
         const resendBody = await resendRes.text();
         console.log("Resend response status:", resendRes.status, "body:", resendBody);
+
+        // Track delivery in leads table
+        if (resendRes.status === 200) {
+          try {
+            const parsed = JSON.parse(resendBody);
+            const adminClient = createClient(
+              Deno.env.get("SUPABASE_URL")!,
+              Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+            );
+            await adminClient
+              .from("leads")
+              .update({
+                email_delivered: true,
+                resend_id: parsed.id || null,
+                delivered_at: new Date().toISOString(),
+              })
+              .eq("email", email);
+          } catch (trackErr) {
+            console.error("Delivery tracking error:", trackErr);
+          }
+        }
       } catch (resendErr) {
         console.error("Resend email error:", resendErr);
       }

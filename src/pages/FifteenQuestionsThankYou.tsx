@@ -79,7 +79,7 @@ export default function FifteenQuestionsThankYou() {
             is on its way to your inbox. Check your email in the next few minutes.
           </p>
           <a
-            href="https://htckpzbqswytdileyczv.supabase.co/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf"
+            href="/resources/ALP_15_Sales_Questions_v2.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-block"

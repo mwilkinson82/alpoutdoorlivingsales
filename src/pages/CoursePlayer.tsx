@@ -304,7 +304,7 @@ export default function CoursePlayer() {
 
           {/* Upsell sidebar (below lesson list on mobile) */}
           <div className="mt-6 lg:hidden">
-            <UpsellSidebar hasPurchased={hasPurchased} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
+            <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
           </div>
           {/* Certificate (mobile) */}
           {user && hasPurchased && courseId && (

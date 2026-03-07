@@ -893,7 +893,7 @@ export default function Index() {
                     pages={card.pages}
                     alt={card.title}
                     gatedAfter={card.pages.length > 1 ? card.pages.length - 1 : undefined}
-                    onPurchasePrompt={() => setPurchaseModalOpen(true)}
+                    onPurchasePrompt={() => setOrderBumpOpen(true)}
                   />
                 </div>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">

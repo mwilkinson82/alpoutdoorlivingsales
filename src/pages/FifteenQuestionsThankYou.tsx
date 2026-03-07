@@ -100,11 +100,11 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-2 text-center text-sm font-medium uppercase tracking-wider text-primary">
             While you wait — watch this
           </p>
-          <p className="mb-1 text-center text-sm text-muted-foreground">
-            This is the exact system used to close $100K+ outdoor living projects.
+          <p className="mb-1 text-center text-sm text-foreground/90 font-medium">
+            This is the exact sales framework used to close $2.5B+ in construction projects.
           </p>
           <p className="mb-5 text-center text-xs text-muted-foreground/70">
-            Marshall Wilkinson has closed over $2.5B in construction sales and trained over 1,000 contractors nationwide.
+            Marshall Wilkinson has trained over 1,000 contractors nationwide using this system.
           </p>
           <WelcomeVideo />
           <p className="mt-2 text-center text-xs text-muted-foreground/60">
@@ -120,11 +120,11 @@ export default function FifteenQuestionsThankYou() {
           variants={fadeUp}
           className="mt-14 text-center"
         >
-          <p className="mb-2 text-muted-foreground">
-            Want to see how the full system works in a real consultation?
+          <p className="mb-2 text-foreground/90 font-medium">
+            Watch how $100K+ outdoor living projects are actually closed.
           </p>
-          <p className="mb-5 text-sm text-foreground/80 font-medium">
-            Watch the first module of the training here.
+          <p className="mb-5 text-sm text-muted-foreground">
+            Watch the first module of the training below.
           </p>
           <Link to={`/course/${DEMO_COURSE_ID}`}>
             <Button size="lg" className="glow-md text-base font-semibold">
@@ -155,6 +155,22 @@ export default function FifteenQuestionsThankYou() {
             <p className="mt-4 text-sm italic text-muted-foreground">
               This preview alone will change how you run your next consultation.
             </p>
+          </div>
+
+          {/* Soft CTA for immediate buyers */}
+          <div className="mt-12 border-t border-border/30 pt-10">
+            <p className="text-sm text-muted-foreground">
+              Already serious about mastering the system?
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground/70">
+              Some professionals skip the preview and go straight to the full training.
+            </p>
+            <Link to={`/enroll`} className="mt-4 inline-block">
+              <Button variant="outline" size="sm" className="text-sm font-medium group">
+                View the Full Program
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Button>
+            </Link>
           </div>
         </motion.div>
 

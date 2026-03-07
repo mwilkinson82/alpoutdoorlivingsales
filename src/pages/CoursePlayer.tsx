@@ -368,8 +368,8 @@ export default function CoursePlayer() {
                     navigate(`/course/${courseId}/${id}`);
                     setSidebarOpen(false);
                   }}
-                  onCheckout={() => startCheckout(user?.email)}
-                  checkoutLoading={checkoutLoading}
+                  onCheckout={() => setOrderBumpOpen(true)}
+                  checkoutLoading={false}
                 />
               </div>
               <div className="border-t border-border pt-4">

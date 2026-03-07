@@ -29,7 +29,7 @@ function WelcomeVideo() {
         >
           <img
             src={trailerThumbnail}
-            alt="Marshall Wilkinson welcome video"
+            alt="Marshall Wilkinson presenting The Outdoor Living Sales System"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/40">
@@ -91,17 +91,26 @@ export default function FifteenQuestionsThankYou() {
           </a>
         </motion.div>
 
-        {/* Video section */}
+        {/* Authority reminder + Video section */}
         <motion.div
           custom={1}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
         >
-          <p className="mb-4 text-center text-sm font-medium uppercase tracking-wider text-primary">
+          <p className="mb-2 text-center text-sm font-medium uppercase tracking-wider text-primary">
             While you wait — watch this
           </p>
+          <p className="mb-1 text-center text-sm text-muted-foreground">
+            This is the exact system used to close $100K+ outdoor living projects.
+          </p>
+          <p className="mb-5 text-center text-xs text-muted-foreground/70">
+            Marshall Wilkinson has closed over $2.5B in construction sales and trained over 1,000 contractors nationwide.
+          </p>
           <WelcomeVideo />
+          <p className="mt-2 text-center text-xs text-muted-foreground/60">
+            (3-minute preview)
+          </p>
         </motion.div>
 
         {/* CTA */}
@@ -112,8 +121,11 @@ export default function FifteenQuestionsThankYou() {
           variants={fadeUp}
           className="mt-10 text-center"
         >
-          <p className="mb-4 text-muted-foreground">
-            Want to see the full sales system in action?
+          <p className="mb-2 text-muted-foreground">
+            Want to see how the full system works in a real consultation?
+          </p>
+          <p className="mb-4 text-sm text-foreground/80 font-medium">
+            See Module 1 of the training here
           </p>
           <Link to={`/course/${DEMO_COURSE_ID}`}>
             <Button size="lg" className="glow-md text-base font-semibold">
@@ -121,15 +133,36 @@ export default function FifteenQuestionsThankYou() {
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
+
+          {/* Preview bullets */}
+          <div className="mt-8 mx-auto max-w-sm text-left">
+            <p className="mb-3 text-sm font-semibold text-foreground">
+              What you'll see in the preview:
+            </p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-primary">•</span>
+                How professionals diagnose homeowner pain
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-primary">•</span>
+                The discovery process that replaces price objections
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="mt-0.5 text-primary">•</span>
+                Why most contractors lose the deal in the first 10 minutes
+              </li>
+            </ul>
+          </div>
         </motion.div>
 
-        {/* Footer note */}
+        {/* Footer note — pushed further down */}
         <motion.p
           custom={3}
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mt-16 text-center text-xs text-muted-foreground"
+          className="mt-24 text-center text-xs text-muted-foreground"
         >
           Didn't get the email? Check your spam folder or{" "}
           <a href="mailto:support@alpoutdoorlivingsales.com" className="text-primary hover:underline">

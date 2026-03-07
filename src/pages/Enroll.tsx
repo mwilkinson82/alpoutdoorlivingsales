@@ -336,7 +336,7 @@ export default function Enroll() {
               disabled={checkoutLoading}
             >
               <DollarSign className="h-5 w-5" />
-              {checkoutLoading ? "Loading…" : `Get Instant Access — $${totalPrice}`}
+              {checkoutLoading ? "Loading…" : `Get Instant Access to the ALP Sales System — $${totalPrice}`}
             </Button>
             {includeProposalKit && (
               <p className="text-xs text-muted-foreground">

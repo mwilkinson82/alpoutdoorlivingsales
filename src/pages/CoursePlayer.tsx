@@ -218,10 +218,10 @@ export default function CoursePlayer() {
               </div>
               <Button
                 className="shrink-0 glow-sm font-semibold"
-                onClick={() => startCheckout(user?.email)}
-                disabled={checkoutLoading}
+                onClick={() => setOrderBumpOpen(true)}
               >
-                {checkoutLoading ? "Loading..." : "Get Full Access"}
+                Get Full Access
+              </Button>
               </Button>
             </div>
           )}

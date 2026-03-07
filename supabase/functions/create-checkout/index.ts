@@ -55,12 +55,16 @@ Deno.serve(async (req) => {
       }
     }
 
+    const isUpsell = !!upsellPriceId;
+
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : customerEmail,
       line_items: lineItems,
       mode: "payment",
-      success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: isUpsell
+        ? `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}&upsell=true`
+        : `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/course/a1b2c3d4-e5f6-7890-abcd-ef1234567890`,
       payment_intent_data: {
         metadata: {
@@ -70,6 +74,7 @@ Deno.serve(async (req) => {
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
         include_proposal_kit: includeProposalKit ? "true" : "false",
+        is_live_qa_upsell: isUpsell ? "true" : "false",
       },
     });
 

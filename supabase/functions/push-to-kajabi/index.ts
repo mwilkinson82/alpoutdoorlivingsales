@@ -55,6 +55,35 @@ Deno.serve(async (req) => {
       } catch (resendErr) {
         console.error("Resend email error:", resendErr);
       }
+
+      // Send notification to Marshall
+      try {
+        await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: "ALP Sales <onboarding@resend.dev>",
+            to: ["wilkinson.marshall@gmail.com"],
+            subject: `New Lead: ${name || "Unknown"} opted in — ${tag}`,
+            html: `
+              <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
+                <h3 style="color:#111;">🔔 New Lead Magnet Opt-In</h3>
+                <table style="width:100%;border-collapse:collapse;">
+                  <tr><td style="padding:6px 0;color:#666;width:80px;"><strong>Name:</strong></td><td style="padding:6px 0;">${name || "—"}</td></tr>
+                  <tr><td style="padding:6px 0;color:#666;"><strong>Email:</strong></td><td style="padding:6px 0;"><a href="mailto:${email}">${email}</a></td></tr>
+                  <tr><td style="padding:6px 0;color:#666;"><strong>Source:</strong></td><td style="padding:6px 0;">${tag}</td></tr>
+                  <tr><td style="padding:6px 0;color:#666;"><strong>Time:</strong></td><td style="padding:6px 0;">${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })} ET</td></tr>
+                </table>
+              </div>
+            `,
+          }),
+        });
+      } catch (notifyErr) {
+        console.error("Notification email error:", notifyErr);
+      }
     } else {
       console.warn("RESEND_API_KEY not configured — skipping email send");
     }

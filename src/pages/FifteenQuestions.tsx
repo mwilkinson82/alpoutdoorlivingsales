@@ -156,6 +156,12 @@ export default function FifteenQuestions() {
 
       if (error) throw error;
 
+      // Send PDF email + notification (critical path)
+      supabase.functions.invoke("send-lead-email", {
+        body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
+      }).catch(console.error);
+
+      // Sync to Kajabi (non-critical, fire-and-forget)
       supabase.functions.invoke("push-to-kajabi", {
         body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
       }).catch(console.error);

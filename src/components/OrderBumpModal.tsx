@@ -222,10 +222,14 @@ export function OrderBumpModal({
         >
           <button
             type="button"
-            onClick={() => setLightboxOpen(false)}
-            className="absolute top-4 right-4 z-10 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxOpen(false);
+            }}
+            className="absolute top-3 right-3 z-[110] flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white active:bg-white/40 transition-colors"
+            aria-label="Close preview"
           >
-            <X className="h-5 w-5" />
+            <X className="h-6 w-6" />
           </button>
           <img
             src={proposalKitOverview}

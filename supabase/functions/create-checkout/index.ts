@@ -56,6 +56,9 @@ Deno.serve(async (req) => {
       if (includeProposalKit) {
         lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
       }
+      if (includeLiveQa) {
+        lineItems.push({ price: LIVE_QA_PRICE_ID, quantity: 1 });
+      }
     }
 
     const isUpsell = !!upsellPriceId;

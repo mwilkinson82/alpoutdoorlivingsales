@@ -7,6 +7,11 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+const log = (step: string, details?: any) => {
+  const d = details ? ` — ${JSON.stringify(details)}` : "";
+  console.log(`[VERIFY-SESSION] ${step}${d}`);
+};
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -15,14 +20,18 @@ Deno.serve(async (req) => {
   try {
     const { session_id } = await req.json();
     if (!session_id) throw new Error("Missing session_id");
+    log("Starting", { session_id });
 
     const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") || "", {
       apiVersion: "2025-08-27.basil",
     });
 
     const session = await stripe.checkout.sessions.retrieve(session_id);
+    log("Stripe session retrieved", { payment_status: session.payment_status, amount_total: session.amount_total });
 
-    if (session.payment_status !== "paid") {
+    // Accept both "paid" and "no_payment_required" (100% coupon)
+    if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") {
+      log("Payment not completed", { payment_status: session.payment_status });
       return new Response(
         JSON.stringify({ error: "Payment not completed" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -35,19 +44,43 @@ Deno.serve(async (req) => {
       ? session.payment_intent
       : session.payment_intent?.id;
 
+    const hasProposalKit = session.metadata?.include_proposal_kit === "true";
+    const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
+
+    log("Session details", { courseId, customerEmail, hasProposalKit, isLiveQA });
+
+    // Build line items for receipt
+    const lineItems: { description: string; amount: number }[] = [
+      { description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 },
+    ];
+    if (hasProposalKit) {
+      lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
+    }
+    if (isLiveQA) {
+      lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
+    }
+    const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
+    const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
     // If the request includes an auth token, record the purchase now
     const authHeader = req.headers.get("Authorization");
     if (authHeader) {
+      log("Authenticated request — recording purchase");
       const supabase = createClient(
         Deno.env.get("SUPABASE_URL") ?? "",
         Deno.env.get("SUPABASE_ANON_KEY") ?? ""
       );
 
       const token = authHeader.replace("Bearer ", "");
-      const { data: { user } } = await supabase.auth.getUser(token);
+      const { data: { user }, error: userError } = await supabase.auth.getUser(token);
+
+      if (userError) {
+        log("Auth error", { message: userError.message });
+      }
 
       if (user && courseId) {
-        // Use service role to insert purchase (RLS might block anon)
+        log("User authenticated", { userId: user.id, email: user.email });
+
         const adminClient = createClient(
           Deno.env.get("SUPABASE_URL") ?? "",
           Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
@@ -61,11 +94,10 @@ Deno.serve(async (req) => {
           .eq("course_id", courseId)
           .maybeSingle();
 
-        const hasProposalKit = session.metadata?.include_proposal_kit === "true";
-        const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
         let isNewPurchase = false;
 
         if (!existing) {
+          log("Recording new purchase");
           await adminClient.from("user_purchases").insert({
             user_id: user.id,
             course_id: courseId,
@@ -74,23 +106,13 @@ Deno.serve(async (req) => {
           });
           isNewPurchase = true;
         } else if (hasProposalKit && !existing.has_proposal_kit) {
+          log("Updating existing purchase with proposal kit");
           await adminClient.from("user_purchases")
             .update({ has_proposal_kit: true })
             .eq("id", existing.id);
+        } else {
+          log("Purchase already exists, skipping");
         }
-
-        // Build line items for receipt
-        const lineItems: { description: string; amount: number }[] = [
-          { description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 },
-        ];
-        if (hasProposalKit) {
-          lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
-        }
-        if (isLiveQA) {
-          lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
-        }
-        const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
-        const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
         // Send purchase emails
         const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -98,8 +120,10 @@ Deno.serve(async (req) => {
         const shouldSendProposalKit = hasProposalKit && (isNewPurchase || !existing?.has_proposal_kit);
         const shouldSendLiveQA = isLiveQA;
 
+        log("Sending emails", { welcome: shouldSendWelcome, proposalKit: shouldSendProposalKit, liveQA: shouldSendLiveQA, receipt: isNewPurchase });
+
         try {
-          await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+          const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -118,30 +142,21 @@ Deno.serve(async (req) => {
               payment_date: paymentDate,
             }),
           });
+          const emailBody = await emailRes.text();
+          log("Email function response", { status: emailRes.status, body: emailBody });
         } catch (emailErr) {
-          console.error("Failed to send purchase emails:", emailErr);
+          log("Email function FAILED", { error: String(emailErr) });
         }
+      } else {
+        log("No user or courseId — skipping purchase recording");
       }
     } else {
-      // Guest checkout — send welcome + receipt immediately
+      // Guest checkout
+      log("Guest checkout — sending emails directly");
       const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-      const hasProposalKit = session.metadata?.include_proposal_kit === "true";
-      const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
-
-      const lineItems: { description: string; amount: number }[] = [
-        { description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 },
-      ];
-      if (hasProposalKit) {
-        lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
-      }
-      if (isLiveQA) {
-        lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
-      }
-      const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
-      const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
       try {
-        await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+        const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -160,11 +175,14 @@ Deno.serve(async (req) => {
             payment_date: paymentDate,
           }),
         });
+        const emailBody = await emailRes.text();
+        log("Guest email function response", { status: emailRes.status, body: emailBody });
       } catch (emailErr) {
-        console.error("Failed to send guest purchase emails:", emailErr);
+        log("Guest email function FAILED", { error: String(emailErr) });
       }
     }
 
+    log("Returning success");
     return new Response(
       JSON.stringify({
         paid: true,
@@ -175,7 +193,7 @@ Deno.serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error: any) {
-    console.error("Verify session error:", error);
+    log("FATAL ERROR", { message: error.message });
     return new Response(
       JSON.stringify({ error: error.message }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 }

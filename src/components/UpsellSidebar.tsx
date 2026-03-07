@@ -35,7 +35,7 @@ interface UpsellSidebarProps {
   courseId?: string;
 }
 
-export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading, courseId }: UpsellSidebarProps) {
+export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checkoutLoading, courseId }: UpsellSidebarProps) {
   const [advisoryOpen, setAdvisoryOpen] = useState(false);
   const [downloading, setDownloading] = useState<string | null>(null);
 

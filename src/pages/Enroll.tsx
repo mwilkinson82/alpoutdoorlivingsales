@@ -298,6 +298,32 @@ export default function Enroll() {
         </div>
       </section>
 
+      {/* ── WHO THIS IS FOR ── */}
+      <section className="border-t border-border/30 py-16">
+        <div className="mx-auto max-w-4xl px-4 grid gap-6 md:grid-cols-2">
+          <div className="rounded-xl border border-primary/30 bg-card p-6">
+            <h3 className="font-display text-base font-bold text-primary mb-4">This Is For</h3>
+            <ul className="space-y-3">
+              {["Outdoor living contractors", "Pool builders", "Hardscape companies", "Landscape design/build firms", "Outdoor kitchen installers"].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+                  <Check className="h-4 w-4 text-primary shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Not For</h3>
+            <ul className="space-y-3">
+              {["Low-bid contractors", "Companies competing on price", "DIY homeowners"].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <X className="h-4 w-4 text-destructive/60 shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* ── FINAL CTA WITH ORDER BUMP ── */}
       <section className="border-t border-border/30 py-16 lg:py-24">
         <div className="mx-auto max-w-xl px-4 text-center">

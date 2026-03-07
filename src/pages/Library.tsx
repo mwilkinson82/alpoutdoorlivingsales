@@ -282,6 +282,7 @@ export default function Library() {
           )}
         </section>
       </main>
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} />
     </div>
   );
 }

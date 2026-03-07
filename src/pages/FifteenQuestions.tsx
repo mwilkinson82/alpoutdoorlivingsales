@@ -48,9 +48,11 @@ function QuickVideo() {
     <div className="relative overflow-hidden rounded-xl" style={{ paddingTop: "56.25%" }}>
       {!isPlaying ? (
         <div
-          className="absolute inset-0 cursor-pointer group bg-muted"
+          className="absolute inset-0 cursor-pointer group"
           onClick={() => setIsPlaying(true)}
         >
+          <img src={videoThumbnail} alt="Watch quick explanation" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors" />
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
               <Play className="w-7 h-7 md:w-9 md:h-9 text-primary-foreground ml-1" fill="currentColor" />

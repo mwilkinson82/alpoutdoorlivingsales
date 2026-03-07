@@ -118,7 +118,7 @@ export default function FifteenQuestionsThankYou() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mt-10 text-center"
+          className="mt-14 text-center"
         >
           <p className="mb-2 text-muted-foreground">
             Want to see how the full system works in a real consultation?

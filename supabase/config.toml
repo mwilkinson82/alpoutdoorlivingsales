@@ -12,6 +12,9 @@ verify_jwt = false
 [functions.push-to-kajabi]
 verify_jwt = false
 
+[functions.send-lead-email]
+verify_jwt = false
+
 [functions.send-purchase-emails]
 verify_jwt = false
 

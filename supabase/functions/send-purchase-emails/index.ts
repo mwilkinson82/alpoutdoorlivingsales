@@ -13,7 +13,7 @@ const PROPOSAL_KIT_FILES = [
   { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
 ];
 
-const COURSE_URL = "https://alpoutdoorlivingsales.lovable.app";
+const COURSE_URL = "https://alpsalestraining.com";
 
 async function generateSignedUrls(supabaseUrl: string, serviceRoleKey: string): Promise<{ label: string; url: string }[]> {
   const results: { label: string; url: string }[] = [];
@@ -174,7 +174,7 @@ function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: numb
         <p style="margin:0;font-size:13px;color:#666;">
           <strong>Date:</strong> ${paymentDate}<br/>
           <strong>Payment method:</strong> Credit card via Stripe<br/>
-          <strong>Access:</strong> Lifetime — log in anytime at <a href="${COURSE_URL}" style="color:#d4982a;">alpoutdoorlivingsales.lovable.app</a>
+          <strong>Access:</strong> Lifetime — log in anytime at <a href="${COURSE_URL}" style="color:#d4982a;">alpsalestraining.com</a>
         </p>
       </div>
 

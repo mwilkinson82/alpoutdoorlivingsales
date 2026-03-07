@@ -125,7 +125,7 @@ export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checko
           {COURSE_RESOURCES.map((resource) => (
             <li key={resource.path}>
               <button
-                onClick={() => handleDownload(resource)}
+                onClick={() => handleDownload(resource, "course-resources", courseId)}
                 disabled={downloading === resource.path}
                 className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
               >
@@ -148,6 +148,36 @@ export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checko
           </p>
         )}
       </div>
+
+      {/* Proposal Template Kit */}
+      {hasProposalKit && (
+        <div className="rounded-lg border border-primary/30 bg-card p-4 glow-sm">
+          <div className="mb-3 flex items-center gap-2">
+            <FileText className="h-4 w-4 text-primary" />
+            <h4 className="font-display text-sm font-semibold text-foreground">Proposal Template Kit</h4>
+          </div>
+          <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
+            38+ pages of premium, conversion-focused proposal templates.
+          </p>
+          <ul className="space-y-2 text-xs text-muted-foreground">
+            {PROPOSAL_KIT_FILES.map((resource) => (
+              <li key={resource.path}>
+                <button
+                  onClick={() => handleDownload(resource, "proposal-kit")}
+                  disabled={downloading === resource.path}
+                  className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
+                >
+                  <Download className="h-3 w-3 shrink-0" />
+                  <span className="flex-1">{resource.label}</span>
+                  {downloading === resource.path && (
+                    <span className="text-[10px]">...</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <AdvisoryApplicationModal open={advisoryOpen} onOpenChange={setAdvisoryOpen} />
     </div>

@@ -24,11 +24,13 @@ Deno.serve(async (req) => {
 
     let customerEmail: string | undefined;
     let includeProposalKit = false;
+    let includeLiveQa = false;
     let upsellPriceId: string | undefined;
     try {
       const body = await req.json();
       customerEmail = body?.email;
       includeProposalKit = body?.include_proposal_kit === true;
+      includeLiveQa = body?.include_live_qa === true;
       upsellPriceId = body?.upsell_price_id;
     } catch {
       // No body is fine — guest checkout

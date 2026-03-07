@@ -222,7 +222,6 @@ export default function CoursePlayer() {
               >
                 Get Full Access
               </Button>
-              </Button>
             </div>
           )}
 

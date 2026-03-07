@@ -165,12 +165,15 @@ export default function FifteenQuestionsThankYou() {
             <p className="mt-1 text-xs text-muted-foreground/70">
               Some professionals skip the preview and go straight to the full training.
             </p>
-            <Link to={`/enroll`} className="mt-4 inline-block">
+            <Link to={`/course/${DEMO_COURSE_ID}`} className="mt-4 inline-block">
               <Button variant="outline" size="sm" className="text-sm font-medium group">
-                View the Full Program
+                Master the Full System
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </Button>
             </Link>
+            <p className="mt-3 text-xs text-muted-foreground/50 italic">
+              This is the exact system used to close over $2.5B in construction projects.
+            </p>
           </div>
         </motion.div>
 

@@ -92,6 +92,9 @@ function OptInForm({
 }) {
   return (
     <form onSubmit={onSubmit} className={`space-y-3 ${className}`}>
+      <p className="text-center text-sm text-muted-foreground font-medium">
+        Enter your info and I'll send the questions instantly.
+      </p>
       <Input
         placeholder="Your first name"
         value={name}
@@ -117,16 +120,13 @@ function OptInForm({
           <Loader2 className="h-5 w-5 animate-spin" />
         ) : (
           <>
-            Get the 15 Sales Questions
+            Send Me the 15 Questions
             <ArrowRight className="ml-2 h-4 w-4" />
           </>
         )}
       </Button>
       <p className="text-center text-[11px] text-muted-foreground/70">
-        Free instant download · No spam · Unsubscribe anytime
-      </p>
-      <p className="text-center text-[11px] text-muted-foreground/50">
-        Takes less than 10 seconds.
+        Free instant download · Takes 10 seconds · No spam
       </p>
     </form>
   );
@@ -175,10 +175,10 @@ export default function FifteenQuestions() {
         <img src={alpLogo} alt="ALP" className="h-8 w-8 opacity-60" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-20">
-        {/* ── Hero Section ── */}
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left — Copy */}
+      <div className="mx-auto max-w-6xl px-4 py-8 md:py-20">
+        {/* ── Hero Section — Mobile: Headline → Form → Image. Desktop: Side-by-side ── */}
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Left — Copy + Mobile Form */}
           <div>
             <motion.p
               custom={0}
@@ -197,12 +197,12 @@ export default function FifteenQuestions() {
               variants={fadeUp}
               className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
             >
-              The 15 Questions That Separate{" "}
-              <span className="text-gradient">$35K Outdoor Living Contractors</span> From{" "}
-              <span className="text-gradient">$140K Contractors</span>
+              The 15 Questions Outdoor Living Contractors Use to Close{" "}
+              <span className="text-gradient">$100K+ Projects</span> Before Ever{" "}
+              <span className="text-gradient">Showing the Price</span>
             </motion.h1>
 
-            {/* Authority line */}
+            {/* Authority subheadline */}
             <motion.p
               custom={1.5}
               initial="hidden"
@@ -213,40 +213,13 @@ export default function FifteenQuestions() {
               Used to close over $2.5B in construction sales and train 1,000+ contractors nationwide.
             </motion.p>
 
-            <motion.p
+            {/* ── MOBILE FORM — immediately after headline ── */}
+            <motion.div
               custom={2}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-4 text-base text-muted-foreground md:text-lg"
-            >
-              The discovery questions used to diagnose homeowner pain and close
-              $100K+ outdoor living projects — without discounting, chasing, or
-              losing authority.
-            </motion.p>
-
-            <motion.ul
-              custom={3}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mt-6 space-y-3"
-            >
-              {bullets.map((b, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-foreground/80 md:text-base">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </motion.ul>
-
-            {/* Form — mobile only */}
-            <motion.div
-              custom={4}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mt-8 lg:hidden"
+              className="mt-6 lg:hidden"
             >
               <OptInForm
                 name={name}
@@ -257,6 +230,22 @@ export default function FifteenQuestions() {
                 onSubmit={handleSubmit}
               />
             </motion.div>
+
+            {/* Bullets — pushed below form on mobile */}
+            <motion.ul
+              custom={3}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="mt-8 space-y-3"
+            >
+              {bullets.map((b, i) => (
+                <li key={i} className="flex items-start gap-3 text-sm text-foreground/80 md:text-base">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </motion.ul>
           </div>
 
           {/* Right — PDF mockup + form (desktop) */}
@@ -300,7 +289,6 @@ export default function FifteenQuestions() {
             />
           </motion.div>
         </div>
-
 
         {/* ── Video Section ── */}
         <motion.div
@@ -376,7 +364,7 @@ export default function FifteenQuestions() {
           ))}
         </motion.div>
 
-        {/* ── Testimonial ── */}
+        {/* ── Testimonials ── */}
         <motion.div
           custom={7}
           initial="hidden"

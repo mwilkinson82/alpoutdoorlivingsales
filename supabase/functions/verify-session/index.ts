@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
           .maybeSingle();
 
         const hasProposalKit = session.metadata?.include_proposal_kit === "true";
-        const isLiveQA = session.metadata?.is_live_qa_upsell === "true";
+        const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
         let isNewPurchase = false;
 
         if (!existing) {
@@ -79,12 +79,13 @@ Deno.serve(async (req) => {
             .eq("id", existing.id);
         }
 
-        // Send purchase confirmation emails
+        // Send purchase emails
         const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+        const shouldSendWelcome = isNewPurchase;
         const shouldSendProposalKit = hasProposalKit && (isNewPurchase || !existing?.has_proposal_kit);
         const shouldSendLiveQA = isLiveQA;
 
-        if (shouldSendProposalKit || shouldSendLiveQA) {
+        if (shouldSendWelcome || shouldSendProposalKit || shouldSendLiveQA) {
           try {
             await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
               method: "POST",
@@ -95,8 +96,10 @@ Deno.serve(async (req) => {
               body: JSON.stringify({
                 email: customerEmail || user.email,
                 name: user.user_metadata?.full_name || "",
+                send_welcome: shouldSendWelcome,
                 send_proposal_kit: shouldSendProposalKit,
                 send_live_qa: shouldSendLiveQA,
+                has_account: true,
               }),
             });
           } catch (emailErr) {
@@ -104,6 +107,31 @@ Deno.serve(async (req) => {
             // Non-blocking
           }
         }
+      }
+    } else {
+      // Guest checkout — send welcome email immediately (no account yet)
+      const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+      const hasProposalKit = session.metadata?.include_proposal_kit === "true";
+      const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
+
+      try {
+        await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+          },
+          body: JSON.stringify({
+            email: customerEmail,
+            name: "",
+            send_welcome: true,
+            send_proposal_kit: hasProposalKit,
+            send_live_qa: isLiveQA,
+            has_account: false,
+          }),
+        });
+      } catch (emailErr) {
+        console.error("Failed to send guest purchase emails:", emailErr);
       }
     }
 

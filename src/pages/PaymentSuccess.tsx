@@ -201,7 +201,7 @@ export default function PaymentSuccess() {
             <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-3">One-Time Offer</p>
             <h3 className="font-display text-lg font-bold text-foreground">Live Q&A Group Call with Marshall</h3>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Join Marshall in April for a live group coaching session. Review real deals, get personalized feedback, and see the ALP system demonstrated live.
+              Join Marshall on <strong>Friday, April 18th at 10:00 AM Eastern</strong> for a live group coaching session. Review real deals, get personalized feedback, and see the ALP system demonstrated live.
             </p>
             <p className="mt-3 font-display text-2xl font-bold text-primary">$197</p>
             <Button size="lg" className="w-full mt-4 glow-md font-bold" onClick={handleUpsellBuy} disabled={upsellLoading}>

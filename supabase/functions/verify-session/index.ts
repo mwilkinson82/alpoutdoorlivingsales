@@ -61,12 +61,20 @@ Deno.serve(async (req) => {
           .eq("course_id", courseId)
           .maybeSingle();
 
+        const hasProposalKit = session.metadata?.include_proposal_kit === "true";
+
         if (!existing) {
           await adminClient.from("user_purchases").insert({
             user_id: user.id,
             course_id: courseId,
             stripe_payment_id: paymentIntentId || null,
+            has_proposal_kit: hasProposalKit,
           });
+        } else if (hasProposalKit && !existing.has_proposal_kit) {
+          // Update if they bought the kit but record doesn't reflect it
+          await adminClient.from("user_purchases")
+            .update({ has_proposal_kit: true })
+            .eq("id", existing.id);
         }
       }
     }

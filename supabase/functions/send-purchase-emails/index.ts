@@ -130,13 +130,68 @@ function buildLiveQAEmail(name: string): string {
   `;
 }
 
+interface LineItem {
+  description: string;
+  amount: number;
+}
+
+function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: number, paymentDate: string): string {
+  const rows = lineItems
+    .map(
+      (item) =>
+        `<tr>
+          <td style="padding:10px 0;border-bottom:1px solid #eee;color:#333;">${item.description}</td>
+          <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;color:#333;font-weight:600;">$${(item.amount / 100).toFixed(2)}</td>
+        </tr>`
+    )
+    .join("");
+
+  return `
+    <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#222;">
+      <div style="text-align:center;padding:24px 0;border-bottom:2px solid #d4982a;">
+        <h1 style="color:#111;margin:0;font-size:22px;">Order Confirmation</h1>
+        <p style="color:#888;font-size:13px;margin:8px 0 0;">ALP Outdoor Living Sales</p>
+      </div>
+
+      <div style="padding:24px 0;">
+        <p style="margin:0 0 16px;">Hey ${name || "there"},</p>
+        <p style="margin:0 0 20px;">Here's your purchase receipt. Keep this for your records.</p>
+
+        <table style="width:100%;border-collapse:collapse;">
+          <tr style="border-bottom:2px solid #333;">
+            <th style="padding:10px 0;text-align:left;color:#111;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;">Item</th>
+            <th style="padding:10px 0;text-align:right;color:#111;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;">Amount</th>
+          </tr>
+          ${rows}
+          <tr>
+            <td style="padding:14px 0;font-weight:700;font-size:16px;color:#111;">Total</td>
+            <td style="padding:14px 0;font-weight:700;font-size:16px;text-align:right;color:#d4982a;">$${(totalCents / 100).toFixed(2)}</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="background:#f9f5ed;border-radius:6px;padding:16px;margin:16px 0;">
+        <p style="margin:0;font-size:13px;color:#666;">
+          <strong>Date:</strong> ${paymentDate}<br/>
+          <strong>Payment method:</strong> Credit card via Stripe<br/>
+          <strong>Access:</strong> Lifetime — log in anytime at <a href="${COURSE_URL}" style="color:#d4982a;">alpoutdoorlivingsales.lovable.app</a>
+        </p>
+      </div>
+
+      <p style="font-size:13px;color:#666;">If you have questions about your order, just reply to this email.</p>
+      <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
+      <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
+    </div>
+  `;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const { email, name, send_welcome, send_proposal_kit, send_live_qa, has_account } = await req.json();
+    const { email, name, send_welcome, send_proposal_kit, send_live_qa, send_receipt, has_account, line_items, total_cents, payment_date } = await req.json();
 
     if (!email) {
       return new Response(JSON.stringify({ error: "email is required" }), {

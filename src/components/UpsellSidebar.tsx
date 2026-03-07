@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, BookOpen, Users, Download, Lock } from "lucide-react";
+import { Calendar, BookOpen, Users, Download, Lock, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdvisoryApplicationModal } from "@/components/AdvisoryApplicationModal";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,8 +18,18 @@ const COURSE_RESOURCES: CourseResource[] = [
   { label: "Sales Call Field Sheet (PDF)", path: "ALP_Sales_Call_Field_Sheet_v2.pdf" },
 ];
 
+const PROPOSAL_KIT_FILES: CourseResource[] = [
+  { label: "Kit Overview (PDF)", path: "ALP_Proposal_Template_Kit_Overview.pdf" },
+  { label: "Comprehensive Proposal (DOCX)", path: "ALP_Proposal_Template_Comprehensive.docx" },
+  { label: "Tiered Pricing Presentation (DOCX)", path: "ALP_Proposal_Template_Tiered_Pricing.docx" },
+  { label: "Scope & Vision Summary (DOCX)", path: "ALP_Proposal_Template_Scope_Vision.docx" },
+  { label: "Cover Letter & Company Intro (DOCX)", path: "ALP_Proposal_Template_Cover_Letter.docx" },
+  { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
+];
+
 interface UpsellSidebarProps {
   hasPurchased: boolean;
+  hasProposalKit: boolean;
   onCheckout: () => void;
   checkoutLoading: boolean;
   courseId?: string;

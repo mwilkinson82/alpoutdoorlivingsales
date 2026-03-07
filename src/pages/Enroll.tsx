@@ -344,6 +344,7 @@ export default function Enroll() {
               </p>
             )}
             <p className="text-xs text-muted-foreground">Lifetime access. One-time payment. No subscriptions.</p>
+            <p className="mt-2 text-xs text-muted-foreground italic">One small change in your consultation could pay for this training in a single deal.</p>
           </div>
 
           <Link to={`/course/${DEMO_COURSE_ID}`} className="mt-4 inline-block text-sm text-primary hover:underline">

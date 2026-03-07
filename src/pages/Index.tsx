@@ -349,11 +349,10 @@ export default function Index() {
               <Button
                 size="lg"
                 className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
-                onClick={() => startCheckout()}
-                disabled={checkoutLoading}
+                onClick={() => setOrderBumpOpen(true)}
               >
                 <DollarSign className="h-4 w-4" />
-                {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+                Buy Now — $297
               </Button>
               <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
                 <Button

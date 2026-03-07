@@ -130,10 +130,13 @@ export type Database = {
       leads: {
         Row: {
           converted: boolean
+          delivered_at: string | null
           email: string
+          email_delivered: boolean
           id: string
           name: string
           opted_in_at: string
+          resend_id: string | null
           source: string
           utm_campaign: string | null
           utm_medium: string | null
@@ -141,10 +144,13 @@ export type Database = {
         }
         Insert: {
           converted?: boolean
+          delivered_at?: string | null
           email: string
+          email_delivered?: boolean
           id?: string
           name: string
           opted_in_at?: string
+          resend_id?: string | null
           source?: string
           utm_campaign?: string | null
           utm_medium?: string | null
@@ -152,10 +158,13 @@ export type Database = {
         }
         Update: {
           converted?: boolean
+          delivered_at?: string | null
           email?: string
+          email_delivered?: boolean
           id?: string
           name?: string
           opted_in_at?: string
+          resend_id?: string | null
           source?: string
           utm_campaign?: string | null
           utm_medium?: string | null

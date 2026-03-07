@@ -201,8 +201,8 @@ export default function CoursePlayer() {
             freePreviewEndSeconds={currentLesson?.free_preview_end_seconds}
             hasPurchased={hasPurchased}
             isLocked={isLocked}
-            onCheckout={() => startCheckout(user?.email)}
-            checkoutLoading={checkoutLoading}
+            onCheckout={() => setOrderBumpOpen(true)}
+            checkoutLoading={false}
           />
 
           {/* Purchase CTA for visitors who haven't bought yet */}

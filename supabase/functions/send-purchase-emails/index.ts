@@ -244,7 +244,7 @@ Deno.serve(async (req) => {
           Authorization: `Bearer ${resendApiKey}`,
         },
         body: JSON.stringify({
-          from: "ALP Sales <onboarding@resend.dev>",
+          from: "ALP Sales <info@alpsalestraining.com>",
           to: [email],
           subject: "Your ALP Proposal Template Kit is Ready",
           html: buildProposalKitEmail(name, downloadLinks),

@@ -79,33 +79,47 @@ Deno.serve(async (req) => {
             .eq("id", existing.id);
         }
 
+        // Build line items for receipt
+        const lineItems: { description: string; amount: number }[] = [
+          { description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 },
+        ];
+        if (hasProposalKit) {
+          lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
+        }
+        if (isLiveQA) {
+          lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
+        }
+        const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
+        const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
         // Send purchase emails
         const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
         const shouldSendWelcome = isNewPurchase;
         const shouldSendProposalKit = hasProposalKit && (isNewPurchase || !existing?.has_proposal_kit);
         const shouldSendLiveQA = isLiveQA;
 
-        if (shouldSendWelcome || shouldSendProposalKit || shouldSendLiveQA) {
-          try {
-            await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-              },
-              body: JSON.stringify({
-                email: customerEmail || user.email,
-                name: user.user_metadata?.full_name || "",
-                send_welcome: shouldSendWelcome,
-                send_proposal_kit: shouldSendProposalKit,
-                send_live_qa: shouldSendLiveQA,
-                has_account: true,
-              }),
-            });
-          } catch (emailErr) {
-            console.error("Failed to send purchase emails:", emailErr);
-            // Non-blocking
-          }
+        try {
+          await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+            },
+            body: JSON.stringify({
+              email: customerEmail || user.email,
+              name: user.user_metadata?.full_name || "",
+              send_welcome: shouldSendWelcome,
+              send_proposal_kit: shouldSendProposalKit,
+              send_live_qa: shouldSendLiveQA,
+              send_receipt: isNewPurchase,
+              has_account: true,
+              line_items: lineItems,
+              total_cents: totalCents,
+              payment_date: paymentDate,
+            }),
+          });
+        } catch (emailErr) {
+          console.error("Failed to send purchase emails:", emailErr);
         }
       }
     } else {

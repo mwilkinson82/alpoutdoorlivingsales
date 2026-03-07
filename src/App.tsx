@@ -15,6 +15,7 @@ import Account from "./pages/Account";
 import FifteenQuestions from "./pages/FifteenQuestions";
 import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
 import Enroll from "./pages/Enroll";
+import AdminLeads from "./pages/AdminLeads";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();

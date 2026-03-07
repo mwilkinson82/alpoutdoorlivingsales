@@ -118,13 +118,13 @@ export default function FifteenQuestionsThankYou() {
           initial="hidden"
           animate="visible"
           variants={fadeUp}
-          className="mt-10 text-center"
+          className="mt-14 text-center"
         >
           <p className="mb-2 text-muted-foreground">
             Want to see how the full system works in a real consultation?
           </p>
-          <p className="mb-4 text-sm text-foreground/80 font-medium">
-            See Module 1 of the training here
+          <p className="mb-5 text-sm text-foreground/80 font-medium">
+            Watch the first module of the training here.
           </p>
           <Link to={`/course/${DEMO_COURSE_ID}`}>
             <Button size="lg" className="glow-md text-base font-semibold">
@@ -152,6 +152,9 @@ export default function FifteenQuestionsThankYou() {
                 Why most contractors lose the deal in the first 10 minutes
               </li>
             </ul>
+            <p className="mt-4 text-sm italic text-muted-foreground">
+              This preview alone will change how you run your next consultation.
+            </p>
           </div>
         </motion.div>
 

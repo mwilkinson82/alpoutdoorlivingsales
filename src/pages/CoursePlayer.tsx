@@ -332,8 +332,8 @@ export default function CoursePlayer() {
                 hasPurchased={hasPurchased}
                 completedLessonIds={completedLessonIds}
                 onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
-                onCheckout={() => startCheckout(user?.email)}
-                checkoutLoading={checkoutLoading}
+                onCheckout={() => setOrderBumpOpen(true)}
+                checkoutLoading={false}
               />
             </div>
             <div className="border-t border-border pt-4">

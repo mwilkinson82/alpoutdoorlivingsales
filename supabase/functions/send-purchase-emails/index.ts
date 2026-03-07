@@ -275,6 +275,27 @@ Deno.serve(async (req) => {
       results.push("live_qa_sent");
     }
 
+    // Send Receipt/Invoice email
+    if (send_receipt && line_items && total_cents) {
+      const date = payment_date || new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: "ALP Sales <onboarding@resend.dev>",
+          to: [email],
+          subject: `Your ALP Order Receipt — $${(total_cents / 100).toFixed(2)}`,
+          html: buildReceiptEmail(name, line_items, total_cents, date),
+        }),
+      });
+      const body = await res.text();
+      console.log("Receipt email:", res.status, body);
+      results.push("receipt_sent");
+    }
+
     return new Response(JSON.stringify({ success: true, sent: results }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,

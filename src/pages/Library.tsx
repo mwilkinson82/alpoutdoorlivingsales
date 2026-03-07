@@ -11,7 +11,7 @@ import { OrderBumpModal } from "@/components/OrderBumpModal";
 
 export default function Library() {
   const { user, signOut } = useAuth();
-  const { startCheckout, loading: checkoutLoading } = useCheckout();
+  const [orderBumpOpen, setOrderBumpOpen] = useState(false);
   // Fetch profile for greeting
   const { data: profile } = useQuery({
     queryKey: ["profile", user?.id],

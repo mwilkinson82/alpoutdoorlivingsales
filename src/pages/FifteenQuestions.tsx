@@ -4,9 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb, Play } from "lucide-react";
+import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb, Play, Star } from "lucide-react";
 import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
-import videoCover from "@/assets/video-cover.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import { toast } from "sonner";
 
@@ -39,22 +38,19 @@ const whyPoints = [
   { icon: MessageSquare, text: "What problem they need solved" },
 ];
 
-function WelcomeVideo() {
+const projectTypes = ["Pools", "Outdoor Kitchens", "Hardscape Projects"];
+
+function QuickVideo() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
     <div className="relative overflow-hidden rounded-xl" style={{ paddingTop: "56.25%" }}>
       {!isPlaying ? (
         <div
-          className="absolute inset-0 cursor-pointer group"
+          className="absolute inset-0 cursor-pointer group bg-muted"
           onClick={() => setIsPlaying(true)}
         >
-          <img
-            src={videoCover}
-            alt="Marshall Wilkinson welcome video"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/30 flex items-center justify-center transition-colors group-hover:bg-black/40">
+          <div className="absolute inset-0 flex items-center justify-center">
             <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
               <Play className="w-7 h-7 md:w-9 md:h-9 text-primary-foreground ml-1" fill="currentColor" />
             </div>
@@ -62,7 +58,7 @@ function WelcomeVideo() {
         </div>
       ) : (
         <iframe
-          src="https://iframe.cloudflarestream.com/9abc59f794bea71dae375bcc3d91845c?autoplay=true"
+          src="https://iframe.cloudflarestream.com/cd6b1bcbc287aaf9bfcfb0939222c6ff?autoplay=true"
           loading="lazy"
           style={{ border: "none", position: "absolute", top: 0, left: 0, height: "100%", width: "100%" }}
           allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
@@ -70,65 +66,6 @@ function WelcomeVideo() {
         />
       )}
     </div>
-  );
-}
-
-function OptInForm({
-  name,
-  setName,
-  email,
-  setEmail,
-  loading,
-  onSubmit,
-  className = "",
-}: {
-  name: string;
-  setName: (v: string) => void;
-  email: string;
-  setEmail: (v: string) => void;
-  loading: boolean;
-  onSubmit: (e: React.FormEvent) => void;
-  className?: string;
-}) {
-  return (
-    <form onSubmit={onSubmit} className={`space-y-3 ${className}`}>
-      <p className="text-center text-sm text-muted-foreground font-medium">
-        Enter your info and I'll send the questions instantly.
-      </p>
-      <Input
-        placeholder="Your first name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        required
-        className="h-12 bg-secondary/50 border-border/50 text-base"
-      />
-      <Input
-        type="email"
-        placeholder="Your best email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        required
-        className="h-12 bg-secondary/50 border-border/50 text-base"
-      />
-      <Button
-        type="submit"
-        size="lg"
-        disabled={loading}
-        className="w-full glow-md font-semibold h-14 text-[15px]"
-      >
-        {loading ? (
-          <Loader2 className="h-5 w-5 animate-spin" />
-        ) : (
-          <>
-            Send Me the 15 Questions
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </>
-        )}
-      </Button>
-      <p className="text-center text-[11px] text-muted-foreground/70">
-        Free instant download · Takes 10 seconds · No spam
-      </p>
-    </form>
   );
 }
 
@@ -156,12 +93,10 @@ export default function FifteenQuestions() {
 
       if (error) throw error;
 
-      // Send PDF email + notification (critical path)
       supabase.functions.invoke("send-lead-email", {
         body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
       }).catch(console.error);
 
-      // Sync to Kajabi (non-critical, fire-and-forget)
       supabase.functions.invoke("push-to-kajabi", {
         body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
       }).catch(console.error);
@@ -182,9 +117,9 @@ export default function FifteenQuestions() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-8 md:py-20">
-        {/* ── Hero Section — Mobile: Headline → Form → Image. Desktop: Side-by-side ── */}
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Left — Copy + Mobile Form */}
+        {/* ── Hero Section ── */}
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* Left — Copy + Video + Form (single column flow) */}
           <div>
             <motion.p
               custom={0}
@@ -229,25 +164,86 @@ export default function FifteenQuestions() {
               Used to close over $2.5B in construction sales and train 1,000+ contractors nationwide.
             </motion.p>
 
-            {/* ── MOBILE FORM — immediately after headline ── */}
+            {/* ── 10-Second Video ── */}
             <motion.div
               custom={2}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-6 lg:hidden"
+              className="mt-6"
             >
-              <OptInForm
-                name={name}
-                setName={setName}
-                email={email}
-                setEmail={setEmail}
-                loading={loading}
-                onSubmit={handleSubmit}
-              />
+              <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
+                Quick 10-Second Explanation ↓
+              </p>
+              <QuickVideo />
             </motion.div>
 
-            {/* Bullets — pushed below form on mobile */}
+            {/* ── Opt-In Form ── */}
+            <motion.div
+              custom={2.5}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="mt-6"
+            >
+              <form onSubmit={handleSubmit} className="space-y-3">
+                <Input
+                  placeholder="Your first name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="h-12 bg-secondary/50 border-border/50 text-base"
+                />
+                <Input
+                  type="email"
+                  placeholder="Your best email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  className="h-12 bg-secondary/50 border-border/50 text-base"
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={loading}
+                  className="w-full glow-md font-semibold h-14 text-[15px]"
+                >
+                  {loading ? (
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                  ) : (
+                    <>
+                      Send Me the 15 Questions
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+                <p className="text-center text-[11px] text-muted-foreground/70">
+                  Free instant download · Takes 10 seconds · No spam
+                </p>
+              </form>
+
+              {/* ── Proof Bar ── */}
+              <div className="mt-4 flex flex-col items-center gap-2">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 text-primary fill-primary" />
+                  ))}
+                </div>
+                <p className="text-xs font-medium text-muted-foreground text-center">
+                  Used by contractors closing $50K–$200K outdoor living projects
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
+                  {projectTypes.map((type) => (
+                    <span key={type} className="flex items-center gap-1.5 text-xs text-foreground/70">
+                      <Check className="h-3 w-3 text-primary" />
+                      {type}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* ── Bullets ── */}
             <motion.ul
               custom={3}
               initial="hidden"
@@ -264,15 +260,15 @@ export default function FifteenQuestions() {
             </motion.ul>
           </div>
 
-          {/* Right — PDF mockup + form (desktop) */}
+          {/* Right — PDF mockup (desktop only) */}
           <motion.div
             custom={2}
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="flex flex-col items-center"
+            className="hidden lg:flex flex-col items-center justify-center sticky top-20"
           >
-            <div className="relative mb-8">
+            <div className="relative">
               <div className="absolute -inset-8 rounded-3xl bg-primary/8 blur-3xl" />
               <div className="absolute -inset-16 rounded-full bg-primary/4 blur-[60px]" />
               <div
@@ -289,45 +285,18 @@ export default function FifteenQuestions() {
               <img
                 src={cover15Questions}
                 alt="15 High-Ticket Sales Questions guide cover"
-                className="relative w-72 rounded-lg shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.25)] ring-1 ring-primary/10 md:w-80 lg:w-96"
+                className="relative w-80 rounded-lg shadow-[0_20px_60px_-15px_hsl(var(--primary)/0.25)] ring-1 ring-primary/10 lg:w-96"
               />
             </div>
-
-            {/* Form — desktop only */}
-            <OptInForm
-              name={name}
-              setName={setName}
-              email={email}
-              setEmail={setEmail}
-              loading={loading}
-              onSubmit={handleSubmit}
-              className="hidden w-full max-w-sm lg:block"
-            />
           </motion.div>
         </div>
-
-        {/* ── Video Section ── */}
-        <motion.div
-          custom={5}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
-          className="mx-auto mt-20 max-w-2xl"
-        >
-          <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-primary">
-            Watch: Why Most Contractors Lose the Sale
-          </p>
-          <WelcomeVideo />
-          <p className="mt-4 text-center text-sm italic text-muted-foreground">
-            "Contractors lose deals because they start talking before they diagnose the problem."
-          </p>
-        </motion.div>
 
         {/* ── Why Contractors Lose Deals Section ── */}
         <motion.div
           custom={5}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
           className="mx-auto mt-20 max-w-2xl text-center"
         >
@@ -364,7 +333,8 @@ export default function FifteenQuestions() {
         <motion.div
           custom={6}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
           className="mt-16 flex flex-wrap items-center justify-center gap-8 border-t border-border/30 pt-10 md:gap-16"
         >
@@ -384,7 +354,8 @@ export default function FifteenQuestions() {
         <motion.div
           custom={7}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
           className="mx-auto mt-12 max-w-2xl"
         >

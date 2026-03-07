@@ -285,7 +285,7 @@ Deno.serve(async (req) => {
           Authorization: `Bearer ${resendApiKey}`,
         },
         body: JSON.stringify({
-          from: "ALP Sales <onboarding@resend.dev>",
+          from: "ALP Sales <info@alpsalestraining.com>",
           to: [email],
           subject: `Your ALP Order Receipt — $${(total_cents / 100).toFixed(2)}`,
           html: buildReceiptEmail(name, line_items, total_cents, date),

@@ -156,7 +156,7 @@ export default function Enroll() {
           <motion.div custom={3} initial="hidden" animate="visible" variants={fadeUp} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button size="lg" className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md" onClick={handleBuyNow} disabled={checkoutLoading}>
               <DollarSign className="h-4 w-4" />
-              {checkoutLoading ? "Loading…" : `Get Access — $${totalPrice}`}
+              {checkoutLoading ? "Loading…" : `Start Closing High-Ticket Projects Today — $${totalPrice}`}
             </Button>
             <Link to={`/course/${DEMO_COURSE_ID}`}>
               <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 px-8 text-base">

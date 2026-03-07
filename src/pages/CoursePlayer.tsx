@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { LessonList } from "@/components/LessonList";
 import { useCheckout } from "@/hooks/useCheckout";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 import { UpsellSidebar } from "@/components/UpsellSidebar";
 import { CertificateSection } from "@/components/CertificateSection";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ export default function CoursePlayer() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [orderBumpOpen, setOrderBumpOpen] = useState(false);
   const { startCheckout, loading: checkoutLoading } = useCheckout();
 
   // Fetch course
@@ -199,8 +201,8 @@ export default function CoursePlayer() {
             freePreviewEndSeconds={currentLesson?.free_preview_end_seconds}
             hasPurchased={hasPurchased}
             isLocked={isLocked}
-            onCheckout={() => startCheckout(user?.email)}
-            checkoutLoading={checkoutLoading}
+            onCheckout={() => setOrderBumpOpen(true)}
+            checkoutLoading={false}
           />
 
           {/* Purchase CTA for visitors who haven't bought yet */}
@@ -216,10 +218,9 @@ export default function CoursePlayer() {
               </div>
               <Button
                 className="shrink-0 glow-sm font-semibold"
-                onClick={() => startCheckout(user?.email)}
-                disabled={checkoutLoading}
+                onClick={() => setOrderBumpOpen(true)}
               >
-                {checkoutLoading ? "Loading..." : "Get Full Access"}
+                Get Full Access
               </Button>
             </div>
           )}
@@ -297,14 +298,14 @@ export default function CoursePlayer() {
               hasPurchased={hasPurchased}
               completedLessonIds={completedLessonIds}
               onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
-              onCheckout={() => startCheckout(user?.email)}
-              checkoutLoading={checkoutLoading}
+              onCheckout={() => setOrderBumpOpen(true)}
+              checkoutLoading={false}
             />
           </div>
 
           {/* Upsell sidebar (below lesson list on mobile) */}
           <div className="mt-6 lg:hidden">
-            <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
+            <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => setOrderBumpOpen(true)} checkoutLoading={false} courseId={courseId} />
           </div>
           {/* Certificate (mobile) */}
           {user && hasPurchased && courseId && (
@@ -330,12 +331,12 @@ export default function CoursePlayer() {
                 hasPurchased={hasPurchased}
                 completedLessonIds={completedLessonIds}
                 onSelectLesson={(id) => navigate(`/course/${courseId}/${id}`)}
-                onCheckout={() => startCheckout(user?.email)}
-                checkoutLoading={checkoutLoading}
+                onCheckout={() => setOrderBumpOpen(true)}
+                checkoutLoading={false}
               />
             </div>
             <div className="border-t border-border pt-4">
-              <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
+              <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => setOrderBumpOpen(true)} checkoutLoading={false} courseId={courseId} />
             </div>
             {user && hasPurchased && courseId && (
               <div className="border-t border-border pt-4 mt-4">
@@ -366,12 +367,12 @@ export default function CoursePlayer() {
                     navigate(`/course/${courseId}/${id}`);
                     setSidebarOpen(false);
                   }}
-                  onCheckout={() => startCheckout(user?.email)}
-                  checkoutLoading={checkoutLoading}
+                  onCheckout={() => setOrderBumpOpen(true)}
+                  checkoutLoading={false}
                 />
               </div>
               <div className="border-t border-border pt-4">
-                <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
+                <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => setOrderBumpOpen(true)} checkoutLoading={false} courseId={courseId} />
               </div>
               {user && hasPurchased && courseId && (
                 <div className="border-t border-border pt-4 mt-4">
@@ -388,6 +389,7 @@ export default function CoursePlayer() {
           </div>
         )}
       </div>
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} showPreviewLink={false} />
     </div>
   );
 }

@@ -49,7 +49,7 @@ import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
 import cover5Ways from "@/assets/resources/cover-5-ways.jpg";
 import coverFieldSheet from "@/assets/resources/cover-field-sheet.jpg";
 
-import { PurchasePromptModal } from "@/components/PurchasePromptModal";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -239,8 +239,7 @@ function TrailerPlayer() {
 
 export default function Index() {
   const { user } = useAuth();
-  const { startCheckout, loading: checkoutLoading } = useCheckout();
-  const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
+  const [orderBumpOpen, setOrderBumpOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -350,11 +349,10 @@ export default function Index() {
               <Button
                 size="lg"
                 className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
-                onClick={() => startCheckout()}
-                disabled={checkoutLoading}
+                onClick={() => setOrderBumpOpen(true)}
               >
                 <DollarSign className="h-4 w-4" />
-                {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+                Buy Now — $297
               </Button>
               <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
                 <Button
@@ -895,7 +893,7 @@ export default function Index() {
                     pages={card.pages}
                     alt={card.title}
                     gatedAfter={card.pages.length > 1 ? card.pages.length - 1 : undefined}
-                    onPurchasePrompt={() => setPurchaseModalOpen(true)}
+                    onPurchasePrompt={() => setOrderBumpOpen(true)}
                   />
                 </div>
                 <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 rounded-full px-3 py-1 w-fit mb-3">
@@ -1159,11 +1157,10 @@ export default function Index() {
             <Button
               size="lg"
               className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md"
-              onClick={() => startCheckout()}
-              disabled={checkoutLoading}
+              onClick={() => setOrderBumpOpen(true)}
             >
               <DollarSign className="h-4 w-4" />
-              {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+              Buy Now — $297
             </Button>
             <Link to={`/course/${DEMO_COURSE_ID}`} className="w-full sm:w-auto">
               <Button
@@ -1194,8 +1191,8 @@ export default function Index() {
         </div>
       </footer>
 
-      {/* Purchase prompt modal */}
-      <PurchasePromptModal open={purchaseModalOpen} onOpenChange={setPurchaseModalOpen} />
+      {/* Order bump modal */}
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} />
     </div>
   );
 }

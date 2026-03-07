@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -5,12 +6,12 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { BookOpen, Play, LogOut, UserCircle, ShieldCheck, Award, FileText } from "lucide-react";
-import { useCheckout } from "@/hooks/useCheckout";
 import courseCover from "@/assets/course-cover.jpg";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 
 export default function Library() {
   const { user, signOut } = useAuth();
-  const { startCheckout, loading: checkoutLoading } = useCheckout();
+  const [orderBumpOpen, setOrderBumpOpen] = useState(false);
   // Fetch profile for greeting
   const { data: profile } = useQuery({
     queryKey: ["profile", user?.id],
@@ -169,11 +170,10 @@ export default function Library() {
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
                     <Button
-                      onClick={() => startCheckout(user?.email)}
-                      disabled={checkoutLoading}
+                      onClick={() => setOrderBumpOpen(true)}
                       className="gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-6"
                     >
-                      {checkoutLoading ? "Loading…" : "Buy Now — $297"}
+                      Buy Now — $297
                     </Button>
                     <Link to={`/course/${allCourses[0].id}`}>
                       <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
@@ -282,6 +282,7 @@ export default function Library() {
           )}
         </section>
       </main>
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} />
     </div>
   );
 }

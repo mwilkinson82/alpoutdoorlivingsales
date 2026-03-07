@@ -21,31 +21,42 @@ Deno.serve(async (req) => {
 
     // --- Send PDF via Resend ---
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    console.log("RESEND_API_KEY present:", !!resendApiKey);
+    
     if (resendApiKey) {
       const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
       const pdfUrl = `${supabaseUrl}/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf`;
+      console.log("Sending email to:", email, "PDF URL:", pdfUrl);
 
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${resendApiKey}`,
-        },
-        body: JSON.stringify({
-          from: "ALP Sales <noreply@alpoutdoorlivingsales.com>",
-          to: [email],
-          subject: "Your Free Guide: 15 High-Ticket Sales Questions",
-          html: `
-            <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-              <h2>Hey ${name || "there"},</h2>
-              <p>Thanks for downloading the <strong>15 High-Ticket Sales Questions</strong> guide.</p>
-              <p>This is the exact discovery framework used to close $100K+ outdoor living projects — without discounting or losing authority.</p>
-              <p><a href="${pdfUrl}" style="display: inline-block; padding: 12px 24px; background: #d4982a; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">Download Your Guide</a></p>
-              <p style="margin-top: 24px; color: #666;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
-            </div>
-          `,
-        }),
-      });
+      try {
+        const resendRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${resendApiKey}`,
+          },
+          body: JSON.stringify({
+            from: "ALP Sales <noreply@alpoutdoorlivingsales.com>",
+            to: [email],
+            subject: "Your Free Guide: 15 High-Ticket Sales Questions",
+            html: `
+              <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2>Hey ${name || "there"},</h2>
+                <p>Thanks for downloading the <strong>15 High-Ticket Sales Questions</strong> guide.</p>
+                <p>This is the exact discovery framework used to close $100K+ outdoor living projects — without discounting or losing authority.</p>
+                <p><a href="${pdfUrl}" style="display: inline-block; padding: 12px 24px; background: #d4982a; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">Download Your Guide</a></p>
+                <p style="margin-top: 24px; color: #666;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
+              </div>
+            `,
+          }),
+        });
+        const resendBody = await resendRes.text();
+        console.log("Resend response status:", resendRes.status, "body:", resendBody);
+      } catch (resendErr) {
+        console.error("Resend email error:", resendErr);
+      }
+    } else {
+      console.warn("RESEND_API_KEY not configured — skipping email send");
     }
 
     // --- Push to Kajabi ---

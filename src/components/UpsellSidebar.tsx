@@ -39,18 +39,18 @@ export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checko
   const [advisoryOpen, setAdvisoryOpen] = useState(false);
   const [downloading, setDownloading] = useState<string | null>(null);
 
-  const handleDownload = async (resource: CourseResource) => {
+  const handleDownload = async (resource: CourseResource, bucket = "course-resources", prefix?: string) => {
     if (!hasPurchased) {
       onCheckout();
       return;
     }
-    if (!courseId) return;
 
     setDownloading(resource.path);
     try {
+      const filePath = prefix ? `${prefix}/${resource.path}` : resource.path;
       const { data, error } = await supabase.storage
-        .from("course-resources")
-        .createSignedUrl(`${courseId}/${resource.path}`, 60);
+        .from(bucket)
+        .createSignedUrl(filePath, 60);
 
       if (error) throw error;
       window.open(data.signedUrl, "_blank");

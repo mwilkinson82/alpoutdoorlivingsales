@@ -117,6 +117,15 @@ export function OrderBumpModal({
                 </div>
               ))}
             </div>
+            <a
+              href="/resources/proposal-kit/ALP_Proposal_Template_Kit_Overview.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:text-primary/80 transition-colors"
+            >
+              <Eye className="h-3 w-3" />
+              Preview Kit PDF
+            </a>
           </div>
         </div>
 

@@ -145,15 +145,18 @@ export default function Enroll() {
             High-Ticket Outdoor Living Sales Training
           </motion.span>
           <motion.h1 custom={1} initial="hidden" animate="visible" variants={fadeUp} className="mt-4 font-display text-4xl font-extrabold leading-tight text-foreground md:text-5xl lg:text-6xl">
-            Deal Making <span className="text-gradient">Dominance</span>
+            How Contractors Close $100K+ Outdoor Living Projects <span className="text-gradient">Without Competing on Price</span>
           </motion.h1>
-          <motion.p custom={2} initial="hidden" animate="visible" variants={fadeUp} className="mt-4 text-lg text-muted-foreground">
-            The complete sales system for outdoor living contractors who want to control the decisions that lead homeowners to say yes.
+          <motion.p custom={2} initial="hidden" animate="visible" variants={fadeUp} className="mt-3 text-sm font-semibold uppercase tracking-widest text-primary/80">
+            The exact framework used to close over $2.5B in outdoor living projects.
+          </motion.p>
+          <motion.p custom={2.5} initial="hidden" animate="visible" variants={fadeUp} className="mt-3 text-lg text-muted-foreground">
+            The complete sales system for outdoor living contractors who want homeowners to say yes.
           </motion.p>
           <motion.div custom={3} initial="hidden" animate="visible" variants={fadeUp} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button size="lg" className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md" onClick={handleBuyNow} disabled={checkoutLoading}>
               <DollarSign className="h-4 w-4" />
-              {checkoutLoading ? "Loading…" : `Get Access — $${totalPrice}`}
+              {checkoutLoading ? "Loading…" : `Start Closing High-Ticket Projects Today — $${totalPrice}`}
             </Button>
             <Link to={`/course/${DEMO_COURSE_ID}`}>
               <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 px-8 text-base">
@@ -198,7 +201,7 @@ export default function Enroll() {
           <div className="rounded-xl border border-border bg-card p-6">
             <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Typical Contractor Sales Process</h3>
             <ul className="space-y-3">
-              {["Show up", "Answer questions", "Quote a number", "Hope for a yes"].map((item) => (
+              {["Show up unprepared", "Answer homeowner questions", "Drop a price", "Chase the deal"].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
                   <X className="h-4 w-4 text-destructive/60 shrink-0" /> {item}
                 </li>
@@ -295,6 +298,32 @@ export default function Enroll() {
         </div>
       </section>
 
+      {/* ── WHO THIS IS FOR ── */}
+      <section className="border-t border-border/30 py-16">
+        <div className="mx-auto max-w-4xl px-4 grid gap-6 md:grid-cols-2">
+          <div className="rounded-xl border border-primary/30 bg-card p-6">
+            <h3 className="font-display text-base font-bold text-primary mb-4">This Is For</h3>
+            <ul className="space-y-3">
+              {["Outdoor living contractors", "Pool builders", "Hardscape companies", "Landscape design/build firms", "Outdoor kitchen installers"].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+                  <Check className="h-4 w-4 text-primary shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <h3 className="font-display text-base font-bold text-muted-foreground mb-4">Not For</h3>
+            <ul className="space-y-3">
+              {["Low-bid contractors", "Companies competing on price", "DIY homeowners"].map((item) => (
+                <li key={item} className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <X className="h-4 w-4 text-destructive/60 shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* ── FINAL CTA WITH ORDER BUMP ── */}
       <section className="border-t border-border/30 py-16 lg:py-24">
         <div className="mx-auto max-w-xl px-4 text-center">
@@ -333,7 +362,7 @@ export default function Enroll() {
               disabled={checkoutLoading}
             >
               <DollarSign className="h-5 w-5" />
-              {checkoutLoading ? "Loading…" : `Get Instant Access — $${totalPrice}`}
+              {checkoutLoading ? "Loading…" : `Get Instant Access to the ALP Sales System — $${totalPrice}`}
             </Button>
             {includeProposalKit && (
               <p className="text-xs text-muted-foreground">
@@ -341,6 +370,7 @@ export default function Enroll() {
               </p>
             )}
             <p className="text-xs text-muted-foreground">Lifetime access. One-time payment. No subscriptions.</p>
+            <p className="mt-2 text-xs text-muted-foreground italic">One small change in your consultation could pay for this training in a single deal.</p>
           </div>
 
           <Link to={`/course/${DEMO_COURSE_ID}`} className="mt-4 inline-block text-sm text-primary hover:underline">

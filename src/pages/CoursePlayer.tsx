@@ -337,7 +337,7 @@ export default function CoursePlayer() {
               />
             </div>
             <div className="border-t border-border pt-4">
-              <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => startCheckout(user?.email)} checkoutLoading={checkoutLoading} courseId={courseId} />
+              <UpsellSidebar hasPurchased={hasPurchased} hasProposalKit={hasProposalKit} onCheckout={() => setOrderBumpOpen(true)} checkoutLoading={false} courseId={courseId} />
             </div>
             {user && hasPurchased && courseId && (
               <div className="border-t border-border pt-4 mt-4">

@@ -48,13 +48,14 @@ export function OrderBumpModal({
   showPreviewLink = true,
 }: OrderBumpModalProps) {
   const [includeKit, setIncludeKit] = useState(false);
+  const [includeQa, setIncludeQa] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const { startCheckout, loading } = useCheckout();
 
-  const total = includeKit ? 344 : 297;
+  const total = 297 + (includeKit ? 47 : 0) + (includeQa ? 197 : 0);
 
   const handleCheckout = () => {
-    startCheckout(email, includeKit);
+    startCheckout(email, includeKit, includeQa);
   };
 
   return (

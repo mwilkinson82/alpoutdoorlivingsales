@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { LessonList } from "@/components/LessonList";
 import { useCheckout } from "@/hooks/useCheckout";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 import { UpsellSidebar } from "@/components/UpsellSidebar";
 import { CertificateSection } from "@/components/CertificateSection";
 import { Button } from "@/components/ui/button";

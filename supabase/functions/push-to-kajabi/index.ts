@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
             Authorization: `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: "ALP Sales <noreply@alpoutdoorlivingsales.com>",
+            from: "ALP Sales <onboarding@resend.dev>",
             to: [email],
             subject: "Your Free Guide: 15 High-Ticket Sales Questions",
             html: `

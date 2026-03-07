@@ -49,7 +49,7 @@ import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
 import cover5Ways from "@/assets/resources/cover-5-ways.jpg";
 import coverFieldSheet from "@/assets/resources/cover-field-sheet.jpg";
 
-import { PurchasePromptModal } from "@/components/PurchasePromptModal";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 

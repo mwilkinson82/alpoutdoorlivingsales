@@ -8,6 +8,7 @@ const corsHeaders = {
 
 const COURSE_PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
 const PROPOSAL_KIT_PRICE_ID = "price_1T82iqJdDAUSVXbNJiIeRTIR";
+const LIVE_QA_PRICE_ID = "price_1T82kPJdDAUSVXbNwo96WYVT";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {

@@ -13,6 +13,8 @@ const PROPOSAL_KIT_FILES = [
   { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
 ];
 
+const COURSE_URL = "https://alpoutdoorlivingsales.lovable.app";
+
 async function generateSignedUrls(supabaseUrl: string, serviceRoleKey: string): Promise<{ label: string; url: string }[]> {
   const results: { label: string; url: string }[] = [];
 
@@ -36,6 +38,52 @@ async function generateSignedUrls(supabaseUrl: string, serviceRoleKey: string): 
   }
 
   return results;
+}
+
+function buildWelcomeEmail(name: string, hasAccount: boolean): string {
+  const ctaUrl = hasAccount
+    ? `${COURSE_URL}/course/a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+    : `${COURSE_URL}/signup`;
+  const ctaText = hasAccount ? "Go to Your Course" : "Create Your Account & Start";
+
+  return `
+    <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#222;">
+      <div style="text-align:center;padding:24px 0;">
+        <h1 style="color:#111;margin:0 0 8px;">Welcome to ALP Outdoor Living Sales</h1>
+        <p style="color:#666;font-size:15px;margin:0;">You're officially in. Here's what happens next.</p>
+      </div>
+
+      <div style="background:#f9f5ed;border-radius:8px;padding:24px;margin:20px 0;">
+        <p style="margin:0 0 12px;">Hey ${name || "there"},</p>
+        <p style="margin:0 0 12px;">Thank you for investing in yourself and your business. You now have <strong>lifetime access</strong> to the complete ALP Decision Ladder system — the same framework that's helped contractors close more deals at higher margins.</p>
+        <p style="margin:0 0 4px;font-weight:700;">Here's what you get:</p>
+        <ul style="color:#444;line-height:1.9;margin:8px 0 0;">
+          <li>10+ video lessons on the ALP Decision Ladder</li>
+          <li>The 15 Sales Questions field guide</li>
+          <li>Deal Making Dominance playbook</li>
+          <li>5 Ways Contractors Destroy Authority guide</li>
+          <li>Sales Call Field Sheet</li>
+          <li>Certificate of completion</li>
+        </ul>
+      </div>
+
+      <div style="text-align:center;margin:28px 0;">
+        <a href="${ctaUrl}" style="display:inline-block;background:#d4982a;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 36px;border-radius:6px;">
+          ${ctaText}
+        </a>
+      </div>
+
+      ${!hasAccount ? `
+      <div style="background:#fff4e5;border:1px solid #f0d9a0;border-radius:6px;padding:16px;margin:20px 0;">
+        <p style="margin:0;font-size:14px;color:#8a6d3b;"><strong>⚡ Important:</strong> Create your account using the same email this was sent to so your purchase is automatically linked.</p>
+      </div>
+      ` : ""}
+
+      <p style="color:#666;font-size:13px;">If you have any questions, just reply to this email. We're here to help.</p>
+      <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
+      <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
+    </div>
+  `;
 }
 
 function buildProposalKitEmail(name: string, downloadLinks: { label: string; url: string }[]): string {
@@ -91,7 +139,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { email, name, send_proposal_kit, send_live_qa } = await req.json();
+    const { email, name, send_welcome, send_proposal_kit, send_live_qa, has_account } = await req.json();
 
     if (!email) {
       return new Response(JSON.stringify({ error: "email is required" }), {
@@ -110,6 +158,26 @@ Deno.serve(async (req) => {
     }
 
     const results: string[] = [];
+
+    // Send Welcome email (always for new purchases)
+    if (send_welcome) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: "ALP Sales <onboarding@resend.dev>",
+          to: [email],
+          subject: "Welcome to ALP Outdoor Living Sales — You're In! 🎉",
+          html: buildWelcomeEmail(name, !!has_account),
+        }),
+      });
+      const body = await res.text();
+      console.log("Welcome email:", res.status, body);
+      results.push("welcome_sent");
+    }
 
     // Send Proposal Kit email
     if (send_proposal_kit) {

@@ -191,9 +191,19 @@ export default function FifteenQuestions() {
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary"
+              className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary"
             >
               Free Download
+            </motion.p>
+
+            <motion.p
+              custom={0.5}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              className="mb-4 text-sm font-medium text-muted-foreground md:text-base"
+            >
+              For Contractors Selling $50K–$200K Outdoor Living Projects
             </motion.p>
 
             <motion.h1
@@ -203,9 +213,9 @@ export default function FifteenQuestions() {
               variants={fadeUp}
               className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
             >
-              The 15 Questions Outdoor Living Contractors Use to Close{" "}
-              <span className="text-gradient">$100K+ Projects</span> Before Ever{" "}
-              <span className="text-gradient">Showing the Price</span>
+              15 Questions That Help Contractors Close{" "}
+              <span className="text-gradient">$100K+ Outdoor Living Projects</span> Without{" "}
+              <span className="text-gradient">Competing on Price</span>
             </motion.h1>
 
             {/* Authority subheadline */}

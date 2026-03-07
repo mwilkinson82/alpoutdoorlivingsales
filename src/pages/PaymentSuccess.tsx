@@ -136,10 +136,10 @@ export default function PaymentSuccess() {
               Live Q&A Group Call with Marshall
             </h3>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-              Join Marshall in April for a live group coaching session. Review real deals, get personalized feedback on your sales conversations, and see the ALP system demonstrated live.
+              Join Marshall on <strong>Friday, April 18th at 10:00 AM Eastern</strong> for a live group coaching session. Review real deals, get personalized feedback on your sales conversations, and see the ALP system demonstrated live.
             </p>
             <p className="mt-3 font-display text-2xl font-bold text-primary">$197</p>
-            <p className="text-xs text-muted-foreground">One-time payment. Limited spots.</p>
+            <p className="text-xs text-muted-foreground">One-time payment. Limited spots. Zoom link sent before the call.</p>
 
             <Button
               size="lg"

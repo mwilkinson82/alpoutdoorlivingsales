@@ -16,6 +16,8 @@ import {
   Sparkles,
   Eye,
   X,
+  Video,
+  Calendar,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import proposalKitPreview from "@/assets/proposal-kit-preview.jpg";
@@ -46,13 +48,14 @@ export function OrderBumpModal({
   showPreviewLink = true,
 }: OrderBumpModalProps) {
   const [includeKit, setIncludeKit] = useState(false);
+  const [includeQa, setIncludeQa] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const { startCheckout, loading } = useCheckout();
 
-  const total = includeKit ? 344 : 297;
+  const total = 297 + (includeKit ? 47 : 0) + (includeQa ? 197 : 0);
 
   const handleCheckout = () => {
-    startCheckout(email, includeKit);
+    startCheckout(email, includeKit, includeQa);
   };
 
   return (
@@ -141,7 +144,43 @@ export function OrderBumpModal({
             </div>
           </div>
 
-          {/* Total + CTA */}
+          {/* Live Q&A order bump */}
+          <div className="mx-6 mt-3 rounded-lg border-2 border-dashed border-primary/40 bg-primary/5 p-4 transition-colors data-[checked=true]:border-primary/70 data-[checked=true]:bg-primary/10" data-checked={includeQa}>
+            <label className="flex items-start gap-3 cursor-pointer" htmlFor="qa-checkbox">
+              <Checkbox
+                id="qa-checkbox"
+                checked={includeQa}
+                onCheckedChange={(checked) => setIncludeQa(checked === true)}
+                className="mt-0.5"
+              />
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <Video className="h-4 w-4 text-primary shrink-0" />
+                  <span className="text-sm font-bold text-foreground">
+                    ADD: Live Q&A Group Call
+                  </span>
+                  <span className="ml-auto text-sm font-bold text-primary">+$197</span>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                  Join Marshall Wilkinson live to workshop your sales process, get real-time feedback, and see the ALP framework applied to your specific projects.
+                </p>
+                <div className="mt-3 space-y-1.5">
+                  {[
+                    { icon: Calendar, text: "Live session — April 2025" },
+                    { icon: Video, text: "90-minute group call via Zoom" },
+                    { icon: Check, text: "Bring your deals for live coaching" },
+                    { icon: Check, text: "Recording included if you can't attend" },
+                  ].map((item) => (
+                    <div key={item.text} className="flex items-center gap-2">
+                      <item.icon className="h-3 w-3 text-primary/70 shrink-0" />
+                      <span className="text-xs text-muted-foreground">{item.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </label>
+          </div>
+
           <div className="p-6 pt-4">
             <div className="flex items-center justify-between border-t border-border pt-4 mb-4">
               <span className="text-sm font-medium text-muted-foreground">Total</span>

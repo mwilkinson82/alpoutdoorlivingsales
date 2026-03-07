@@ -8,6 +8,7 @@ const corsHeaders = {
 
 const COURSE_PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
 const PROPOSAL_KIT_PRICE_ID = "price_1T82iqJdDAUSVXbNJiIeRTIR";
+const LIVE_QA_PRICE_ID = "price_1T82kPJdDAUSVXbNwo96WYVT";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -23,11 +24,13 @@ Deno.serve(async (req) => {
 
     let customerEmail: string | undefined;
     let includeProposalKit = false;
+    let includeLiveQa = false;
     let upsellPriceId: string | undefined;
     try {
       const body = await req.json();
       customerEmail = body?.email;
       includeProposalKit = body?.include_proposal_kit === true;
+      includeLiveQa = body?.include_live_qa === true;
       upsellPriceId = body?.upsell_price_id;
     } catch {
       // No body is fine — guest checkout
@@ -53,6 +56,9 @@ Deno.serve(async (req) => {
       if (includeProposalKit) {
         lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
       }
+      if (includeLiveQa) {
+        lineItems.push({ price: LIVE_QA_PRICE_ID, quantity: 1 });
+      }
     }
 
     const isUpsell = !!upsellPriceId;
@@ -74,6 +80,7 @@ Deno.serve(async (req) => {
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
         include_proposal_kit: includeProposalKit ? "true" : "false",
+        include_live_qa: includeLiveQa ? "true" : "false",
         is_live_qa_upsell: isUpsell ? "true" : "false",
       },
     });

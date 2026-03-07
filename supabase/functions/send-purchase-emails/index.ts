@@ -58,11 +58,8 @@ function buildWelcomeEmail(name: string, hasAccount: boolean): string {
         <p style="margin:0 0 12px;">Thank you for investing in yourself and your business. You now have <strong>lifetime access</strong> to the complete ALP Decision Ladder system — the same framework that's helped contractors close more deals at higher margins.</p>
         <p style="margin:0 0 4px;font-weight:700;">Here's what you get:</p>
         <ul style="color:#444;line-height:1.9;margin:8px 0 0;">
-          <li>10+ video lessons on the ALP Decision Ladder</li>
-          <li>The 15 Sales Questions field guide</li>
-          <li>Deal Making Dominance playbook</li>
-          <li>5 Ways Contractors Destroy Authority guide</li>
-          <li>Sales Call Field Sheet</li>
+          <li>8 video lessons on the ALP Decision Ladder</li>
+          <li>5 downloadable resources (15 Sales Questions, Deal Making Dominance, 5 Ways Contractors Destroy Authority, Sales Call Field Sheet & more)</li>
           <li>Certificate of completion</li>
         </ul>
       </div>

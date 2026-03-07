@@ -62,10 +62,19 @@ export function OrderBumpModal({
   return (
     <>
       <Dialog open={open && !lightboxOpen} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-lg border-primary/20 bg-card p-0 overflow-hidden">
+        <DialogContent className="sm:max-w-lg border-primary/20 bg-card p-0 overflow-y-auto max-h-[90vh]">
+          {/* Mobile close button */}
+          <button
+            type="button"
+            onClick={() => onOpenChange(false)}
+            className="absolute top-3 right-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-muted/80 text-muted-foreground hover:text-foreground active:bg-muted transition-colors"
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <div className="p-6 pb-0">
             <DialogHeader>
-              <DialogTitle className="font-display text-xl font-bold text-foreground">
+              <DialogTitle className="font-display text-xl font-bold text-foreground pr-8">
                 Your Order Summary
               </DialogTitle>
             </DialogHeader>

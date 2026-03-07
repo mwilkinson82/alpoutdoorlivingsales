@@ -23,10 +23,12 @@ Deno.serve(async (req) => {
 
     let customerEmail: string | undefined;
     let includeProposalKit = false;
+    let upsellPriceId: string | undefined;
     try {
       const body = await req.json();
       customerEmail = body?.email;
       includeProposalKit = body?.include_proposal_kit === true;
+      upsellPriceId = body?.upsell_price_id;
     } catch {
       // No body is fine — guest checkout
     }
@@ -41,20 +43,28 @@ Deno.serve(async (req) => {
     }
 
     // Build line items
-    const lineItems: Array<{ price: string; quantity: number }> = [
-      { price: COURSE_PRICE_ID, quantity: 1 },
-    ];
+    const lineItems: Array<{ price: string; quantity: number }> = [];
 
-    if (includeProposalKit) {
-      lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
+    if (upsellPriceId) {
+      // Upsell-only checkout (e.g. Live Q&A)
+      lineItems.push({ price: upsellPriceId, quantity: 1 });
+    } else {
+      lineItems.push({ price: COURSE_PRICE_ID, quantity: 1 });
+      if (includeProposalKit) {
+        lineItems.push({ price: PROPOSAL_KIT_PRICE_ID, quantity: 1 });
+      }
     }
+
+    const isUpsell = !!upsellPriceId;
 
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       customer_email: customerId ? undefined : customerEmail,
       line_items: lineItems,
       mode: "payment",
-      success_url: `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: isUpsell
+        ? `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}&upsell=true`
+        : `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/course/a1b2c3d4-e5f6-7890-abcd-ef1234567890`,
       payment_intent_data: {
         metadata: {
@@ -64,6 +74,7 @@ Deno.serve(async (req) => {
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
         include_proposal_kit: includeProposalKit ? "true" : "false",
+        is_live_qa_upsell: isUpsell ? "true" : "false",
       },
     });
 

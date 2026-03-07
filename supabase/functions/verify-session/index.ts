@@ -62,6 +62,8 @@ Deno.serve(async (req) => {
           .maybeSingle();
 
         const hasProposalKit = session.metadata?.include_proposal_kit === "true";
+        const isLiveQA = session.metadata?.is_live_qa_upsell === "true";
+        let isNewPurchase = false;
 
         if (!existing) {
           await adminClient.from("user_purchases").insert({
@@ -70,11 +72,37 @@ Deno.serve(async (req) => {
             stripe_payment_id: paymentIntentId || null,
             has_proposal_kit: hasProposalKit,
           });
+          isNewPurchase = true;
         } else if (hasProposalKit && !existing.has_proposal_kit) {
-          // Update if they bought the kit but record doesn't reflect it
           await adminClient.from("user_purchases")
             .update({ has_proposal_kit: true })
             .eq("id", existing.id);
+        }
+
+        // Send purchase confirmation emails
+        const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+        const shouldSendProposalKit = hasProposalKit && (isNewPurchase || !existing?.has_proposal_kit);
+        const shouldSendLiveQA = isLiveQA;
+
+        if (shouldSendProposalKit || shouldSendLiveQA) {
+          try {
+            await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+              },
+              body: JSON.stringify({
+                email: customerEmail || user.email,
+                name: user.user_metadata?.full_name || "",
+                send_proposal_kit: shouldSendProposalKit,
+                send_live_qa: shouldSendLiveQA,
+              }),
+            });
+          } catch (emailErr) {
+            console.error("Failed to send purchase emails:", emailErr);
+            // Non-blocking
+          }
         }
       }
     }

@@ -291,6 +291,7 @@ export type Database = {
       user_purchases: {
         Row: {
           course_id: string
+          has_proposal_kit: boolean
           id: string
           purchased_at: string
           stripe_payment_id: string | null
@@ -298,6 +299,7 @@ export type Database = {
         }
         Insert: {
           course_id: string
+          has_proposal_kit?: boolean
           id?: string
           purchased_at?: string
           stripe_payment_id?: string | null
@@ -305,6 +307,7 @@ export type Database = {
         }
         Update: {
           course_id?: string
+          has_proposal_kit?: boolean
           id?: string
           purchased_at?: string
           stripe_payment_id?: string | null

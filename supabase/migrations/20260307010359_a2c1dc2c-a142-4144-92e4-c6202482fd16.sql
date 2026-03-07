@@ -1,0 +1,1 @@
+ALTER TABLE public.user_purchases ADD COLUMN IF NOT EXISTS has_proposal_kit boolean NOT NULL DEFAULT false;

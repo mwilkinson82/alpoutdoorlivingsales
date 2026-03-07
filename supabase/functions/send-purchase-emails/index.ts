@@ -296,6 +296,50 @@ Deno.serve(async (req) => {
       results.push("receipt_sent");
     }
 
+    // Send admin purchase notification
+    try {
+      const itemsList = (line_items || [])
+        .map((i: LineItem) => `• ${i.description} — $${(i.amount / 100).toFixed(2)}`)
+        .join("\n");
+      const totalFormatted = total_cents ? `$${(total_cents / 100).toFixed(2)}` : "N/A";
+
+      const adminHtml = `
+        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#222;">
+          <h2 style="color:#111;margin:0 0 16px;">💰 New Course Purchase</h2>
+          <p><strong>Customer:</strong> ${name || "Guest"}</p>
+          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Amount:</strong> ${totalFormatted}</p>
+          <div style="background:#f9f5ed;border-radius:6px;padding:16px;margin:16px 0;">
+            <p style="margin:0 0 8px;font-weight:700;">Items purchased:</p>
+            <pre style="margin:0;font-family:sans-serif;white-space:pre-wrap;color:#444;">${itemsList || "• Deal Making Dominance Course"}</pre>
+          </div>
+          <p style="font-size:13px;color:#666;">
+            Welcome email: ${send_welcome ? "✅ Sent" : "⏭️ Skipped"}<br/>
+            Proposal Kit email: ${send_proposal_kit ? "✅ Sent" : "⏭️ Skipped"}<br/>
+            Live Q&A email: ${send_live_qa ? "✅ Sent" : "⏭️ Skipped"}<br/>
+            Receipt email: ${send_receipt ? "✅ Sent" : "⏭️ Skipped"}
+          </p>
+        </div>
+      `;
+
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: "ALP Website <info@alpsalestraining.com>",
+          to: ["wilkinson.marshall@gmail.com"],
+          subject: `💰 New Purchase — ${name || email} — ${totalFormatted}`,
+          html: adminHtml,
+        }),
+      });
+      results.push("admin_notified");
+    } catch (adminErr) {
+      console.error("Admin notification failed:", adminErr);
+    }
+
     return new Response(JSON.stringify({ success: true, sent: results }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,

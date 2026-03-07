@@ -259,7 +259,10 @@ export default function CoursePlayer() {
               )}
             </div>
 
-            {/* Navigation */}
+            {/* Lesson summary & chapters */}
+            {currentLesson && (
+              <LessonContent lessonId={currentLesson.id} />
+            )}
             <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
               <Button
                 variant="ghost"

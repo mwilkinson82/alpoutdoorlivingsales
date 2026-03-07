@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb, Play, Star } from "lucide-react";
 import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
+import videoThumbnail from "@/assets/video-thumbnail-15q.jpg";
 import { toast } from "sonner";
 
 const fadeUp = {

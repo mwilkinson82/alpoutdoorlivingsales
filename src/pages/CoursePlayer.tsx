@@ -75,6 +75,7 @@ export default function CoursePlayer() {
   });
 
   const hasPurchased = !!purchase;
+  const hasProposalKit = !!purchase?.has_proposal_kit;
 
   // Fetch profile for default certificate name
   const { data: profile } = useQuery({

@@ -9,6 +9,7 @@ import { useCheckout } from "@/hooks/useCheckout";
 import { OrderBumpModal } from "@/components/OrderBumpModal";
 import { UpsellSidebar } from "@/components/UpsellSidebar";
 import { CertificateSection } from "@/components/CertificateSection";
+import { LessonContent } from "@/components/LessonContent";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";

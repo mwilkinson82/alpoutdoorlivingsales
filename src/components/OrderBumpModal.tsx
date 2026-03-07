@@ -61,7 +61,7 @@ export function OrderBumpModal({
 
   return (
     <>
-      <Dialog open={open} onOpenChange={onOpenChange}>
+      <Dialog open={open && !lightboxOpen} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-lg border-primary/20 bg-card p-0 overflow-hidden">
           <div className="p-6 pb-0">
             <DialogHeader>

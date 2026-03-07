@@ -145,10 +145,13 @@ export default function Enroll() {
             High-Ticket Outdoor Living Sales Training
           </motion.span>
           <motion.h1 custom={1} initial="hidden" animate="visible" variants={fadeUp} className="mt-4 font-display text-4xl font-extrabold leading-tight text-foreground md:text-5xl lg:text-6xl">
-            Deal Making <span className="text-gradient">Dominance</span>
+            How Contractors Close $100K+ Outdoor Living Projects <span className="text-gradient">Without Competing on Price</span>
           </motion.h1>
-          <motion.p custom={2} initial="hidden" animate="visible" variants={fadeUp} className="mt-4 text-lg text-muted-foreground">
-            The complete sales system for outdoor living contractors who want to control the decisions that lead homeowners to say yes.
+          <motion.p custom={2} initial="hidden" animate="visible" variants={fadeUp} className="mt-3 text-sm font-semibold uppercase tracking-widest text-primary/80">
+            The exact framework used to close over $2.5B in outdoor living projects.
+          </motion.p>
+          <motion.p custom={2.5} initial="hidden" animate="visible" variants={fadeUp} className="mt-3 text-lg text-muted-foreground">
+            The complete sales system for outdoor living contractors who want homeowners to say yes.
           </motion.p>
           <motion.div custom={3} initial="hidden" animate="visible" variants={fadeUp} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button size="lg" className="w-full sm:w-auto gap-2 px-8 text-base font-bold glow-md" onClick={handleBuyNow} disabled={checkoutLoading}>

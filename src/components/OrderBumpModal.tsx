@@ -14,6 +14,7 @@ import {
   DollarSign,
   Play,
   Sparkles,
+  Eye,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import proposalKitPreview from "@/assets/proposal-kit-preview.jpg";

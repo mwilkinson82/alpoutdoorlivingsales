@@ -17,6 +17,7 @@ import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
 import Enroll from "./pages/Enroll";
 import AdminLeads from "./pages/AdminLeads";
 import NotFound from "./pages/NotFound";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
 

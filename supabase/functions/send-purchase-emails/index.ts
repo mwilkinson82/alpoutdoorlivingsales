@@ -55,10 +55,10 @@ function buildWelcomeEmail(name: string, hasAccount: boolean): string {
 
       <div style="background:#f9f5ed;border-radius:8px;padding:24px;margin:20px 0;">
         <p style="margin:0 0 12px;">Hey ${name || "there"},</p>
-        <p style="margin:0 0 12px;">Thank you for investing in yourself and your business. You now have <strong>lifetime access</strong> to the complete ALP Decision Ladder system — the same framework that's helped contractors close more deals at higher margins.</p>
+        <p style="margin:0 0 12px;">Thank you for investing in yourself and your business. You now have <strong>lifetime access</strong> to the complete ALP Outdoor Living Sales course — the same system that's helped contractors close more deals at higher margins.</p>
         <p style="margin:0 0 4px;font-weight:700;">Here's what you get:</p>
         <ul style="color:#444;line-height:1.9;margin:8px 0 0;">
-          <li>8 video lessons on the ALP Decision Ladder</li>
+          <li>8 video lessons covering the ALP sales system, including the Decision Ladder framework</li>
           <li>5 downloadable resources (15 Sales Questions, Deal Making Dominance, 5 Ways Contractors Destroy Authority, Sales Call Field Sheet & more)</li>
           <li>Certificate of completion</li>
         </ul>

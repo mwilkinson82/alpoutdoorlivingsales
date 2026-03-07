@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, BookOpen, Users, Download, Lock } from "lucide-react";
+import { Calendar, BookOpen, Users, Download, Lock, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdvisoryApplicationModal } from "@/components/AdvisoryApplicationModal";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,29 +18,39 @@ const COURSE_RESOURCES: CourseResource[] = [
   { label: "Sales Call Field Sheet (PDF)", path: "ALP_Sales_Call_Field_Sheet_v2.pdf" },
 ];
 
+const PROPOSAL_KIT_FILES: CourseResource[] = [
+  { label: "Kit Overview (PDF)", path: "ALP_Proposal_Template_Kit_Overview.pdf" },
+  { label: "Comprehensive Proposal (DOCX)", path: "ALP_Proposal_Template_Comprehensive.docx" },
+  { label: "Tiered Pricing Presentation (DOCX)", path: "ALP_Proposal_Template_Tiered_Pricing.docx" },
+  { label: "Scope & Vision Summary (DOCX)", path: "ALP_Proposal_Template_Scope_Vision.docx" },
+  { label: "Cover Letter & Company Intro (DOCX)", path: "ALP_Proposal_Template_Cover_Letter.docx" },
+  { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
+];
+
 interface UpsellSidebarProps {
   hasPurchased: boolean;
+  hasProposalKit: boolean;
   onCheckout: () => void;
   checkoutLoading: boolean;
   courseId?: string;
 }
 
-export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading, courseId }: UpsellSidebarProps) {
+export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checkoutLoading, courseId }: UpsellSidebarProps) {
   const [advisoryOpen, setAdvisoryOpen] = useState(false);
   const [downloading, setDownloading] = useState<string | null>(null);
 
-  const handleDownload = async (resource: CourseResource) => {
+  const handleDownload = async (resource: CourseResource, bucket = "course-resources", prefix?: string) => {
     if (!hasPurchased) {
       onCheckout();
       return;
     }
-    if (!courseId) return;
 
     setDownloading(resource.path);
     try {
+      const filePath = prefix ? `${prefix}/${resource.path}` : resource.path;
       const { data, error } = await supabase.storage
-        .from("course-resources")
-        .createSignedUrl(`${courseId}/${resource.path}`, 60);
+        .from(bucket)
+        .createSignedUrl(filePath, 60);
 
       if (error) throw error;
       window.open(data.signedUrl, "_blank");
@@ -115,7 +125,7 @@ export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading, cours
           {COURSE_RESOURCES.map((resource) => (
             <li key={resource.path}>
               <button
-                onClick={() => handleDownload(resource)}
+                onClick={() => handleDownload(resource, "course-resources", courseId)}
                 disabled={downloading === resource.path}
                 className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
               >
@@ -138,6 +148,36 @@ export function UpsellSidebar({ hasPurchased, onCheckout, checkoutLoading, cours
           </p>
         )}
       </div>
+
+      {/* Proposal Template Kit */}
+      {hasProposalKit && (
+        <div className="rounded-lg border border-primary/30 bg-card p-4 glow-sm">
+          <div className="mb-3 flex items-center gap-2">
+            <FileText className="h-4 w-4 text-primary" />
+            <h4 className="font-display text-sm font-semibold text-foreground">Proposal Template Kit</h4>
+          </div>
+          <p className="mb-3 text-xs text-muted-foreground leading-relaxed">
+            38+ pages of premium, conversion-focused proposal templates.
+          </p>
+          <ul className="space-y-2 text-xs text-muted-foreground">
+            {PROPOSAL_KIT_FILES.map((resource) => (
+              <li key={resource.path}>
+                <button
+                  onClick={() => handleDownload(resource, "proposal-kit")}
+                  disabled={downloading === resource.path}
+                  className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
+                >
+                  <Download className="h-3 w-3 shrink-0" />
+                  <span className="flex-1">{resource.label}</span>
+                  {downloading === resource.path && (
+                    <span className="text-[10px]">...</span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <AdvisoryApplicationModal open={advisoryOpen} onOpenChange={setAdvisoryOpen} />
     </div>

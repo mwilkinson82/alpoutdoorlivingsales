@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -5,8 +6,8 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { BookOpen, Play, LogOut, UserCircle, ShieldCheck, Award, FileText } from "lucide-react";
-import { useCheckout } from "@/hooks/useCheckout";
 import courseCover from "@/assets/course-cover.jpg";
+import { OrderBumpModal } from "@/components/OrderBumpModal";
 
 export default function Library() {
   const { user, signOut } = useAuth();

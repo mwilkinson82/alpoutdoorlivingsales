@@ -389,6 +389,7 @@ export default function CoursePlayer() {
           </div>
         )}
       </div>
+      <OrderBumpModal open={orderBumpOpen} onOpenChange={setOrderBumpOpen} email={user?.email} showPreviewLink={false} />
     </div>
   );
 }

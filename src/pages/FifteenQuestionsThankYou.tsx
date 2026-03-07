@@ -100,11 +100,11 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-2 text-center text-sm font-medium uppercase tracking-wider text-primary">
             While you wait — watch this
           </p>
-          <p className="mb-1 text-center text-sm text-muted-foreground">
-            This is the exact system used to close $100K+ outdoor living projects.
+          <p className="mb-1 text-center text-sm text-foreground/90 font-medium">
+            This is the exact sales framework used to close $2.5B+ in construction projects.
           </p>
           <p className="mb-5 text-center text-xs text-muted-foreground/70">
-            Marshall Wilkinson has closed over $2.5B in construction sales and trained over 1,000 contractors nationwide.
+            Marshall Wilkinson has trained over 1,000 contractors nationwide using this system.
           </p>
           <WelcomeVideo />
           <p className="mt-2 text-center text-xs text-muted-foreground/60">

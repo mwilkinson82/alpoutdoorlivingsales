@@ -16,6 +16,8 @@ import {
   Sparkles,
   Eye,
   X,
+  Video,
+  Calendar,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import proposalKitPreview from "@/assets/proposal-kit-preview.jpg";

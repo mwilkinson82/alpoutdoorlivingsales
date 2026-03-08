@@ -100,6 +100,7 @@ Deno.serve(async (req) => {
           });
 
           if (result.success) totalSent++;
+          await sleep(600); // throttle to stay under Resend 2 req/s
         }
         continue;
       }
@@ -121,6 +122,7 @@ Deno.serve(async (req) => {
         });
 
         if (result.success) totalSent++;
+        await sleep(600); // throttle to stay under Resend 2 req/s
       }
     }
 
@@ -136,6 +138,10 @@ Deno.serve(async (req) => {
     });
   }
 });
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 async function sendDripEmail(
   resendApiKey: string,

@@ -14,13 +14,13 @@ export function useTrackEvent() {
   const track = useCallback(
     async (eventName: string, eventData: Record<string, unknown> = {}) => {
       try {
-        await supabase.from("analytics_events").insert({
+        await supabase.from("analytics_events").insert([{
           event_name: eventName,
-          event_data: eventData,
+          event_data: eventData as any,
           page_path: window.location.pathname,
           referrer: document.referrer || null,
           session_id: getSessionId(),
-        });
+        }]);
       } catch (err) {
         console.error("[track]", err);
       }

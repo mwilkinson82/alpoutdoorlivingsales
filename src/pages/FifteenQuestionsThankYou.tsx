@@ -111,7 +111,7 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-5 text-center text-xs text-muted-foreground/70">
             Marshall Wilkinson has trained over 1,000 contractors nationwide using this system.
           </p>
-          <WelcomeVideo />
+          <WelcomeVideo onPlay={() => track("play_trailer_video", { source: "thank_you_15q" })} />
           <p className="mt-2 text-center text-xs text-muted-foreground/60">
             (3-minute preview)
           </p>

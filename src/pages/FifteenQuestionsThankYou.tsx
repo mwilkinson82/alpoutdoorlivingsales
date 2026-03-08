@@ -186,7 +186,7 @@ export default function FifteenQuestionsThankYou() {
           className="mt-24 text-center text-xs text-muted-foreground"
         >
           Didn't get the email? Check your spam folder or{" "}
-          <a href="mailto:support@alpoutdoorlivingsales.com" className="text-primary hover:underline">
+          <a href="mailto:marshall@marshallwilkinson.com" className="text-primary hover:underline">
             contact us
           </a>.
         </motion.p>

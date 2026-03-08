@@ -76,7 +76,7 @@ function buildWelcomeEmail(name: string, hasAccount: boolean): string {
       </div>
       ` : ""}
 
-      <p style="color:#666;font-size:13px;">If you have any questions, just reply to this email. We're here to help.</p>
+      <p style="color:#666;font-size:13px;">If you have any questions, email us at <a href="mailto:marshall@marshallwilkinson.com" style="color:#d4982a;">marshall@marshallwilkinson.com</a>.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>
@@ -178,7 +178,7 @@ function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: numb
         </p>
       </div>
 
-      <p style="font-size:13px;color:#666;">If you have questions about your order, just reply to this email.</p>
+      <p style="font-size:13px;color:#666;">If you have questions about your order, email us at <a href="mailto:marshall@marshallwilkinson.com" style="color:#d4982a;">marshall@marshallwilkinson.com</a>.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>
@@ -219,8 +219,9 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${resendApiKey}`,
         },
-        body: JSON.stringify({
+         body: JSON.stringify({
           from: "ALP Sales <info@alpsalestraining.com>",
+          reply_to: "marshall@marshallwilkinson.com",
           to: [email],
           subject: "Welcome to ALP Outdoor Living Sales — You're In! 🎉",
           html: buildWelcomeEmail(name, !!has_account),
@@ -243,8 +244,9 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${resendApiKey}`,
         },
-        body: JSON.stringify({
+         body: JSON.stringify({
           from: "ALP Sales <info@alpsalestraining.com>",
+          reply_to: "marshall@marshallwilkinson.com",
           to: [email],
           subject: "Your ALP Proposal Template Kit is Ready",
           html: buildProposalKitEmail(name, downloadLinks),
@@ -263,8 +265,9 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${resendApiKey}`,
         },
-        body: JSON.stringify({
+         body: JSON.stringify({
           from: "ALP Sales <info@alpsalestraining.com>",
+          reply_to: "marshall@marshallwilkinson.com",
           to: [email],
           subject: "You're In — Live Q&A Call with Marshall (April 18th)",
           html: buildLiveQAEmail(name),
@@ -284,8 +287,9 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           Authorization: `Bearer ${resendApiKey}`,
         },
-        body: JSON.stringify({
+         body: JSON.stringify({
           from: "ALP Sales <info@alpsalestraining.com>",
+          reply_to: "marshall@marshallwilkinson.com",
           to: [email],
           subject: `Your ALP Order Receipt — $${(total_cents / 100).toFixed(2)}`,
           html: buildReceiptEmail(name, line_items, total_cents, date),

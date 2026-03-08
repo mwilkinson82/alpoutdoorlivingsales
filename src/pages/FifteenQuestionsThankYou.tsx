@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Play, ArrowRight } from "lucide-react";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
+import { useTrackEvent, useTrackPageView } from "@/hooks/useTrackEvent";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 

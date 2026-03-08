@@ -42,6 +42,7 @@ Deno.serve(async (req) => {
       },
       body: JSON.stringify({
         from: "ALP Sales <info@alpsalestraining.com>",
+        reply_to: "marshall@marshallwilkinson.com",
         to: [email],
         subject: "Your Free Guide: 15 High-Ticket Sales Questions",
         html: `

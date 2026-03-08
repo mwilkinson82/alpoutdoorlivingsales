@@ -1,17 +1,37 @@
 
 
-## Conversion Polish — 9 Changes (Step 5 Removed)
+## Version B "Aggressive Squeeze" — Funnel Restructure
 
-All changes in `src/pages/Index.tsx`. Copy and styling tweaks only.
+Implementing the Version B layout from your mockups. One file change: `src/pages/FifteenQuestions.tsx`.
 
-1. **Hero** — Shorten subheadline, add sub-line about "no discounting, no chasing, no losing authority"
-2. **Quote Isolation** — Visually isolate "Sales is not persuasion / Sales is the control of the next decision" as a standalone philosophy block with "That's what the ALP Decision Ladder teaches" below
-3. **Ladder Priming** — Add "Every homeowner decision follows a predictable psychological sequence. When one step becomes unstable, objections appear." directly above the ladder graphic
-4. **Comparison Headers** — Rename to "Typical Contractor Sales Process" and "The ALP Sales Method"
-5. ~~Trailer CTA~~ — **Skipped** (trailer is a course overview, not the free preview)
-6. **Benefits Card** — Update "Stop Hearing 'We Need to Think About It'" description to "Learn how to stabilize the decision before objections appear — so homeowners move forward instead of delaying."
-7. **Toolkit Heading** — Main heading becomes "The ALP Sales Toolkit", tag becomes "Included Resources", subtitle becomes "The exact frameworks, scripts, and diagnostic tools used to close high-ticket outdoor living projects."
-8. **Certification Line** — Add "A professional designation demonstrating mastery of the ALP Decision Ladder sales framework."
-9. **Instructor Thesis** — Bold/enlarge "He didn't build his companies by discounting. He built them by controlling the conversation."
-10. **Final CTA** — Rewrite to "Ready to Control the Deal?" with bullet checklist and "Watch the first lesson free" sub-line
+### Above the Fold (mobile-first, no scroll needed)
+1. **"FREE DOWNLOAD"** tag line
+2. **Headline** — same text, tighter spacing
+3. **Gold proof line** — "$2.5B+ closed · 1,000+ contractors trained" (single line, replaces the longer subheadline)
+4. **Form** — name + email inputs
+5. **CTA button** — "Get the 15 Questions Free →" (new copy)
+6. **Micro-copy** — "Instant download · No spam"
+
+**Removed from above the fold:** video, stars/checkmarks proof bar, qualifier subheadline ("For Contractors Selling $50K–$200K..."). All pushed below.
+
+### Below the Fold (scroll content)
+1. **"Inside the Free Download"** section with updated bullets:
+   - The discovery framework that positions you as the expert from the first conversation
+   - Uncover the real reason homeowners want the project — sell to emotion, not budget
+   - Questions that make homeowners sell themselves on the premium option
+   - Eliminate price objections before they come up by reframing value early
+2. **Stats bar** — $2.5B+ / 1,000+ / 20+ (kept as-is)
+3. **Lead testimonial** — the $180K pool contractor quote from the mockup, presented prominently
+4. **Repeat CTA** — "Get the 15 Questions Free →" button + micro-copy again
+5. **Remaining testimonials** — existing two testimonials kept
+6. **Video** — moved here, below everything else (still available for engaged scrollers)
+
+### Desktop behavior
+- PDF mockup still shows on the right column on `lg:` screens
+- Left column follows the same Version B order
+
+### What stays the same
+- Form submission logic, Supabase insert, edge function calls — untouched
+- QuickVideo component — just relocated lower
+- Page wrapper, logo bar, footer credit — unchanged
 

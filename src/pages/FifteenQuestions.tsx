@@ -253,6 +253,21 @@ export default function FifteenQuestions() {
           </ul>
         </motion.div>
 
+        {/* Video — right after bullets */}
+        <motion.div
+          custom={1}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="mx-auto mt-10 max-w-2xl"
+        >
+          <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
+            Hear From Marshall ↓
+          </p>
+          <QuickVideo />
+        </motion.div>
+
         {/* Stats bar */}
         <motion.div
           custom={1}
@@ -330,21 +345,6 @@ export default function FifteenQuestions() {
               — Hardscape Contractor, NJ
             </p>
           </div>
-        </motion.div>
-
-        {/* Video — moved to bottom */}
-        <motion.div
-          custom={5}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={fadeUp}
-          className="mx-auto mt-16 max-w-2xl"
-        >
-          <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
-            Hear From Marshall ↓
-          </p>
-          <QuickVideo />
         </motion.div>
 
         {/* Footer credit */}

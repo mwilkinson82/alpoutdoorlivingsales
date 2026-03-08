@@ -275,7 +275,7 @@ export default function FifteenQuestions() {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
-          className="mt-16 flex flex-wrap items-center justify-center gap-8 border-t border-border/30 pt-10 md:gap-16"
+          className="mt-16 grid grid-cols-3 border-t border-border/30 pt-10 gap-4 md:gap-16 md:flex md:flex-wrap md:items-center md:justify-center"
         >
           {stats.map((s, i) => (
             <div key={i} className="text-center">

@@ -1,0 +1,2 @@
+
+UPDATE drip_emails SET body_html = regexp_replace(body_html, '<div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #1a1a1a; line-height: 1.7; font-size: 16px;">' || E'\n', '<div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 32px 24px; color: #1a1a1a; line-height: 1.7; font-size: 16px;">' || E'\n' || '<p>Hey {{name}} —</p>' || E'\n') WHERE step IN (2,3,4,5,6,7,8,9,10) AND body_html NOT LIKE '%Hey {{name}}%';

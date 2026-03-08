@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
-import { Check, ArrowRight, Loader2, Search, MessageSquare, Lightbulb, Play, Star } from "lucide-react";
+import { Check, ArrowRight, Loader2, Play } from "lucide-react";
 import cover15Questions from "@/assets/resources/cover-15-questions.jpg";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import videoThumbnail from "@/assets/video-thumbnail-15q.jpg";
@@ -15,16 +15,15 @@ const fadeUp = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.5, ease: "easeOut" as const },
+    transition: { delay: i * 0.1, duration: 0.45, ease: "easeOut" as const },
   }),
 };
 
-const bullets = [
-  "The exact discovery framework used to close $100K+ outdoor living projects",
-  "How to uncover the real reason homeowners buy — before presenting price",
-  "The questions that make homeowners sell themselves on premium solutions",
-  "Why most contractors lose the deal in the first 10 minutes — and how to fix it",
-  "Why homeowners say \"let me think about it\" — and what it actually means",
+const insideBullets = [
+  "The discovery framework that positions you as the expert from the first conversation",
+  "Uncover the real reason homeowners want the project — sell to emotion, not budget",
+  "Questions that make homeowners sell themselves on the premium option",
+  "Eliminate price objections before they come up by reframing value early",
 ];
 
 const stats = [
@@ -32,14 +31,6 @@ const stats = [
   { value: "1,000+", label: "Contractors Trained" },
   { value: "20+", label: "Years in the Industry" },
 ];
-
-const whyPoints = [
-  { icon: Search, text: "What they actually want" },
-  { icon: Lightbulb, text: "Why the project matters now" },
-  { icon: MessageSquare, text: "What problem they need solved" },
-];
-
-const projectTypes = ["Pools", "Outdoor Kitchens", "Hardscape Projects"];
 
 function QuickVideo() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -69,6 +60,50 @@ function QuickVideo() {
         />
       )}
     </div>
+  );
+}
+
+function OptInForm({ name, setName, email, setEmail, loading, onSubmit }: {
+  name: string; setName: (v: string) => void;
+  email: string; setEmail: (v: string) => void;
+  loading: boolean; onSubmit: (e: React.FormEvent) => void;
+}) {
+  return (
+    <form onSubmit={onSubmit} className="space-y-3">
+      <Input
+        placeholder="Your first name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        required
+        className="h-12 bg-secondary/50 border-border/50 text-base"
+      />
+      <Input
+        type="email"
+        placeholder="Your best email"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+        className="h-12 bg-secondary/50 border-border/50 text-base"
+      />
+      <Button
+        type="submit"
+        size="lg"
+        disabled={loading}
+        className="w-full glow-md font-semibold h-14 text-[15px]"
+      >
+        {loading ? (
+          <Loader2 className="h-5 w-5 animate-spin" />
+        ) : (
+          <>
+            Get the 15 Questions Free
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </>
+        )}
+      </Button>
+      <p className="text-center text-[11px] text-muted-foreground/70">
+        Instant download · No spam
+      </p>
+    </form>
   );
 }
 
@@ -119,29 +154,19 @@ export default function FifteenQuestions() {
         <img src={alpLogo} alt="ALP" className="h-8 w-8 opacity-60" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-8 md:py-20">
-        {/* ── Hero Section ── */}
+      <div className="mx-auto max-w-6xl px-4 py-8 md:py-16">
+        {/* ══════════ ABOVE THE FOLD ══════════ */}
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          {/* Left — Copy + Video + Form (single column flow) */}
+          {/* Left — Headline + Proof + Form */}
           <div>
             <motion.p
               custom={0}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mb-1 text-xs font-semibold uppercase tracking-widest text-primary"
+              className="mb-2 text-xs font-semibold uppercase tracking-widest text-primary"
             >
               Free Download
-            </motion.p>
-
-            <motion.p
-              custom={0.5}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mb-4 text-sm font-medium text-muted-foreground md:text-base"
-            >
-              For Contractors Selling $50K–$200K Outdoor Living Projects
             </motion.p>
 
             <motion.h1
@@ -156,111 +181,31 @@ export default function FifteenQuestions() {
               <span className="text-gradient">Competing on Price</span>
             </motion.h1>
 
-            {/* Authority subheadline */}
+            {/* Gold proof line */}
             <motion.p
-              custom={1.5}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mt-3 text-sm font-medium text-primary/80 md:text-base"
-            >
-              Used to close over $2.5B in construction sales and train 1,000+ contractors nationwide.
-            </motion.p>
-
-            {/* ── 10-Second Video ── */}
-            <motion.div
               custom={2}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-6"
+              className="mt-3 text-sm font-medium text-primary/80"
             >
-              <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
-                Quick 10-Second Explanation ↓
-              </p>
-              <QuickVideo />
-            </motion.div>
+              $2.5B+ closed · 1,000+ contractors trained
+            </motion.p>
 
-            {/* ── Opt-In Form ── */}
+            {/* Form */}
             <motion.div
-              custom={2.5}
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-              className="mt-6"
-            >
-              <form onSubmit={handleSubmit} className="space-y-3">
-                <Input
-                  placeholder="Your first name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  className="h-12 bg-secondary/50 border-border/50 text-base"
-                />
-                <Input
-                  type="email"
-                  placeholder="Your best email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="h-12 bg-secondary/50 border-border/50 text-base"
-                />
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={loading}
-                  className="w-full glow-md font-semibold h-14 text-[15px]"
-                >
-                  {loading ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : (
-                    <>
-                      Send Me the 15 Questions
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </>
-                  )}
-                </Button>
-                <p className="text-center text-[11px] text-muted-foreground/70">
-                  Free instant download · Takes 10 seconds · No spam
-                </p>
-              </form>
-
-              {/* ── Proof Bar ── */}
-              <div className="mt-4 flex flex-col items-center gap-2">
-                <div className="flex gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 text-primary fill-primary" />
-                  ))}
-                </div>
-                <p className="text-xs font-medium text-muted-foreground text-center">
-                  Used by contractors closing $50K–$200K outdoor living projects
-                </p>
-                <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-                  {projectTypes.map((type) => (
-                    <span key={type} className="flex items-center gap-1.5 text-xs text-foreground/70">
-                      <Check className="h-3 w-3 text-primary" />
-                      {type}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* ── Bullets ── */}
-            <motion.ul
               custom={3}
               initial="hidden"
               animate="visible"
               variants={fadeUp}
-              className="mt-8 space-y-3"
+              className="mt-6"
             >
-              {bullets.map((b, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-foreground/80 md:text-base">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </motion.ul>
+              <OptInForm
+                name={name} setName={setName}
+                email={email} setEmail={setEmail}
+                loading={loading} onSubmit={handleSubmit}
+              />
+            </motion.div>
           </div>
 
           {/* Right — PDF mockup (desktop only) */}
@@ -274,17 +219,6 @@ export default function FifteenQuestions() {
             <div className="relative">
               <div className="absolute -inset-8 rounded-3xl bg-primary/8 blur-3xl" />
               <div className="absolute -inset-16 rounded-full bg-primary/4 blur-[60px]" />
-              <div
-                className="absolute -inset-12 opacity-[0.03]"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)",
-                  backgroundSize: "24px 24px",
-                }}
-              />
-              <div className="absolute -top-6 -right-6 h-3 w-3 rounded-full bg-primary/30 blur-[2px]" />
-              <div className="absolute -bottom-4 -left-8 h-2 w-2 rounded-full bg-primary/20 blur-[1px]" />
-              <div className="absolute top-1/3 -right-10 h-1.5 w-1.5 rounded-full bg-primary/25" />
               <img
                 src={cover15Questions}
                 alt="15 High-Ticket Sales Questions guide cover"
@@ -294,47 +228,34 @@ export default function FifteenQuestions() {
           </motion.div>
         </div>
 
-        {/* ── Why Contractors Lose Deals Section ── */}
+        {/* ══════════ BELOW THE FOLD ══════════ */}
+
+        {/* Inside the Free Download */}
         <motion.div
-          custom={5}
+          custom={0}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
-          className="mx-auto mt-20 max-w-2xl text-center"
+          className="mx-auto mt-20 max-w-2xl"
         >
-          <h2 className="font-display text-2xl font-bold text-foreground md:text-3xl">
-            Why Most Outdoor Living Contractors <span className="text-gradient">Lose the Sale</span>
+          <h2 className="font-display text-center text-2xl font-bold text-foreground md:text-3xl">
+            Inside the <span className="text-gradient">Free Download</span>
           </h2>
           <div className="mx-auto mt-1 h-px w-12 bg-primary/40" />
-          <p className="mt-5 text-base text-muted-foreground md:text-lg">
-            Most contractors try to <span className="italic">sell</span> projects.
-            <br />
-            <span className="font-medium text-foreground">Professionals diagnose problems first.</span>
-          </p>
-          <p className="mt-3 text-base text-muted-foreground md:text-lg">
-            When you ask the right questions, homeowners reveal:
-          </p>
-
-          <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
-            {whyPoints.map((p, i) => (
-              <div key={i} className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
-                  <p.icon className="h-4 w-4 text-primary" />
-                </div>
-                <span className="text-sm font-medium text-foreground/90">{p.text}</span>
-              </div>
+          <ul className="mt-8 space-y-4">
+            {insideBullets.map((b, i) => (
+              <li key={i} className="flex items-start gap-3 text-sm text-foreground/80 md:text-base">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>{b}</span>
+              </li>
             ))}
-          </div>
-
-          <p className="mt-6 text-base font-medium text-foreground/80">
-            This guide gives you the 15 questions that reveal those answers.
-          </p>
+          </ul>
         </motion.div>
 
-        {/* ── Credibility bar ── */}
+        {/* Stats bar */}
         <motion.div
-          custom={6}
+          custom={1}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
@@ -343,54 +264,90 @@ export default function FifteenQuestions() {
         >
           {stats.map((s, i) => (
             <div key={i} className="text-center">
-              <p className="font-display text-2xl font-bold text-primary md:text-3xl">
-                {s.value}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground md:text-sm">
-                {s.label}
-              </p>
+              <p className="font-display text-2xl font-bold text-primary md:text-3xl">{s.value}</p>
+              <p className="mt-1 text-xs text-muted-foreground md:text-sm">{s.label}</p>
             </div>
           ))}
         </motion.div>
 
-        {/* ── Testimonials ── */}
+        {/* Lead testimonial */}
         <motion.div
-          custom={7}
+          custom={2}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
           className="mx-auto mt-12 max-w-2xl"
         >
-          <div className="space-y-4">
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
-              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
-                "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
-              </p>
-              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
-                — Outdoor Living Contractor, TX
-              </p>
-            </div>
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
-              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
-                "I've been with Marshall for years now, he never ceases to amaze how much knowledge and understanding he has about every aspect of construction. He's the best salesperson and operator I've ever come across. Crazy that this is free."
-              </p>
-              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
-                — Design Build Contractor, KY
-              </p>
-            </div>
-            <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
-              <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
-                "The Outdoor Living Contractor Sales Course has changed my entire perspective on how to sell our services. I am much more confident, at ease and successful! Thank you Marshall!"
-              </p>
-              <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
-                — Hardscape Contractor, NJ
-              </p>
-            </div>
+          <div className="rounded-xl border border-primary/20 bg-primary/5 px-6 py-6 sm:px-8 sm:py-7">
+            <p className="text-base italic text-foreground/90 leading-relaxed sm:text-lg">
+              "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
+            </p>
+            <p className="mt-3 text-sm font-medium text-primary">
+              — Outdoor Living Contractor, TX
+            </p>
           </div>
         </motion.div>
 
-        {/* Marshall credit */}
+        {/* Repeat CTA */}
+        <motion.div
+          custom={3}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="mx-auto mt-12 max-w-md"
+        >
+          <OptInForm
+            name={name} setName={setName}
+            email={email} setEmail={setEmail}
+            loading={loading} onSubmit={handleSubmit}
+          />
+        </motion.div>
+
+        {/* Remaining testimonials */}
+        <motion.div
+          custom={4}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="mx-auto mt-12 max-w-2xl space-y-4"
+        >
+          <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
+            <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
+              "I've been with Marshall for years now, he never ceases to amaze how much knowledge and understanding he has about every aspect of construction. He's the best salesperson and operator I've ever come across. Crazy that this is free."
+            </p>
+            <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
+              — Design Build Contractor, KY
+            </p>
+          </div>
+          <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
+            <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
+              "The Outdoor Living Contractor Sales Course has changed my entire perspective on how to sell our services. I am much more confident, at ease and successful! Thank you Marshall!"
+            </p>
+            <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
+              — Hardscape Contractor, NJ
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Video — moved to bottom */}
+        <motion.div
+          custom={5}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          variants={fadeUp}
+          className="mx-auto mt-16 max-w-2xl"
+        >
+          <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
+            Hear From Marshall ↓
+          </p>
+          <QuickVideo />
+        </motion.div>
+
+        {/* Footer credit */}
         <p className="mt-10 text-center text-sm text-muted-foreground">
           All Rights Reserved. ALP Sales.
         </p>

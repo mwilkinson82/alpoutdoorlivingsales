@@ -62,6 +62,7 @@ Deno.serve(async (req) => {
         const { data: leads, error: fallbackErr } = await admin
           .from("leads")
           .select("*")
+          .eq("unsubscribed", false)
           .lte("opted_in_at", new Date(Date.now() - drip.delay_days * 86400000).toISOString())
           .limit(MAX_SENDS - totalSent);
 

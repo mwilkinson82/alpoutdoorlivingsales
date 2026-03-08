@@ -216,6 +216,7 @@ export type Database = {
           opted_in_at: string
           resend_id: string | null
           source: string
+          unsubscribed: boolean
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
@@ -230,6 +231,7 @@ export type Database = {
           opted_in_at?: string
           resend_id?: string | null
           source?: string
+          unsubscribed?: boolean
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
@@ -244,6 +246,7 @@ export type Database = {
           opted_in_at?: string
           resend_id?: string | null
           source?: string
+          unsubscribed?: boolean
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null

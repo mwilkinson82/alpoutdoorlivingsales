@@ -178,7 +178,7 @@ function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: numb
         </p>
       </div>
 
-      <p style="font-size:13px;color:#666;">If you have questions about your order, just reply to this email.</p>
+      <p style="font-size:13px;color:#666;">If you have questions about your order, email us at <a href="mailto:marshall@marshallwilkinson.com" style="color:#d4982a;">marshall@marshallwilkinson.com</a>.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>

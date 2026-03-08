@@ -127,6 +127,84 @@ export type Database = {
         }
         Relationships: []
       }
+      drip_emails: {
+        Row: {
+          body_html: string
+          created_at: string
+          delay_days: number
+          id: string
+          is_active: boolean
+          step: number
+          subject: string
+        }
+        Insert: {
+          body_html?: string
+          created_at?: string
+          delay_days: number
+          id?: string
+          is_active?: boolean
+          step: number
+          subject: string
+        }
+        Update: {
+          body_html?: string
+          created_at?: string
+          delay_days?: number
+          id?: string
+          is_active?: boolean
+          step?: number
+          subject?: string
+        }
+        Relationships: []
+      }
+      drip_sends: {
+        Row: {
+          drip_email_id: string
+          error_message: string | null
+          id: string
+          lead_id: string
+          resend_id: string | null
+          sent_at: string
+          status: string
+          step: number
+        }
+        Insert: {
+          drip_email_id: string
+          error_message?: string | null
+          id?: string
+          lead_id: string
+          resend_id?: string | null
+          sent_at?: string
+          status?: string
+          step: number
+        }
+        Update: {
+          drip_email_id?: string
+          error_message?: string | null
+          id?: string
+          lead_id?: string
+          resend_id?: string | null
+          sent_at?: string
+          status?: string
+          step?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "drip_sends_drip_email_id_fkey"
+            columns: ["drip_email_id"]
+            isOneToOne: false
+            referencedRelation: "drip_emails"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "drip_sends_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           converted: boolean

@@ -347,21 +347,6 @@ export default function FifteenQuestions() {
           </div>
         </motion.div>
 
-        {/* Video — moved to bottom */}
-        <motion.div
-          custom={5}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={fadeUp}
-          className="mx-auto mt-16 max-w-2xl"
-        >
-          <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-primary/70">
-            Hear From Marshall ↓
-          </p>
-          <QuickVideo />
-        </motion.div>
-
         {/* Footer credit */}
         <p className="mt-10 text-center text-sm text-muted-foreground">
           All Rights Reserved. ALP Sales.

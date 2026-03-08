@@ -392,7 +392,7 @@ export default function FifteenQuestions() {
 
         {/* Marshall credit */}
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Created by <span className="font-medium text-foreground">Marshall Wilkinson</span> — Founder, ALP Outdoor Living Sales
+          All Rights Reserved. ALP Sales.
         </p>
       </div>
     </div>

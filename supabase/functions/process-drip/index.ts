@@ -6,6 +6,10 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -26,7 +30,7 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, supabaseServiceKey);
 
-    // Get all active drip emails
+    // Get all active drip emails ordered by step
     const { data: dripEmails, error: dripErr } = await admin
       .from("drip_emails")
       .select("*")
@@ -41,75 +45,58 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Get all active (non-unsubscribed) leads
+    const { data: allLeads, error: leadsErr } = await admin
+      .from("leads")
+      .select("*")
+      .eq("unsubscribed", false);
+
+    if (leadsErr) throw leadsErr;
+    if (!allLeads || allLeads.length === 0) {
+      console.log("No active leads");
+      return new Response(JSON.stringify({ processed: 0 }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Get all existing drip_sends to know what's already been sent
+    const { data: allSends, error: sendsErr } = await admin
+      .from("drip_sends")
+      .select("lead_id, step, status");
+
+    if (sendsErr) throw sendsErr;
+
+    // Build a set of "lead_id:step" for sent emails (only count successful sends)
+    const sentSet = new Set<string>();
+    for (const s of (allSends || [])) {
+      if (s.status === "sent") {
+        sentSet.add(`${s.lead_id}:${s.step}`);
+      }
+    }
+
     let totalSent = 0;
     const MAX_SENDS = 50;
+    const now = Date.now();
 
-    for (const drip of dripEmails) {
+    // For each lead, find their NEXT unsent step and send only that one
+    for (const lead of allLeads) {
       if (totalSent >= MAX_SENDS) break;
 
-      // Find leads who are due for this step but haven't received it yet
-      // Due = opted_in_at + delay_days <= now()
-      const { data: dueLeads, error: leadsErr } = await admin.rpc("get_due_drip_leads", {
-        p_drip_email_id: drip.id,
-        p_delay_days: drip.delay_days,
-        p_limit: MAX_SENDS - totalSent,
-      });
+      const optedInAt = new Date(lead.opted_in_at).getTime();
 
-      // If the RPC doesn't exist yet, fall back to raw query approach
-      if (leadsErr) {
-        console.log(`Falling back to direct query for step ${drip.step}`);
-        
-        const { data: leads, error: fallbackErr } = await admin
-          .from("leads")
-          .select("*")
-          .eq("unsubscribed", false)
-          .lte("opted_in_at", new Date(Date.now() - drip.delay_days * 86400000).toISOString())
-          .limit(MAX_SENDS - totalSent);
+      // Find the next step this lead hasn't received yet
+      for (const drip of dripEmails) {
+        // Skip if already sent
+        if (sentSet.has(`${lead.id}:${drip.step}`)) continue;
 
-        if (fallbackErr) {
-          console.error(`Error fetching leads for step ${drip.step}:`, fallbackErr);
-          continue;
+        // Check if enough time has passed (delay_days from opt-in)
+        const eligibleAt = optedInAt + drip.delay_days * 86400000;
+        if (now < eligibleAt) {
+          // Not eligible yet — and since steps are ordered, no later step will be eligible either
+          break;
         }
 
-        if (!leads || leads.length === 0) continue;
-
-        for (const lead of leads) {
-          if (totalSent >= MAX_SENDS) break;
-
-          // Check if already sent
-          const { data: existing } = await admin
-            .from("drip_sends")
-            .select("id")
-            .eq("lead_id", lead.id)
-            .eq("drip_email_id", drip.id)
-            .maybeSingle();
-
-          if (existing) continue;
-
-          // Send email
-          const result = await sendDripEmail(resendApiKey, lead, drip);
-          
-          // Log the send
-          await admin.from("drip_sends").insert({
-            lead_id: lead.id,
-            drip_email_id: drip.id,
-            step: drip.step,
-            resend_id: result.resendId,
-            status: result.success ? "sent" : "failed",
-            error_message: result.error || null,
-          });
-
-          if (result.success) totalSent++;
-          await sleep(600); // throttle to stay under Resend 2 req/s
-        }
-        continue;
-      }
-
-      if (!dueLeads || dueLeads.length === 0) continue;
-
-      for (const lead of dueLeads) {
-        if (totalSent >= MAX_SENDS) break;
-
+        // This is the next unsent, eligible step — send it
         const result = await sendDripEmail(resendApiKey, lead, drip);
 
         await admin.from("drip_sends").insert({
@@ -121,8 +108,16 @@ Deno.serve(async (req) => {
           error_message: result.error || null,
         });
 
-        if (result.success) totalSent++;
-        await sleep(600); // throttle to stay under Resend 2 req/s
+        if (result.success) {
+          totalSent++;
+          console.log(`Step ${drip.step} → ${lead.email} ✓`);
+        } else {
+          console.error(`Step ${drip.step} → ${lead.email} FAILED: ${result.error}`);
+        }
+
+        // Only ONE step per lead per run — break out of the drip loop
+        await sleep(600); // throttle for Resend rate limit
+        break;
       }
     }
 
@@ -139,17 +134,12 @@ Deno.serve(async (req) => {
   }
 });
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 async function sendDripEmail(
   resendApiKey: string,
   lead: { name: string; email: string },
   drip: { subject: string; body_html: string; step: number }
 ): Promise<{ success: boolean; resendId?: string; error?: string }> {
   try {
-    // Replace template variables in body_html
     const html = drip.body_html
       .replace(/\{\{name\}\}/g, lead.name || "there")
       .replace(/\{\{email\}\}/g, lead.email);
@@ -170,7 +160,6 @@ async function sendDripEmail(
     });
 
     const body = await res.text();
-    console.log(`Drip step ${drip.step} to ${lead.email}: ${res.status}`);
 
     if (res.status === 200) {
       const parsed = JSON.parse(body);

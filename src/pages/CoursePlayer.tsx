@@ -26,6 +26,7 @@ import {
 
 export default function CoursePlayer() {
   const { courseId, lessonId } = useParams();
+  useTrackPageView("course_player", { courseId });
   const navigate = useNavigate();
   const { user } = useAuth();
   const queryClient = useQueryClient();

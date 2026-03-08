@@ -35,4 +35,6 @@ verify_jwt = false
 
 [functions.send-test-drips]
 verify_jwt = false
+
+[functions.list-analytics]
 verify_jwt = false

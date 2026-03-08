@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, CheckCircle2, XCircle, Loader2, RefreshCw, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, XCircle, Loader2, RefreshCw, Mail, Zap } from "lucide-react";
 
 interface Lead {
   id: string;
@@ -87,10 +87,16 @@ export default function AdminLeads() {
               <p className="text-sm text-muted-foreground">{leads.length} total leads</p>
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={fetchLeads} disabled={loading}>
-            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-            Refresh
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" onClick={() => navigate("/admin/drips")}>
+              <Zap className="mr-2 h-4 w-4" />
+              Drip Campaigns
+            </Button>
+            <Button variant="outline" size="sm" onClick={fetchLeads} disabled={loading}>
+              <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </Button>
+          </div>
         </div>
 
         {error && (

@@ -294,7 +294,7 @@ export default function FifteenQuestions() {
           variants={fadeUp}
           className="mx-auto mt-12 max-w-2xl"
         >
-          <div className="rounded-xl border border-primary/20 bg-primary/5 px-6 py-6 sm:px-8 sm:py-7">
+          <div className="rounded-xl border border-border/30 bg-secondary/30 px-6 py-6 sm:px-8 sm:py-7">
             <p className="text-base italic text-foreground/90 leading-relaxed sm:text-lg">
               "These questions changed how we run consultations. Our close rate jumped immediately — and we stopped competing on price."
             </p>
@@ -318,33 +318,6 @@ export default function FifteenQuestions() {
             email={email} setEmail={setEmail}
             loading={loading} onSubmit={handleSubmit}
           />
-        </motion.div>
-
-        {/* Remaining testimonials */}
-        <motion.div
-          custom={4}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={fadeUp}
-          className="mx-auto mt-12 max-w-2xl space-y-4"
-        >
-          <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
-            <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
-              "I've been with Marshall for years now, he never ceases to amaze how much knowledge and understanding he has about every aspect of construction. He's the best salesperson and operator I've ever come across. Crazy that this is free."
-            </p>
-            <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
-              — Design Build Contractor, KY
-            </p>
-          </div>
-          <div className="rounded-xl border border-border/30 bg-secondary/30 px-5 py-5 sm:px-8 sm:py-6">
-            <p className="text-sm italic text-foreground/85 leading-relaxed sm:text-base">
-              "The Outdoor Living Contractor Sales Course has changed my entire perspective on how to sell our services. I am much more confident, at ease and successful! Thank you Marshall!"
-            </p>
-            <p className="mt-3 text-xs font-medium text-primary sm:text-sm">
-              — Hardscape Contractor, NJ
-            </p>
-          </div>
         </motion.div>
 
         {/* Footer credit */}

@@ -18,7 +18,7 @@ const fadeUp = {
   }),
 };
 
-function WelcomeVideo() {
+function WelcomeVideo({ onPlay }: { onPlay?: () => void }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -26,7 +26,7 @@ function WelcomeVideo() {
       {!isPlaying ? (
         <div
           className="absolute inset-0 cursor-pointer group"
-          onClick={() => setIsPlaying(true)}
+          onClick={() => { setIsPlaying(true); onPlay?.(); }}
         >
           <img
             src={trailerThumbnail}

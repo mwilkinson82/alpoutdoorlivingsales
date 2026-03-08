@@ -53,6 +53,9 @@ function WelcomeVideo() {
 }
 
 export default function FifteenQuestionsThankYou() {
+  const track = useTrackEvent();
+  useTrackPageView("thank_you_15q");
+
   return (
     <div className="min-h-screen bg-background">
       {/* Minimal top bar */}

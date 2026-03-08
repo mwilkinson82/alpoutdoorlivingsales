@@ -16,6 +16,7 @@ import FifteenQuestions from "./pages/FifteenQuestions";
 import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
 import Enroll from "./pages/Enroll";
 import AdminLeads from "./pages/AdminLeads";
+import AdminDrips from "./pages/AdminDrips";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 

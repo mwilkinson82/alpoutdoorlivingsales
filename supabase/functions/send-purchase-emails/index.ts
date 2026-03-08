@@ -76,7 +76,7 @@ function buildWelcomeEmail(name: string, hasAccount: boolean): string {
       </div>
       ` : ""}
 
-      <p style="color:#666;font-size:13px;">If you have any questions, just reply to this email. We're here to help.</p>
+      <p style="color:#666;font-size:13px;">If you have any questions, email us at <a href="mailto:marshall@marshallwilkinson.com" style="color:#d4982a;">marshall@marshallwilkinson.com</a>.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>

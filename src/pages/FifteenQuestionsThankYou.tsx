@@ -86,6 +86,7 @@ export default function FifteenQuestionsThankYou() {
             href="/resources/ALP_15_Sales_Questions_v2.pdf"
             download="ALP_15_Sales_Questions.pdf"
             className="mt-4 inline-block"
+            onClick={() => track("click_download_15q")}
           >
             <Button variant="outline" size="sm" className="text-sm">
               Download Now

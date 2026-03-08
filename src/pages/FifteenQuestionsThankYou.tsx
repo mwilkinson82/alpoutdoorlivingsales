@@ -131,7 +131,7 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-5 text-sm text-muted-foreground">
             Watch the first module of the training below.
           </p>
-          <Link to={`/course/${DEMO_COURSE_ID}`}>
+          <Link to={`/course/${DEMO_COURSE_ID}`} onClick={() => track("click_free_preview", { source: "thank_you_15q" })}>
             <Button size="lg" className="glow-md text-base font-semibold">
               Watch the Free Preview
               <ArrowRight className="ml-2 h-4 w-4" />

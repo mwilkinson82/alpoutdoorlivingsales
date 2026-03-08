@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
+import { useTrackPageView } from "@/hooks/useTrackEvent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -25,6 +26,7 @@ import {
 
 export default function CoursePlayer() {
   const { courseId, lessonId } = useParams();
+  useTrackPageView("course_player", { courseId });
   const navigate = useNavigate();
   const { user } = useAuth();
   const queryClient = useQueryClient();

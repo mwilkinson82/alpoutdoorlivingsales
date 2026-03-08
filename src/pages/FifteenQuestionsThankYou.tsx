@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Play, ArrowRight } from "lucide-react";
 import alpLogo from "@/assets/ALP_LOGO_MOUNTAIN.png";
 import trailerThumbnail from "@/assets/trailer-thumbnail.jpg";
+import { useTrackEvent, useTrackPageView } from "@/hooks/useTrackEvent";
 
 const DEMO_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
 
@@ -17,7 +18,7 @@ const fadeUp = {
   }),
 };
 
-function WelcomeVideo() {
+function WelcomeVideo({ onPlay }: { onPlay?: () => void }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
@@ -25,7 +26,7 @@ function WelcomeVideo() {
       {!isPlaying ? (
         <div
           className="absolute inset-0 cursor-pointer group"
-          onClick={() => setIsPlaying(true)}
+          onClick={() => { setIsPlaying(true); onPlay?.(); }}
         >
           <img
             src={trailerThumbnail}
@@ -52,6 +53,9 @@ function WelcomeVideo() {
 }
 
 export default function FifteenQuestionsThankYou() {
+  const track = useTrackEvent();
+  useTrackPageView("thank_you_15q");
+
   return (
     <div className="min-h-screen bg-background">
       {/* Minimal top bar */}
@@ -82,6 +86,7 @@ export default function FifteenQuestionsThankYou() {
             href="/resources/ALP_15_Sales_Questions_v2.pdf"
             download="ALP_15_Sales_Questions.pdf"
             className="mt-4 inline-block"
+            onClick={() => track("click_download_15q")}
           >
             <Button variant="outline" size="sm" className="text-sm">
               Download Now
@@ -106,7 +111,7 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-5 text-center text-xs text-muted-foreground/70">
             Marshall Wilkinson has trained over 1,000 contractors nationwide using this system.
           </p>
-          <WelcomeVideo />
+          <WelcomeVideo onPlay={() => track("play_trailer_video", { source: "thank_you_15q" })} />
           <p className="mt-2 text-center text-xs text-muted-foreground/60">
             (3-minute preview)
           </p>
@@ -126,7 +131,7 @@ export default function FifteenQuestionsThankYou() {
           <p className="mb-5 text-sm text-muted-foreground">
             Watch the first module of the training below.
           </p>
-          <Link to={`/course/${DEMO_COURSE_ID}`}>
+          <Link to={`/course/${DEMO_COURSE_ID}`} onClick={() => track("click_free_preview", { source: "thank_you_15q" })}>
             <Button size="lg" className="glow-md text-base font-semibold">
               Watch the Free Preview
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -165,7 +170,7 @@ export default function FifteenQuestionsThankYou() {
             <p className="mt-1 text-xs text-muted-foreground/70">
               Some professionals skip the preview and go straight to the full training.
             </p>
-            <Link to="/enroll" className="mt-4 inline-block">
+            <Link to="/enroll" className="mt-4 inline-block" onClick={() => track("click_enroll", { source: "thank_you_15q" })}>
               <Button variant="outline" size="sm" className="text-sm font-medium group">
                 Master the Full System
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -17,6 +17,7 @@ import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
 import Enroll from "./pages/Enroll";
 import AdminLeads from "./pages/AdminLeads";
 import AdminDrips from "./pages/AdminDrips";
+import AdminAnalytics from "./pages/AdminAnalytics";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -44,6 +45,7 @@ const App = () => (
             <Route path="/enroll" element={<Enroll />} />
             <Route path="/admin/leads" element={<ProtectedRoute><AdminLeads /></ProtectedRoute>} />
             <Route path="/admin/drips" element={<ProtectedRoute><AdminDrips /></ProtectedRoute>} />
+            <Route path="/admin/analytics" element={<ProtectedRoute><AdminAnalytics /></ProtectedRoute>} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

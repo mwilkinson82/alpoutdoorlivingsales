@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, CheckCircle2, XCircle, Loader2, RefreshCw, Mail } from "lucide-react";
+import { ArrowLeft, CheckCircle2, XCircle, Loader2, RefreshCw, Mail, Zap } from "lucide-react";
 
 interface Lead {
   id: string;

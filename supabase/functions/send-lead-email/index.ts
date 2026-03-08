@@ -34,40 +34,22 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(supabaseUrl, supabaseServiceKey);
 
-    // --- Fetch the Step 1 drip email to use as the initial delivery email ---
-    const { data: step1Drip } = await admin
-      .from("drip_emails")
-      .select("*")
-      .eq("step", 1)
-      .eq("is_active", true)
-      .maybeSingle();
+    // ─────────────────────────────────────────────────────────
+    // EMAIL A — Immediate resource delivery (generic template)
+    // ─────────────────────────────────────────────────────────
+    const pdfUrl = `${supabaseUrl}/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf`;
+    const deliverySubject = "Your Free Guide: 15 High-Ticket Sales Questions";
+    const deliveryHtml = `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+        <h2>Hey ${name || "there"},</h2>
+        <p>Thanks for downloading the <strong>15 High-Ticket Sales Questions</strong> guide.</p>
+        <p>This is the exact discovery framework used to close $100K+ outdoor living projects — without discounting or losing authority.</p>
+        <p><a href="${pdfUrl}" style="display: inline-block; padding: 12px 24px; background: #d4982a; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">Download Your Guide</a></p>
+        <p style="margin-top: 24px; color: #666;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
+      </div>
+    `;
 
-    let emailSubject: string;
-    let emailHtml: string;
-
-    if (step1Drip) {
-      // Use the actual drip Email 1 content — this IS the delivery email
-      emailSubject = step1Drip.subject;
-      emailHtml = step1Drip.body_html
-        .replace(/\{\{name\}\}/g, name || "there")
-        .replace(/\{\{email\}\}/g, email);
-    } else {
-      // Fallback if no step 1 drip configured
-      const pdfUrl = `${supabaseUrl}/storage/v1/object/public/course-resources/ALP_15_Sales_Questions_v2.pdf`;
-      emailSubject = "Your Free Guide: 15 High-Ticket Sales Questions";
-      emailHtml = `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2>Hey ${name || "there"},</h2>
-          <p>Thanks for downloading the <strong>15 High-Ticket Sales Questions</strong> guide.</p>
-          <p>This is the exact discovery framework used to close $100K+ outdoor living projects — without discounting or losing authority.</p>
-          <p><a href="${pdfUrl}" style="display: inline-block; padding: 12px 24px; background: #d4982a; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold;">Download Your Guide</a></p>
-          <p style="margin-top: 24px; color: #666;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
-        </div>
-      `;
-    }
-
-    // --- Send Email 1 to lead ---
-    const resendRes = await fetch("https://api.resend.com/emails", {
+    const deliveryRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -77,25 +59,25 @@ Deno.serve(async (req) => {
         from: "ALP Sales <info@alpsalestraining.com>",
         reply_to: "marshall@marshallwilkinson.com",
         to: [email],
-        subject: emailSubject,
-        html: emailHtml,
+        subject: deliverySubject,
+        html: deliveryHtml,
       }),
     });
-    const resendBody = await resendRes.text();
-    console.log("Lead email response:", resendRes.status, resendBody);
+    const deliveryBody = await deliveryRes.text();
+    console.log("Resource delivery email response:", deliveryRes.status, deliveryBody);
 
-    let resendId: string | null = null;
+    let deliveryResendId: string | null = null;
 
     // Track delivery on leads table
-    if (resendRes.status === 200) {
+    if (deliveryRes.status === 200) {
       try {
-        const parsed = JSON.parse(resendBody);
-        resendId = parsed.id || null;
+        const parsed = JSON.parse(deliveryBody);
+        deliveryResendId = parsed.id || null;
         await admin
           .from("leads")
           .update({
             email_delivered: true,
-            resend_id: resendId,
+            resend_id: deliveryResendId,
             delivered_at: new Date().toISOString(),
           })
           .eq("email", email);
@@ -104,9 +86,46 @@ Deno.serve(async (req) => {
       }
     }
 
-    // --- Record drip_sends for step 1 so cron skips it ---
-    if (step1Drip && resendRes.status === 200) {
+    // ─────────────────────────────────────────────────────────
+    // EMAIL B — Email 1 from drip campaign (kicks off sequence)
+    // ─────────────────────────────────────────────────────────
+    const { data: step1Drip } = await admin
+      .from("drip_emails")
+      .select("*")
+      .eq("step", 1)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if (step1Drip) {
+      const dripHtml = step1Drip.body_html
+        .replace(/\{\{name\}\}/g, name || "there")
+        .replace(/\{\{email\}\}/g, email);
+
+      const dripRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: "ALP Sales <info@alpsalestraining.com>",
+          reply_to: "marshall@marshallwilkinson.com",
+          to: [email],
+          subject: step1Drip.subject,
+          html: dripHtml,
+        }),
+      });
+      const dripBody = await dripRes.text();
+      console.log("Drip Email 1 response:", dripRes.status, dripBody);
+
+      // Record drip_sends for step 1 so cron skips it
+      let dripResendId: string | null = null;
       try {
+        if (dripRes.status === 200) {
+          const parsed = JSON.parse(dripBody);
+          dripResendId = parsed.id || null;
+        }
+
         // Get the lead ID
         const { data: lead } = await admin
           .from("leads")
@@ -119,17 +138,22 @@ Deno.serve(async (req) => {
             lead_id: lead.id,
             drip_email_id: step1Drip.id,
             step: 1,
-            resend_id: resendId,
-            status: "sent",
+            resend_id: dripResendId,
+            status: dripRes.status === 200 ? "sent" : "failed",
+            error_message: dripRes.status !== 200 ? dripBody : null,
           });
           console.log(`Drip step 1 recorded for ${email} at opt-in`);
         }
       } catch (dripErr) {
         console.error("Drip step 1 recording error:", dripErr);
       }
+    } else {
+      console.log("No active step 1 drip email configured — skipping Email B");
     }
 
-    // --- Send notification to Marshall ---
+    // ─────────────────────────────────────────────────────────
+    // NOTIFICATION — Alert Marshall of new opt-in
+    // ─────────────────────────────────────────────────────────
     try {
       await fetch("https://api.resend.com/emails", {
         method: "POST",

@@ -34,6 +34,9 @@ export default function PaymentSuccess() {
 
         setPaymentEmail(data.email);
         setCourseId(data.course_id);
+        // Meta Pixel: Purchase event
+        window.fbq?.('track', 'Purchase', { currency: 'USD', value: 297.00 });
+
         setStatus("verified");
       } catch {
         setStatus("error");

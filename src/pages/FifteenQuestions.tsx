@@ -139,6 +139,9 @@ export default function FifteenQuestions() {
         body: { name: name.trim(), email: email.trim(), tag: "alp-fifteen-questions" },
       }).catch(console.error);
 
+      // Meta Pixel: Lead event
+      window.fbq?.('track', 'Lead', { content_name: '15-questions' });
+
       navigate("/fifteenquestions-thankyou");
     } catch (err) {
       console.error("Opt-in error:", err);

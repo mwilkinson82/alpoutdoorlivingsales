@@ -18,6 +18,8 @@ export function useCheckout() {
 
       if (error) throw error;
       if (data?.url) {
+        // Meta Pixel: InitiateCheckout event
+        window.fbq?.('track', 'InitiateCheckout', { currency: 'USD', value: 297.00 });
         window.location.href = data.url;
       } else {
         throw new Error("No checkout URL returned");

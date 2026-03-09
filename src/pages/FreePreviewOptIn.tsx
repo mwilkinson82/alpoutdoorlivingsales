@@ -51,6 +51,9 @@ export default function FreePreviewOptIn() {
         body: { name: name.trim(), email: email.trim(), tag: "alp-free-preview" },
       }).catch(console.error);
 
+      // Meta Pixel: Lead event
+      window.fbq?.('track', 'Lead', { content_name: 'free-preview' });
+
       navigate(`/course/${COURSE_ID}`);
     } catch (err) {
       console.error("Opt-in error:", err);

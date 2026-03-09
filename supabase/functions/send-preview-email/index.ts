@@ -113,6 +113,25 @@ Deno.serve(async (req) => {
     const deliveryBody = await deliveryRes.text();
     console.log("Preview email response:", deliveryRes.status, deliveryBody);
 
+    // Update lead record with delivery status
+    if (deliveryRes.status === 200) {
+      try {
+        const parsed = JSON.parse(deliveryBody);
+        await admin
+          .from("leads")
+          .update({
+            email_delivered: true,
+            delivered_at: new Date().toISOString(),
+            resend_id: parsed.id || null,
+          })
+          .eq("email", email)
+          .eq("source", "free-preview");
+        console.log(`Lead delivery status updated for ${email}`);
+      } catch (updateErr) {
+        console.error("Failed to update lead delivery status:", updateErr);
+      }
+    }
+
     // ─────────────────────────────────────────────────────────
     // DRIP — Send Step 1 immediately (same as send-lead-email)
     // ─────────────────────────────────────────────────────────

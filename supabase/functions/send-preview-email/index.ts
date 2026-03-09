@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     const emailHtml = `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
         <h2 style="margin-bottom: 4px;">Hey ${name || "there"},</h2>
-        <p style="font-size: 16px; line-height: 1.6;">Your free preview of <strong>ALP Outdoor Living Sales</strong> is ready to watch.</p>
+        <p style="font-size: 16px; line-height: 1.6;">Your free preview of <strong>Module 1 — The Professional Sales Baseline</strong> is ready.</p>
         
         <p style="margin: 24px 0;">
           <a href="${previewUrl}" style="display: inline-block; padding: 14px 28px; background: #d4982a; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 16px;">Watch Your Free Preview →</a>
@@ -52,20 +52,20 @@ Deno.serve(async (req) => {
 
         <hr style="border: none; border-top: 1px solid #e5e5e5; margin: 28px 0;" />
 
-        <h3 style="margin-bottom: 8px;">What's Inside the Full Course</h3>
+        <h3 style="margin-bottom: 8px;">What's in the Full 8-Module Course</h3>
         <p style="font-size: 15px; line-height: 1.6; color: #333;">
-          The ALP Outdoor Living Sales system is the exact framework used to close <strong>$2.5B+ in construction projects</strong>. In the full course, you'll learn:
+          You just previewed Module 1. The full <strong>ALP Outdoor Living Sales</strong> course covers the complete system behind <strong>$2.5B+ in closed projects</strong>:
         </p>
         <ul style="font-size: 15px; line-height: 1.8; color: #333; padding-left: 20px;">
           <li>How to control the sales conversation from the first call</li>
           <li>The discovery process that makes homeowners sell themselves on the premium option</li>
           <li>How to present pricing so you never compete on cost</li>
           <li>The closing framework that eliminates "let me think about it"</li>
-          <li>Real scripts and field sheets you can use on your next appointment</li>
+          <li>Real scripts, field sheets, and proposal templates you can use immediately</li>
         </ul>
 
         <p style="font-size: 16px; font-weight: bold; margin-top: 20px; color: #1a1a1a;">
-          Ready to stop leaving money on the table?
+          Ready to unlock the full system?
         </p>
 
         <p style="margin: 20px 0 32px;">

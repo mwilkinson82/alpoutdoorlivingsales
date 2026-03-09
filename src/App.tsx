@@ -44,6 +44,7 @@ const App = () => (
             <Route path="/fifteenquestions" element={<FifteenQuestions />} />
             <Route path="/fifteenquestions-thankyou" element={<FifteenQuestionsThankYou />} />
             <Route path="/enroll" element={<Enroll />} />
+            <Route path="/preview" element={<FreePreviewOptIn />} />
             <Route path="/admin/leads" element={<ProtectedRoute><AdminLeads /></ProtectedRoute>} />
             <Route path="/admin/drips" element={<ProtectedRoute><AdminDrips /></ProtectedRoute>} />
             <Route path="/admin/analytics" element={<ProtectedRoute><AdminAnalytics /></ProtectedRoute>} />

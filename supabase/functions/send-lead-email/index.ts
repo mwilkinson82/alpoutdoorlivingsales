@@ -152,35 +152,35 @@ Deno.serve(async (req) => {
     }
 
     // ─────────────────────────────────────────────────────────
-    // NOTIFICATION — Alert Marshall of new opt-in
+    // NOTIFICATION — Alert Marshall of new opt-in (delayed slightly for Resend rate limit)
     // ─────────────────────────────────────────────────────────
-    try {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${resendApiKey}`,
-        },
-        body: JSON.stringify({
-          from: "ALP Sales <info@alpsalestraining.com>",
-          to: ["wilkinson.marshall@gmail.com"],
-          subject: `New Lead: ${name || "Unknown"} opted in — ${tag}`,
-          html: `
-            <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
-              <h3 style="color:#111;">🔔 New Lead Magnet Opt-In</h3>
-              <table style="width:100%;border-collapse:collapse;">
-                <tr><td style="padding:6px 0;color:#666;width:80px;"><strong>Name:</strong></td><td style="padding:6px 0;">${name || "—"}</td></tr>
-                <tr><td style="padding:6px 0;color:#666;"><strong>Email:</strong></td><td style="padding:6px 0;"><a href="mailto:${email}">${email}</a></td></tr>
-                <tr><td style="padding:6px 0;color:#666;"><strong>Source:</strong></td><td style="padding:6px 0;">${tag}</td></tr>
-                <tr><td style="padding:6px 0;color:#666;"><strong>Time:</strong></td><td style="padding:6px 0;">${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })} ET</td></tr>
-              </table>
-            </div>
-          `,
-        }),
-      });
-    } catch (notifyErr) {
-      console.error("Notification email error:", notifyErr);
-    }
+    await new Promise((r) => setTimeout(r, 800)); // Rate limit buffer
+    
+    const notifyRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${resendApiKey}`,
+      },
+      body: JSON.stringify({
+        from: "ALP Sales <info@alpsalestraining.com>",
+        to: ["wilkinson.marshall@gmail.com"],
+        subject: `🔔 New Lead: ${name || "Unknown"} — ${tag}`,
+        html: `
+          <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
+            <h3 style="color:#111;">🔔 New Lead Magnet Opt-In</h3>
+            <table style="width:100%;border-collapse:collapse;">
+              <tr><td style="padding:6px 0;color:#666;width:80px;"><strong>Name:</strong></td><td style="padding:6px 0;">${name || "—"}</td></tr>
+              <tr><td style="padding:6px 0;color:#666;"><strong>Email:</strong></td><td style="padding:6px 0;"><a href="mailto:${email}">${email}</a></td></tr>
+              <tr><td style="padding:6px 0;color:#666;"><strong>Source:</strong></td><td style="padding:6px 0;">${tag}</td></tr>
+              <tr><td style="padding:6px 0;color:#666;"><strong>Time:</strong></td><td style="padding:6px 0;">${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })} ET</td></tr>
+            </table>
+          </div>
+        `,
+      }),
+    });
+    const notifyBody = await notifyRes.text();
+    console.log("Notification email response:", notifyRes.status, notifyBody);
 
     return new Response(JSON.stringify({ success: true }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },

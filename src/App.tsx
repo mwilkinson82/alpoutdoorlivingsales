@@ -14,6 +14,7 @@ import PaymentSuccess from "./pages/PaymentSuccess";
 import Account from "./pages/Account";
 import FifteenQuestions from "./pages/FifteenQuestions";
 import FifteenQuestionsThankYou from "./pages/FifteenQuestionsThankYou";
+import FreePreviewOptIn from "./pages/FreePreviewOptIn";
 import Enroll from "./pages/Enroll";
 import AdminLeads from "./pages/AdminLeads";
 import AdminDrips from "./pages/AdminDrips";
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/fifteenquestions" element={<FifteenQuestions />} />
             <Route path="/fifteenquestions-thankyou" element={<FifteenQuestionsThankYou />} />
             <Route path="/enroll" element={<Enroll />} />
+            <Route path="/preview" element={<FreePreviewOptIn />} />
             <Route path="/admin/leads" element={<ProtectedRoute><AdminLeads /></ProtectedRoute>} />
             <Route path="/admin/drips" element={<ProtectedRoute><AdminDrips /></ProtectedRoute>} />
             <Route path="/admin/analytics" element={<ProtectedRoute><AdminAnalytics /></ProtectedRoute>} />

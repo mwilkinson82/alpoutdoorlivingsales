@@ -41,3 +41,6 @@ verify_jwt = false
 
 [functions.backfill-kajabi]
 verify_jwt = false
+
+[functions.verify-kajabi-contact]
+verify_jwt = false

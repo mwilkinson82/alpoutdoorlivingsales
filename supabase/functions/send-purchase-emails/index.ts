@@ -191,12 +191,41 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { email, name, send_welcome, send_proposal_kit, send_live_qa, send_receipt, has_account, line_items, total_cents, payment_date } = await req.json();
+    const body = await req.json();
+    const { email, name, send_welcome, send_proposal_kit, send_live_qa, send_receipt, has_account, line_items, total_cents, payment_date } = body;
 
     if (!email) {
       return new Response(JSON.stringify({ error: "email is required" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 400,
+      });
+    }
+
+    // Direct send mode — send a custom email and return
+    if (body.direct_send && body.subject && body.html) {
+      const resendKey = Deno.env.get("RESEND_API_KEY");
+      if (!resendKey) {
+        return new Response(JSON.stringify({ error: "Email service not configured" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 500,
+        });
+      }
+      const fromName = body.from_name || "ALP Sales Tech Team";
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
+        body: JSON.stringify({
+          from: `${fromName} <support@alpsalestraining.com>`,
+          to: [email],
+          subject: body.subject,
+          html: body.html,
+        }),
+      });
+      const data = await res.text();
+      console.log("Direct send:", res.status, data);
+      return new Response(JSON.stringify({ success: true, direct_send: true, status: res.status }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
       });
     }
 

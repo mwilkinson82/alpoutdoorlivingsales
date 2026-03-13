@@ -53,9 +53,9 @@ async function findOrCreateContact(
   email: string,
   siteId: string
 ): Promise<string> {
-  // Try to find existing contact by email
+  // Try to find existing contact by email using search filter
   const searchRes = await fetch(
-    `${KAJABI_API}/contacts?filter[email]=${encodeURIComponent(email)}`,
+    `${KAJABI_API}/contacts?filter[site_id]=${siteId}&filter[search]=${encodeURIComponent(email)}`,
     {
       headers: {
         Authorization: `Bearer ${accessToken}`,

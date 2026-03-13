@@ -44,3 +44,6 @@ verify_jwt = false
 
 [functions.verify-kajabi-contact]
 verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

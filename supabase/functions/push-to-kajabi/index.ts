@@ -189,7 +189,8 @@ Deno.serve(async (req) => {
     }
 
     const accessToken = await getAccessToken(kajabiClientId, kajabiClientSecret);
-    const contactId = await findOrCreateContact(accessToken, name || "", email);
+    const siteId = await getSiteId(accessToken);
+    const contactId = await findOrCreateContact(accessToken, name || "", email, siteId);
 
     // Try to find and apply the tag
     const tagId = await findTagByName(accessToken, tag);

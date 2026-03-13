@@ -38,3 +38,6 @@ verify_jwt = false
 
 [functions.list-analytics]
 verify_jwt = false
+
+[functions.backfill-kajabi]
+verify_jwt = false

@@ -1,0 +1,230 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+};
+
+const KAJABI_API = "https://api.kajabi.com/v1";
+
+async function getAccessToken(clientId: string, clientSecret: string): Promise<string> {
+  const res = await fetch(`${KAJABI_API}/oauth/token`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      grant_type: "client_credentials",
+      client_id: clientId,
+      client_secret: clientSecret,
+    }),
+  });
+  if (!res.ok) throw new Error(`Kajabi auth failed [${res.status}]: ${await res.text()}`);
+  const data = await res.json();
+  return data.access_token;
+}
+
+async function getSiteId(accessToken: string): Promise<string> {
+  const res = await fetch(`${KAJABI_API}/sites`, {
+    headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" },
+  });
+  if (!res.ok) throw new Error(`Kajabi list sites failed [${res.status}]`);
+  const data = await res.json();
+  if (!data.data?.length) throw new Error("No Kajabi sites found");
+  return data.data[0].id;
+}
+
+async function findContactByEmail(accessToken: string, email: string): Promise<string | null> {
+  const res = await fetch(
+    `${KAJABI_API}/contacts?filter[email]=${encodeURIComponent(email)}`,
+    { headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" } }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.data?.length > 0 ? data.data[0].id : null;
+}
+
+async function createContact(accessToken: string, name: string, email: string, siteId: string): Promise<string> {
+  const res = await fetch(`${KAJABI_API}/contacts`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/vnd.api+json",
+      Accept: "application/vnd.api+json",
+    },
+    body: JSON.stringify({
+      data: {
+        type: "contacts",
+        attributes: { name: name || "", email },
+        relationships: { site: { data: { id: siteId, type: "sites" } } },
+      },
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Create contact failed [${res.status}]: ${body}`);
+  }
+  const data = await res.json();
+  return data.data.id;
+}
+
+async function getAllTagIds(accessToken: string, tagNames: string[]): Promise<Record<string, string>> {
+  const result: Record<string, string> = {};
+  let page = 1;
+  const lowerNames = tagNames.map(n => n.toLowerCase());
+
+  while (page <= 20) {
+    const res = await fetch(`${KAJABI_API}/contact_tags?page[number]=${page}&page[size]=100`, {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" },
+    });
+    if (!res.ok) break;
+    const data = await res.json();
+    if (!data.data?.length) break;
+
+    for (const tag of data.data) {
+      const name = tag.attributes?.name?.toLowerCase();
+      if (name && lowerNames.includes(name)) {
+        result[name] = tag.id;
+      }
+    }
+
+    if (Object.keys(result).length >= tagNames.length) break;
+    page++;
+  }
+  return result;
+}
+
+async function addTagsToContact(accessToken: string, contactId: string, tagIds: string[]): Promise<void> {
+  if (!tagIds.length) return;
+  const res = await fetch(`${KAJABI_API}/contacts/${contactId}/relationships/tags`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/vnd.api+json",
+      Accept: "application/vnd.api+json",
+    },
+    body: JSON.stringify({
+      data: tagIds.map(id => ({ type: "contact_tags", id })),
+    }),
+  });
+  if (!res.ok) {
+    console.error(`Add tags failed for contact ${contactId}: ${await res.text()}`);
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { headers: corsHeaders });
+  }
+
+  try {
+    // Auth check — admin only
+    const authHeader = req.headers.get("authorization");
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    if (authHeader) {
+      const token = authHeader.replace("Bearer ", "");
+      const adminClient = createClient(supabaseUrl, serviceRoleKey);
+      const { data: { user }, error } = await adminClient.auth.getUser(token);
+      if (error || user?.email !== "wilkinson.marshall@gmail.com") {
+        return new Response(JSON.stringify({ error: "Unauthorized" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 403,
+        });
+      }
+    } else {
+      return new Response(JSON.stringify({ error: "No auth token" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 401,
+      });
+    }
+
+    const kajabiClientId = Deno.env.get("KAJABI_CLIENT_ID")!;
+    const kajabiClientSecret = Deno.env.get("KAJABI_CLIENT_SECRET")!;
+
+    // Get Kajabi auth + site
+    const accessToken = await getAccessToken(kajabiClientId, kajabiClientSecret);
+    const siteId = await getSiteId(accessToken);
+    console.log(`Kajabi site ID: ${siteId}`);
+
+    // Pre-fetch all tag IDs we need
+    const tagNames = ["alp-fifteen-questions", "alp-free-preview", "alp-marketing-subscribed"];
+    const tagMap = await getAllTagIds(accessToken, tagNames);
+    console.log(`Found tags:`, JSON.stringify(tagMap));
+
+    const missingTags = tagNames.filter(t => !tagMap[t.toLowerCase()]);
+    if (missingTags.length) {
+      console.warn(`Tags not found in Kajabi (create them first): ${missingTags.join(", ")}`);
+    }
+
+    // Fetch all non-unsubscribed leads
+    const db = createClient(supabaseUrl, serviceRoleKey);
+    const { data: leads, error: dbError } = await db
+      .from("leads")
+      .select("name, email, source")
+      .eq("unsubscribed", false)
+      .order("opted_in_at", { ascending: true });
+
+    if (dbError) throw dbError;
+    console.log(`Found ${leads?.length || 0} leads to process`);
+
+    const results = { processed: 0, created: 0, existing: 0, failed: 0, errors: [] as string[] };
+
+    for (const lead of leads || []) {
+      try {
+        // Find or create contact
+        let contactId = await findContactByEmail(accessToken, lead.email);
+        if (contactId) {
+          results.existing++;
+        } else {
+          contactId = await createContact(accessToken, lead.name, lead.email, siteId);
+          results.created++;
+        }
+
+        // Determine which tags to apply
+        const applyTagIds: string[] = [];
+
+        // Marketing subscribed tag for everyone
+        const marketingTagId = tagMap["alp-marketing-subscribed"];
+        if (marketingTagId) applyTagIds.push(marketingTagId);
+
+        // Source-specific tag
+        const sourceTag = lead.source === "fifteenquestions"
+          ? "alp-fifteen-questions"
+          : lead.source === "free-preview"
+            ? "alp-free-preview"
+            : null;
+        if (sourceTag && tagMap[sourceTag.toLowerCase()]) {
+          applyTagIds.push(tagMap[sourceTag.toLowerCase()]);
+        }
+
+        if (applyTagIds.length) {
+          await addTagsToContact(accessToken, contactId, applyTagIds);
+        }
+
+        results.processed++;
+        console.log(`✓ ${lead.email} (${contactId ? "existing" : "new"})`);
+
+        // Small delay to avoid rate limiting
+        await new Promise(r => setTimeout(r, 300));
+      } catch (err: any) {
+        results.failed++;
+        results.errors.push(`${lead.email}: ${err.message}`);
+        console.error(`✗ ${lead.email}: ${err.message}`);
+      }
+    }
+
+    console.log(`Backfill complete:`, JSON.stringify(results));
+
+    return new Response(JSON.stringify(results), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 200,
+    });
+  } catch (error: any) {
+    console.error("backfill-kajabi error:", error.message);
+    return new Response(JSON.stringify({ error: error.message }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+      status: 500,
+    });
+  }
+});

@@ -66,9 +66,10 @@ async function findOrCreateContact(
 
   if (searchRes.ok) {
     const searchData = await searchRes.json();
-    if (searchData.data && searchData.data.length > 0) {
-      console.log(`Found existing Kajabi contact: ${searchData.data[0].id}`);
-      return searchData.data[0].id;
+    const match = searchData.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+    if (match) {
+      console.log(`Found existing Kajabi contact: ${match.id}`);
+      return match.id;
     }
   }
 

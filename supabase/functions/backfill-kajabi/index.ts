@@ -258,7 +258,6 @@ Deno.serve(async (req) => {
             }
           }
         }
-        }
 
         // Determine which tags to apply
         const applyTagIds: string[] = [];

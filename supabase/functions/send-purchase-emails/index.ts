@@ -311,6 +311,7 @@ Deno.serve(async (req) => {
 
     // Send Receipt/Invoice email
     if (send_receipt && line_items && total_cents) {
+      await delay(1500);
       const date = payment_date || new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

@@ -54,7 +54,7 @@ async function createContact(accessToken: string, name: string, email: string, s
     body: JSON.stringify({
       data: {
         type: "contacts",
-        attributes: { name: name || "", email },
+        attributes: { name: name || "", email, subscribed: true },
         relationships: { site: { data: { id: siteId, type: "sites" } } },
       },
     }),

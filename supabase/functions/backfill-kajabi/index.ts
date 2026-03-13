@@ -60,9 +60,42 @@ async function findContactByEmail(accessToken: string, email: string, siteId: st
   );
   if (!res.ok) return null;
   const data = await res.json();
-  // Verify exact email match from search results
   const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
   return match ? match.id : null;
+}
+
+async function findContactGlobalId(accessToken: string, email: string): Promise<string | null> {
+  const res = await fetch(
+    `${KAJABI_API}/contacts?filter[search]=${encodeURIComponent(email)}&page[size]=100`,
+    { headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" } }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+  return match ? match.id : null;
+}
+
+async function ensureContactOnTargetSite(accessToken: string, contactId: string, siteId: string): Promise<void> {
+  const res = await fetch(`${KAJABI_API}/contacts/${contactId}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/vnd.api+json",
+      Accept: "application/vnd.api+json",
+    },
+    body: JSON.stringify({
+      data: {
+        type: "contacts",
+        id: contactId,
+        attributes: { subscribed: true },
+        relationships: { site: { data: { id: siteId, type: "sites" } } },
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    console.warn(`Could not move/update contact ${contactId} [${res.status}]: ${await res.text()}`);
+  }
 }
 
 async function createContact(accessToken: string, name: string, email: string, siteId: string): Promise<string> {

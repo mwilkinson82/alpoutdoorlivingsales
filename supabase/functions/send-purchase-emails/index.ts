@@ -239,6 +239,7 @@ Deno.serve(async (req) => {
     }
 
     const results: string[] = [];
+    const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
     // Send Welcome email (always for new purchases)
     if (send_welcome) {
@@ -261,8 +262,9 @@ Deno.serve(async (req) => {
       results.push("welcome_sent");
     }
 
-    // Send Proposal Kit email
+    // Send Proposal Kit email (delay to avoid rate limit)
     if (send_proposal_kit) {
+      await delay(1500);
       const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
       const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       const downloadLinks = await generateSignedUrls(supabaseUrl, serviceRoleKey);
@@ -288,6 +290,7 @@ Deno.serve(async (req) => {
 
     // Send Live Q&A confirmation
     if (send_live_qa) {
+      await delay(1500);
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -309,6 +312,7 @@ Deno.serve(async (req) => {
 
     // Send Receipt/Invoice email
     if (send_receipt && line_items && total_cents) {
+      await delay(1500);
       const date = payment_date || new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -331,6 +335,7 @@ Deno.serve(async (req) => {
 
     // Send admin purchase notification
     try {
+      await delay(1500);
       const itemsList = (line_items || [])
         .map((i: LineItem) => `• ${i.description} — $${(i.amount / 100).toFixed(2)}`)
         .join("\n");

@@ -334,6 +334,7 @@ Deno.serve(async (req) => {
 
     // Send admin purchase notification
     try {
+      await delay(1500);
       const itemsList = (line_items || [])
         .map((i: LineItem) => `• ${i.description} — $${(i.amount / 100).toFixed(2)}`)
         .join("\n");

@@ -154,7 +154,7 @@ Deno.serve(async (req) => {
       console.warn(`Tags not found in Kajabi (create them first): ${missingTags.join(", ")}`);
     }
 
-    // Fetch all non-unsubscribed leads
+    // Fetch all non-unsubscribed leads, deduplicate by email
     const db = createClient(supabaseUrl, serviceRoleKey);
     const { data: leads, error: dbError } = await db
       .from("leads")
@@ -163,29 +163,48 @@ Deno.serve(async (req) => {
       .order("opted_in_at", { ascending: true });
 
     if (dbError) throw dbError;
-    console.log(`Found ${leads?.length || 0} leads to process`);
+
+    // Deduplicate — keep first occurrence per email
+    const seen = new Set<string>();
+    const uniqueLeads = (leads || []).filter(l => {
+      const key = l.email.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    console.log(`Found ${leads?.length || 0} leads, ${uniqueLeads.length} unique emails to process`);
 
     const results = { processed: 0, created: 0, existing: 0, failed: 0, errors: [] as string[] };
 
-    for (const lead of leads || []) {
+    for (const lead of uniqueLeads) {
       try {
         // Find or create contact
         let contactId = await findContactByEmail(accessToken, lead.email);
         if (contactId) {
           results.existing++;
         } else {
-          contactId = await createContact(accessToken, lead.name, lead.email, siteId);
-          results.created++;
+          try {
+            contactId = await createContact(accessToken, lead.name, lead.email, siteId);
+            results.created++;
+          } catch (createErr: any) {
+            // If "already taken", the search filter may not have matched — try search again
+            if (createErr.message.includes("already been taken")) {
+              console.log(`${lead.email} exists but wasn't found by filter — skipping create`);
+              results.existing++;
+              // Can't tag without ID, skip
+              results.processed++;
+              continue;
+            }
+            throw createErr;
+          }
         }
 
         // Determine which tags to apply
         const applyTagIds: string[] = [];
-
-        // Marketing subscribed tag for everyone
         const marketingTagId = tagMap["alp-marketing-subscribed"];
         if (marketingTagId) applyTagIds.push(marketingTagId);
 
-        // Source-specific tag
         const sourceTag = lead.source === "fifteenquestions"
           ? "alp-fifteen-questions"
           : lead.source === "free-preview"
@@ -195,15 +214,15 @@ Deno.serve(async (req) => {
           applyTagIds.push(tagMap[sourceTag.toLowerCase()]);
         }
 
-        if (applyTagIds.length) {
+        if (applyTagIds.length && contactId) {
           await addTagsToContact(accessToken, contactId, applyTagIds);
         }
 
         results.processed++;
-        console.log(`✓ ${lead.email} (${contactId ? "existing" : "new"})`);
+        console.log(`✓ ${lead.email} (${contactId ? "tagged" : "skipped"})`);
 
         // Small delay to avoid rate limiting
-        await new Promise(r => setTimeout(r, 300));
+        await new Promise(r => setTimeout(r, 200));
       } catch (err: any) {
         results.failed++;
         results.errors.push(`${lead.email}: ${err.message}`);

@@ -117,13 +117,15 @@ Deno.serve(async (req) => {
   }
 
   try {
-    // Auth check — admin only
+    // Auth check — accept service role key or admin JWT
     const authHeader = req.headers.get("authorization");
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
-    if (authHeader) {
-      const token = authHeader.replace("Bearer ", "");
+    const token = authHeader?.replace("Bearer ", "") || "";
+    const isServiceRole = token === serviceRoleKey;
+
+    if (!isServiceRole) {
       const adminClient = createClient(supabaseUrl, serviceRoleKey);
       const { data: { user }, error } = await adminClient.auth.getUser(token);
       if (error || user?.email !== "wilkinson.marshall@gmail.com") {
@@ -132,11 +134,6 @@ Deno.serve(async (req) => {
           status: 403,
         });
       }
-    } else {
-      return new Response(JSON.stringify({ error: "No auth token" }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 401,
-      });
     }
 
     const kajabiClientId = Deno.env.get("KAJABI_CLIENT_ID")!;

@@ -219,7 +219,7 @@ Deno.serve(async (req) => {
       console.warn(`Kajabi tag "${tag}" not found — contact created without tag`);
     }
 
-    return new Response(JSON.stringify({ success: true, contactId }), {
+    return new Response(JSON.stringify({ success: true, contactId, siteId }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });

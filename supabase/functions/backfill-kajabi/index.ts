@@ -29,8 +29,28 @@ async function getSiteId(accessToken: string): Promise<string> {
   });
   if (!res.ok) throw new Error(`Kajabi list sites failed [${res.status}]`);
   const data = await res.json();
-  if (!data.data?.length) throw new Error("No Kajabi sites found");
-  return data.data[0].id;
+  const sites = data.data || [];
+  if (!sites.length) throw new Error("No Kajabi sites found");
+
+  const configuredSiteId = Deno.env.get("KAJABI_SITE_ID");
+  if (configuredSiteId) {
+    const configured = sites.find((s: any) => s.id === configuredSiteId);
+    if (!configured) {
+      const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+      throw new Error(`KAJABI_SITE_ID ${configuredSiteId} not found. Available sites: ${available}`);
+    }
+    return configured.id;
+  }
+
+  const marshallSite = sites.find(
+    (s: any) => s.attributes?.subdomain === "marshallwilkinson" || s.attributes?.title === "Marshall Wilkinson"
+  );
+  if (marshallSite) return marshallSite.id;
+
+  if (sites.length === 1) return sites[0].id;
+
+  const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+  throw new Error(`Multiple Kajabi sites found. Set KAJABI_SITE_ID. Available: ${available}`);
 }
 
 async function findContactByEmail(accessToken: string, email: string, siteId: string): Promise<string | null> {

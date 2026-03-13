@@ -237,22 +237,27 @@ Deno.serve(async (req) => {
         // Find or create contact
         let contactId = await findContactByEmail(accessToken, lead.email, siteId);
         if (contactId) {
+          await ensureContactOnTargetSite(accessToken, contactId, siteId);
           results.existing++;
         } else {
           try {
             contactId = await createContact(accessToken, lead.name, lead.email, siteId);
             results.created++;
           } catch (createErr: any) {
-            // If "already taken", the search filter may not have matched — try search again
             if (createErr.message.includes("already been taken")) {
-              console.log(`${lead.email} exists but wasn't found by filter — skipping create`);
-              results.existing++;
-              // Can't tag without ID, skip
-              results.processed++;
-              continue;
+              const globalId = await findContactGlobalId(accessToken, lead.email);
+              if (globalId) {
+                contactId = globalId;
+                await ensureContactOnTargetSite(accessToken, contactId, siteId);
+                results.existing++;
+              } else {
+                throw createErr;
+              }
+            } else {
+              throw createErr;
             }
-            throw createErr;
           }
+        }
         }
 
         // Determine which tags to apply

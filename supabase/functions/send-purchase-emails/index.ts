@@ -239,6 +239,7 @@ Deno.serve(async (req) => {
     }
 
     const results: string[] = [];
+    const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
     // Send Welcome email (always for new purchases)
     if (send_welcome) {

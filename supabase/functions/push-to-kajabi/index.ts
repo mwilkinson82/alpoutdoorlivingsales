@@ -26,10 +26,32 @@ async function getAccessToken(clientId: string, clientSecret: string): Promise<s
   return data.access_token;
 }
 
+async function getSiteId(accessToken: string): Promise<string> {
+  const res = await fetch(`${KAJABI_API}/sites`, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      Accept: "application/vnd.api+json",
+    },
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Kajabi list sites failed [${res.status}]: ${body}`);
+  }
+
+  const data = await res.json();
+  if (!data.data || data.data.length === 0) {
+    throw new Error("No Kajabi sites found");
+  }
+
+  return data.data[0].id;
+}
+
 async function findOrCreateContact(
   accessToken: string,
   name: string,
-  email: string
+  email: string,
+  siteId: string
 ): Promise<string> {
   // Try to find existing contact by email
   const searchRes = await fetch(
@@ -50,7 +72,7 @@ async function findOrCreateContact(
     }
   }
 
-  // Create new contact
+  // Create new contact with required site relationship
   const createRes = await fetch(`${KAJABI_API}/contacts`, {
     method: "POST",
     headers: {
@@ -64,6 +86,11 @@ async function findOrCreateContact(
         attributes: {
           name: name || "",
           email,
+        },
+        relationships: {
+          site: {
+            data: { id: siteId, type: "sites" },
+          },
         },
       },
     }),

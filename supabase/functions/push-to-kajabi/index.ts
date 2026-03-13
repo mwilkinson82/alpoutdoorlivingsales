@@ -86,6 +86,7 @@ async function findOrCreateContact(
         attributes: {
           name: name || "",
           email,
+          subscribed: true,
         },
         relationships: {
           site: {

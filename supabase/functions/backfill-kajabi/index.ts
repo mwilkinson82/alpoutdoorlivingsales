@@ -29,8 +29,28 @@ async function getSiteId(accessToken: string): Promise<string> {
   });
   if (!res.ok) throw new Error(`Kajabi list sites failed [${res.status}]`);
   const data = await res.json();
-  if (!data.data?.length) throw new Error("No Kajabi sites found");
-  return data.data[0].id;
+  const sites = data.data || [];
+  if (!sites.length) throw new Error("No Kajabi sites found");
+
+  const configuredSiteId = Deno.env.get("KAJABI_SITE_ID");
+  if (configuredSiteId) {
+    const configured = sites.find((s: any) => s.id === configuredSiteId);
+    if (!configured) {
+      const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+      throw new Error(`KAJABI_SITE_ID ${configuredSiteId} not found. Available sites: ${available}`);
+    }
+    return configured.id;
+  }
+
+  const marshallSite = sites.find(
+    (s: any) => s.attributes?.subdomain === "marshallwilkinson" || s.attributes?.title === "Marshall Wilkinson"
+  );
+  if (marshallSite) return marshallSite.id;
+
+  if (sites.length === 1) return sites[0].id;
+
+  const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+  throw new Error(`Multiple Kajabi sites found. Set KAJABI_SITE_ID. Available: ${available}`);
 }
 
 async function findContactByEmail(accessToken: string, email: string, siteId: string): Promise<string | null> {
@@ -40,9 +60,42 @@ async function findContactByEmail(accessToken: string, email: string, siteId: st
   );
   if (!res.ok) return null;
   const data = await res.json();
-  // Verify exact email match from search results
   const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
   return match ? match.id : null;
+}
+
+async function findContactGlobalId(accessToken: string, email: string): Promise<string | null> {
+  const res = await fetch(
+    `${KAJABI_API}/contacts?filter[search]=${encodeURIComponent(email)}&page[size]=100`,
+    { headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" } }
+  );
+  if (!res.ok) return null;
+  const data = await res.json();
+  const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+  return match ? match.id : null;
+}
+
+async function ensureContactOnTargetSite(accessToken: string, contactId: string, siteId: string): Promise<void> {
+  const res = await fetch(`${KAJABI_API}/contacts/${contactId}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/vnd.api+json",
+      Accept: "application/vnd.api+json",
+    },
+    body: JSON.stringify({
+      data: {
+        type: "contacts",
+        id: contactId,
+        attributes: { subscribed: true },
+        relationships: { site: { data: { id: siteId, type: "sites" } } },
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    console.warn(`Could not move/update contact ${contactId} [${res.status}]: ${await res.text()}`);
+  }
 }
 
 async function createContact(accessToken: string, name: string, email: string, siteId: string): Promise<string> {
@@ -184,21 +237,25 @@ Deno.serve(async (req) => {
         // Find or create contact
         let contactId = await findContactByEmail(accessToken, lead.email, siteId);
         if (contactId) {
+          await ensureContactOnTargetSite(accessToken, contactId, siteId);
           results.existing++;
         } else {
           try {
             contactId = await createContact(accessToken, lead.name, lead.email, siteId);
             results.created++;
           } catch (createErr: any) {
-            // If "already taken", the search filter may not have matched — try search again
             if (createErr.message.includes("already been taken")) {
-              console.log(`${lead.email} exists but wasn't found by filter — skipping create`);
-              results.existing++;
-              // Can't tag without ID, skip
-              results.processed++;
-              continue;
+              const globalId = await findContactGlobalId(accessToken, lead.email);
+              if (globalId) {
+                contactId = globalId;
+                await ensureContactOnTargetSite(accessToken, contactId, siteId);
+                results.existing++;
+              } else {
+                throw createErr;
+              }
+            } else {
+              throw createErr;
             }
-            throw createErr;
           }
         }
 

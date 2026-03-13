@@ -40,11 +40,74 @@ async function getSiteId(accessToken: string): Promise<string> {
   }
 
   const data = await res.json();
-  if (!data.data || data.data.length === 0) {
-    throw new Error("No Kajabi sites found");
+  const sites = data.data || [];
+  if (!sites.length) throw new Error("No Kajabi sites found");
+
+  const configuredSiteId = Deno.env.get("KAJABI_SITE_ID");
+  if (configuredSiteId) {
+    const configured = sites.find((s: any) => s.id === configuredSiteId);
+    if (!configured) {
+      const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+      throw new Error(`KAJABI_SITE_ID ${configuredSiteId} not found. Available sites: ${available}`);
+    }
+    return configured.id;
   }
 
-  return data.data[0].id;
+  const marshallSite = sites.find(
+    (s: any) => s.attributes?.subdomain === "marshallwilkinson" || s.attributes?.title === "Marshall Wilkinson"
+  );
+  if (marshallSite) return marshallSite.id;
+
+  if (sites.length === 1) return sites[0].id;
+
+  const available = sites.map((s: any) => `${s.id}:${s.attributes?.subdomain || s.attributes?.title || "unknown"}`).join(", ");
+  throw new Error(`Multiple Kajabi sites found. Set KAJABI_SITE_ID. Available: ${available}`);
+}
+
+async function findContactGlobalId(accessToken: string, email: string): Promise<string | null> {
+  const res = await fetch(
+    `${KAJABI_API}/contacts?filter[search]=${encodeURIComponent(email)}&page[size]=100`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        Accept: "application/vnd.api+json",
+      },
+    }
+  );
+
+  if (!res.ok) return null;
+  const data = await res.json();
+  const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+  return match ? match.id : null;
+}
+
+async function ensureContactOnTargetSite(
+  accessToken: string,
+  contactId: string,
+  siteId: string
+): Promise<void> {
+  const res = await fetch(`${KAJABI_API}/contacts/${contactId}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/vnd.api+json",
+      Accept: "application/vnd.api+json",
+    },
+    body: JSON.stringify({
+      data: {
+        type: "contacts",
+        id: contactId,
+        attributes: { subscribed: true },
+        relationships: {
+          site: { data: { id: siteId, type: "sites" } },
+        },
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    console.warn(`Could not move/update contact ${contactId} [${res.status}]: ${await res.text()}`);
+  }
 }
 
 async function findOrCreateContact(
@@ -53,7 +116,7 @@ async function findOrCreateContact(
   email: string,
   siteId: string
 ): Promise<string> {
-  // Try to find existing contact by email using search filter
+  // Try to find existing contact by email in target site
   const searchRes = await fetch(
     `${KAJABI_API}/contacts?filter[site_id]=${siteId}&filter[search]=${encodeURIComponent(email)}`,
     {
@@ -68,6 +131,7 @@ async function findOrCreateContact(
     const searchData = await searchRes.json();
     const match = searchData.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
     if (match) {
+      await ensureContactOnTargetSite(accessToken, match.id, siteId);
       console.log(`Found existing Kajabi contact: ${match.id}`);
       return match.id;
     }
@@ -100,6 +164,16 @@ async function findOrCreateContact(
 
   if (!createRes.ok) {
     const body = await createRes.text();
+
+    if (createRes.status === 422 && body.includes("already been taken")) {
+      const existingId = await findContactGlobalId(accessToken, email);
+      if (existingId) {
+        await ensureContactOnTargetSite(accessToken, existingId, siteId);
+        console.log(`Resolved cross-site contact: ${existingId}`);
+        return existingId;
+      }
+    }
+
     throw new Error(`Kajabi create contact failed [${createRes.status}]: ${body}`);
   }
 
@@ -202,7 +276,7 @@ Deno.serve(async (req) => {
       console.warn(`Kajabi tag "${tag}" not found — contact created without tag`);
     }
 
-    return new Response(JSON.stringify({ success: true, contactId }), {
+    return new Response(JSON.stringify({ success: true, contactId, siteId }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });

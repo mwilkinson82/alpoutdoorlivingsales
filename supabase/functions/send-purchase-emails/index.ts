@@ -262,8 +262,9 @@ Deno.serve(async (req) => {
       results.push("welcome_sent");
     }
 
-    // Send Proposal Kit email
+    // Send Proposal Kit email (delay to avoid rate limit)
     if (send_proposal_kit) {
+      await delay(1500);
       const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
       const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
       const downloadLinks = await generateSignedUrls(supabaseUrl, serviceRoleKey);

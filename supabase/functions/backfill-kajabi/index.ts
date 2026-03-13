@@ -182,7 +182,7 @@ Deno.serve(async (req) => {
     for (const lead of uniqueLeads) {
       try {
         // Find or create contact
-        let contactId = await findContactByEmail(accessToken, lead.email);
+        let contactId = await findContactByEmail(accessToken, lead.email, siteId);
         if (contactId) {
           results.existing++;
         } else {

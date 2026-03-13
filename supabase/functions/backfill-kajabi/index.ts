@@ -33,14 +33,16 @@ async function getSiteId(accessToken: string): Promise<string> {
   return data.data[0].id;
 }
 
-async function findContactByEmail(accessToken: string, email: string): Promise<string | null> {
+async function findContactByEmail(accessToken: string, email: string, siteId: string): Promise<string | null> {
   const res = await fetch(
-    `${KAJABI_API}/contacts?filter[email]=${encodeURIComponent(email)}`,
+    `${KAJABI_API}/contacts?filter[site_id]=${siteId}&filter[search]=${encodeURIComponent(email)}`,
     { headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/vnd.api+json" } }
   );
   if (!res.ok) return null;
   const data = await res.json();
-  return data.data?.length > 0 ? data.data[0].id : null;
+  // Verify exact email match from search results
+  const match = data.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+  return match ? match.id : null;
 }
 
 async function createContact(accessToken: string, name: string, email: string, siteId: string): Promise<string> {
@@ -180,7 +182,7 @@ Deno.serve(async (req) => {
     for (const lead of uniqueLeads) {
       try {
         // Find or create contact
-        let contactId = await findContactByEmail(accessToken, lead.email);
+        let contactId = await findContactByEmail(accessToken, lead.email, siteId);
         if (contactId) {
           results.existing++;
         } else {

@@ -53,9 +53,9 @@ async function findOrCreateContact(
   email: string,
   siteId: string
 ): Promise<string> {
-  // Try to find existing contact by email
+  // Try to find existing contact by email using search filter
   const searchRes = await fetch(
-    `${KAJABI_API}/contacts?filter[email]=${encodeURIComponent(email)}`,
+    `${KAJABI_API}/contacts?filter[site_id]=${siteId}&filter[search]=${encodeURIComponent(email)}`,
     {
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -66,9 +66,10 @@ async function findOrCreateContact(
 
   if (searchRes.ok) {
     const searchData = await searchRes.json();
-    if (searchData.data && searchData.data.length > 0) {
-      console.log(`Found existing Kajabi contact: ${searchData.data[0].id}`);
-      return searchData.data[0].id;
+    const match = searchData.data?.find((c: any) => c.attributes?.email?.toLowerCase() === email.toLowerCase());
+    if (match) {
+      console.log(`Found existing Kajabi contact: ${match.id}`);
+      return match.id;
     }
   }
 

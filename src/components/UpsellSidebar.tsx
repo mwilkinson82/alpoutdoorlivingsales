@@ -18,13 +18,18 @@ const COURSE_RESOURCES: CourseResource[] = [
   { label: "Sales Call Field Sheet (PDF)", path: "ALP_Sales_Call_Field_Sheet_v2.pdf" },
 ];
 
-const PROPOSAL_KIT_FILES: CourseResource[] = [
+interface ProposalKitItem {
+  label: string;
+  path?: string; // For storage-hosted files (PDF)
+  url?: string;  // For Google Docs "Make a Copy" links
+}
+
+const PROPOSAL_KIT_FILES: ProposalKitItem[] = [
   { label: "Kit Overview (PDF)", path: "ALP_Proposal_Template_Kit_Overview.pdf" },
-  { label: "Comprehensive Proposal (DOCX)", path: "ALP_Proposal_Template_Comprehensive.docx" },
-  { label: "Tiered Pricing Presentation (DOCX)", path: "ALP_Proposal_Template_Tiered_Pricing.docx" },
-  { label: "Scope & Vision Summary (DOCX)", path: "ALP_Proposal_Template_Scope_Vision.docx" },
-  { label: "Cover Letter & Company Intro (DOCX)", path: "ALP_Proposal_Template_Cover_Letter.docx" },
-  { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
+  { label: "Comprehensive Proposal (Google Doc)", url: "https://docs.google.com/document/d/1KVxeX6dKVaOvcjMn_Q3M1MyQ8XdQnxZD/copy" },
+  { label: "Tiered Pricing Presentation (Google Doc)", url: "https://docs.google.com/document/d/1wgPuRvVxaGS4IvH4pp-x6lC_RcSn2Otf/copy" },
+  { label: "Cover Letter & Company Intro (Google Doc)", url: "https://docs.google.com/document/d/1CxuZi7ZBDGIOFFreadwHUJ5ZzQjTqUZW/copy" },
+  { label: "Warranty, Process & Terms (Google Doc)", url: "https://docs.google.com/document/d/1WS4_23bhaVp9k7JlM5DOnsN_uBe8DMU7/copy" },
 ];
 
 interface UpsellSidebarProps {

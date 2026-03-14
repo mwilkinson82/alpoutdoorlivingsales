@@ -268,7 +268,7 @@ Deno.serve(async (req) => {
       await delay(1500);
       const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
       const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-      const downloadLinks = await generateSignedUrls(supabaseUrl, serviceRoleKey);
+      const downloadLinks = await getProposalKitLinks(supabaseUrl, serviceRoleKey);
 
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

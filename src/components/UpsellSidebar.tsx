@@ -166,18 +166,30 @@ export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checko
           </p>
           <ul className="space-y-2 text-xs text-muted-foreground">
             {PROPOSAL_KIT_FILES.map((resource) => (
-              <li key={resource.path}>
-                <button
-                  onClick={() => handleDownload(resource, "proposal-kit")}
-                  disabled={downloading === resource.path}
-                  className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
-                >
-                  <Download className="h-3 w-3 shrink-0" />
-                  <span className="flex-1">{resource.label}</span>
-                  {downloading === resource.path && (
-                    <span className="text-[10px]">...</span>
-                  )}
-                </button>
+              <li key={resource.label}>
+                {resource.url ? (
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
+                  >
+                    <Download className="h-3 w-3 shrink-0" />
+                    <span className="flex-1">{resource.label}</span>
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => handleDownload(resource as CourseResource, "proposal-kit")}
+                    disabled={downloading === resource.path}
+                    className="flex w-full items-center gap-2 hover:text-foreground transition-colors text-left"
+                  >
+                    <Download className="h-3 w-3 shrink-0" />
+                    <span className="flex-1">{resource.label}</span>
+                    {downloading === resource.path && (
+                      <span className="text-[10px]">...</span>
+                    )}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

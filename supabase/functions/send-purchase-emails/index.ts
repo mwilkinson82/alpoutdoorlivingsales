@@ -100,7 +100,7 @@ function buildProposalKitEmail(name: string, downloadLinks: { label: string; url
       <table style="width:100%;border-collapse:collapse;margin:16px 0;">
         ${linkRows}
       </table>
-      <p style="font-size:13px;color:#666;">These links expire in 7 days. You can always access your templates from the course player sidebar after logging in.</p>
+      <p style="font-size:13px;color:#666;">Google Doc links will prompt you to save a copy to your own Google Drive. The PDF link expires in 7 days — you can always access your templates from the course player sidebar after logging in.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>

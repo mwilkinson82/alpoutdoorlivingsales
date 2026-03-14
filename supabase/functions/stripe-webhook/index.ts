@@ -101,15 +101,28 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    if (paymentIntentId) {
-      const { data: existingPurchase } = await adminClient
-        .from("user_purchases")
-        .select("id")
-        .eq("stripe_payment_id", paymentIntentId)
-        .maybeSingle();
+    const normalizedEmail = customerEmail.toLowerCase();
 
-      if (existingPurchase) {
-        log("Payment already processed (user_purchases exists)", { paymentIntentId });
+    if (paymentIntentId) {
+      const [{ data: existingPurchase }, { data: existingPending }] = await Promise.all([
+        adminClient
+          .from("user_purchases")
+          .select("id")
+          .eq("stripe_payment_id", paymentIntentId)
+          .maybeSingle(),
+        adminClient
+          .from("pending_purchases")
+          .select("id")
+          .eq("stripe_payment_id", paymentIntentId)
+          .maybeSingle(),
+      ]);
+
+      if (existingPurchase || existingPending) {
+        log("Payment already processed", {
+          paymentIntentId,
+          hasUserPurchase: !!existingPurchase,
+          hasPendingPurchase: !!existingPending,
+        });
         return new Response(JSON.stringify({ received: true, skipped: "already_processed" }), {
           status: 200,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -117,16 +130,21 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Check if user already has an account — if so, record the purchase
-    const { data: authData } = await adminClient.auth.admin.listUsers();
-    const matchedUser = authData?.users?.find(
-      (u) => u.email?.toLowerCase() === customerEmail.toLowerCase()
-    );
+    // Match existing account by email without pagination issues
+    const { data: matchedUser, error: matchedUserError } = await adminClient
+      .schema("auth")
+      .from("users")
+      .select("id, email")
+      .eq("email", normalizedEmail)
+      .maybeSingle();
 
-    let hasAccount = false;
+    if (matchedUserError) {
+      log("Auth lookup error", { message: matchedUserError.message });
+    }
+
+    const hasAccount = !!matchedUser;
 
     if (matchedUser && courseId) {
-      hasAccount = true;
       log("Matched existing user", { userId: matchedUser.id });
 
       // Check for existing purchase
@@ -151,6 +169,26 @@ Deno.serve(async (req) => {
           .update({ has_proposal_kit: true })
           .eq("id", existing.id);
       }
+    } else if (!matchedUser && courseId) {
+      const purchasedAt = session.created
+        ? new Date(session.created * 1000).toISOString()
+        : new Date().toISOString();
+
+      log("No account found, storing pending purchase", { normalizedEmail, courseId });
+
+      await adminClient.from("pending_purchases").upsert(
+        {
+          email: normalizedEmail,
+          course_id: courseId,
+          stripe_payment_id: paymentIntentId || null,
+          checkout_session_id: session.id,
+          has_proposal_kit: hasProposalKit,
+          has_live_qa: isLiveQA,
+          source: "stripe_webhook",
+          purchased_at: purchasedAt,
+        },
+        { onConflict: "checkout_session_id" }
+      );
     }
 
     // Build line items for receipt

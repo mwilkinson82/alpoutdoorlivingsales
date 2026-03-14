@@ -4,38 +4,39 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-const PROPOSAL_KIT_FILES = [
-  { label: "Kit Overview (PDF)", path: "ALP_Proposal_Template_Kit_Overview.pdf" },
-  { label: "Comprehensive Project Proposal (DOCX)", path: "ALP_Proposal_Template_Comprehensive.docx" },
-  { label: "Tiered Pricing Presentation (DOCX)", path: "ALP_Proposal_Template_Tiered_Pricing.docx" },
-  { label: "Scope & Vision Summary (DOCX)", path: "ALP_Proposal_Template_Scope_Vision.docx" },
-  { label: "Cover Letter & Company Intro (DOCX)", path: "ALP_Proposal_Template_Cover_Letter.docx" },
-  { label: "Warranty, Process & Terms (DOCX)", path: "ALP_Proposal_Template_Warranty_Terms.docx" },
-];
-
 const COURSE_URL = "https://alpsalestraining.com";
 
-async function generateSignedUrls(supabaseUrl: string, serviceRoleKey: string): Promise<{ label: string; url: string }[]> {
+// Google Docs "Make a Copy" links — no expiration, no signed URLs needed
+const GOOGLE_DOC_TEMPLATES: { label: string; url: string }[] = [
+  { label: "Comprehensive Proposal (Google Doc)", url: "https://docs.google.com/document/d/1KVxeX6dKVaOvcjMn_Q3M1MyQ8XdQnxZD/copy" },
+  { label: "Tiered Pricing Presentation (Google Doc)", url: "https://docs.google.com/document/d/1wgPuRvVxaGS4IvH4pp-x6lC_RcSn2Otf/copy" },
+  { label: "Cover Letter & Company Intro (Google Doc)", url: "https://docs.google.com/document/d/1CxuZi7ZBDGIOFFreadwHUJ5ZzQjTqUZW/copy" },
+  { label: "Warranty, Process & Terms (Google Doc)", url: "https://docs.google.com/document/d/1WS4_23bhaVp9k7JlM5DOnsN_uBe8DMU7/copy" },
+];
+
+async function getProposalKitLinks(supabaseUrl: string, serviceRoleKey: string): Promise<{ label: string; url: string }[]> {
   const results: { label: string; url: string }[] = [];
 
-  for (const file of PROPOSAL_KIT_FILES) {
-    const res = await fetch(
-      `${supabaseUrl}/storage/v1/object/sign/proposal-kit/${file.path}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${serviceRoleKey}`,
-          apikey: serviceRoleKey,
-        },
-        body: JSON.stringify({ expiresIn: 604800 }), // 7 days
-      }
-    );
-    const data = await res.json();
-    if (data.signedURL) {
-      results.push({ label: file.label, url: `${supabaseUrl}/storage/v1${data.signedURL}` });
+  // Generate signed URL for the PDF overview only
+  const res = await fetch(
+    `${supabaseUrl}/storage/v1/object/sign/proposal-kit/ALP_Proposal_Template_Kit_Overview.pdf`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${serviceRoleKey}`,
+        apikey: serviceRoleKey,
+      },
+      body: JSON.stringify({ expiresIn: 604800 }), // 7 days
     }
+  );
+  const data = await res.json();
+  if (data.signedURL) {
+    results.push({ label: "Kit Overview (PDF)", url: `${supabaseUrl}/storage/v1${data.signedURL}` });
   }
+
+  // Add Google Docs links (no signing needed)
+  results.push(...GOOGLE_DOC_TEMPLATES);
 
   return results;
 }
@@ -99,7 +100,7 @@ function buildProposalKitEmail(name: string, downloadLinks: { label: string; url
       <table style="width:100%;border-collapse:collapse;margin:16px 0;">
         ${linkRows}
       </table>
-      <p style="font-size:13px;color:#666;">These links expire in 7 days. You can always access your templates from the course player sidebar after logging in.</p>
+      <p style="font-size:13px;color:#666;">Google Doc links will prompt you to save a copy to your own Google Drive. The PDF link expires in 7 days — you can always access your templates from the course player sidebar after logging in.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>
     </div>
@@ -267,7 +268,7 @@ Deno.serve(async (req) => {
       await delay(1500);
       const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
       const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-      const downloadLinks = await generateSignedUrls(supabaseUrl, serviceRoleKey);
+      const downloadLinks = await getProposalKitLinks(supabaseUrl, serviceRoleKey);
 
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",

@@ -381,6 +381,59 @@ export type Database = {
           },
         ]
       }
+      pending_purchases: {
+        Row: {
+          checkout_session_id: string
+          claimed_at: string | null
+          claimed_by_user_id: string | null
+          course_id: string
+          created_at: string
+          email: string
+          has_live_qa: boolean
+          has_proposal_kit: boolean
+          id: string
+          purchased_at: string
+          source: string
+          stripe_payment_id: string | null
+        }
+        Insert: {
+          checkout_session_id: string
+          claimed_at?: string | null
+          claimed_by_user_id?: string | null
+          course_id: string
+          created_at?: string
+          email: string
+          has_live_qa?: boolean
+          has_proposal_kit?: boolean
+          id?: string
+          purchased_at?: string
+          source?: string
+          stripe_payment_id?: string | null
+        }
+        Update: {
+          checkout_session_id?: string
+          claimed_at?: string | null
+          claimed_by_user_id?: string | null
+          course_id?: string
+          created_at?: string
+          email?: string
+          has_live_qa?: boolean
+          has_proposal_kit?: boolean
+          id?: string
+          purchased_at?: string
+          source?: string
+          stripe_payment_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pending_purchases_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

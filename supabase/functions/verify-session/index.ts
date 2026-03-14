@@ -151,9 +151,68 @@ Deno.serve(async (req) => {
         log("No user or courseId — skipping purchase recording");
       }
     } else {
-      // Guest checkout
-      log("Guest checkout — sending emails directly");
+      // Guest checkout: try immediate email-based linking; otherwise store as pending
+      log("Guest checkout — attempting email-based linking");
       const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+      let hasAccount = false;
+
+      if (customerEmail && courseId) {
+        const normalizedEmail = customerEmail.toLowerCase();
+        const adminClient = createClient(
+          Deno.env.get("SUPABASE_URL") ?? "",
+          Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
+        );
+
+        const { data: matchedUser, error: matchedUserError } = await adminClient
+          .schema("auth")
+          .from("users")
+          .select("id, email")
+          .eq("email", normalizedEmail)
+          .maybeSingle();
+
+        if (matchedUserError) {
+          log("Guest email match lookup failed", { message: matchedUserError.message });
+        }
+
+        if (matchedUser) {
+          hasAccount = true;
+          const { data: existing } = await adminClient
+            .from("user_purchases")
+            .select("id, has_proposal_kit")
+            .eq("user_id", matchedUser.id)
+            .eq("course_id", courseId)
+            .maybeSingle();
+
+          if (!existing) {
+            log("Guest purchase linked to existing account", { userId: matchedUser.id });
+            await adminClient.from("user_purchases").insert({
+              user_id: matchedUser.id,
+              course_id: courseId,
+              stripe_payment_id: paymentIntentId || null,
+              has_proposal_kit: hasProposalKit,
+            });
+          } else if (hasProposalKit && !existing.has_proposal_kit) {
+            log("Guest purchase upgraded with proposal kit", { purchaseId: existing.id });
+            await adminClient.from("user_purchases")
+              .update({ has_proposal_kit: true })
+              .eq("id", existing.id);
+          }
+        } else {
+          log("No account for guest purchase, storing pending", { normalizedEmail, courseId });
+          await adminClient.from("pending_purchases").upsert(
+            {
+              email: normalizedEmail,
+              course_id: courseId,
+              stripe_payment_id: paymentIntentId || null,
+              checkout_session_id: session_id,
+              has_proposal_kit: hasProposalKit,
+              has_live_qa: isLiveQA,
+              source: "verify_session",
+            },
+            { onConflict: "checkout_session_id" }
+          );
+        }
+      }
 
       try {
         const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
@@ -169,7 +228,7 @@ Deno.serve(async (req) => {
             send_receipt: true,
             send_proposal_kit: hasProposalKit,
             send_live_qa: isLiveQA,
-            has_account: false,
+            has_account: hasAccount,
             line_items: lineItems,
             total_cents: totalCents,
             payment_date: paymentDate,

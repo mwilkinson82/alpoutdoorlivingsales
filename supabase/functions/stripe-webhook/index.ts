@@ -77,6 +77,17 @@ Deno.serve(async (req) => {
     }
 
     const courseId = session.metadata?.course_id;
+
+    // CRITICAL: Only process checkouts that originated from THIS site
+    // (our create-checkout function always sets course_id in metadata)
+    if (!courseId) {
+      log("No course_id in metadata — not from this site, ignoring", { session_id: session.id });
+      return new Response(JSON.stringify({ received: true, skipped: "no_course_id" }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const customerEmail = session.customer_details?.email;
     const paymentIntentId = typeof session.payment_intent === "string"
       ? session.payment_intent

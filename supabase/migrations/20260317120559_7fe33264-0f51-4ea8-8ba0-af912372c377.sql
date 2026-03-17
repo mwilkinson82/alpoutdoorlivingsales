@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX leads_email_unique ON public.leads (lower(email));

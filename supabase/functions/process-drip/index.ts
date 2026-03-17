@@ -78,8 +78,17 @@ Deno.serve(async (req) => {
     const MAX_SENDS = 50;
     const now = Date.now();
 
+    // Deduplicate leads by email — only process the first (oldest) entry per email
+    const seenEmails = new Set<string>();
+    const uniqueLeads = allLeads.filter((lead) => {
+      const key = lead.email.toLowerCase();
+      if (seenEmails.has(key)) return false;
+      seenEmails.add(key);
+      return true;
+    });
+
     // For each lead, find their NEXT unsent step and send only that one
-    for (const lead of allLeads) {
+    for (const lead of uniqueLeads) {
       if (totalSent >= MAX_SENDS) break;
 
       const optedInAt = new Date(lead.opted_in_at).getTime();

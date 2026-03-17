@@ -41,7 +41,8 @@ export default function FreePreviewOptIn() {
         utm_campaign: searchParams.get("utm_campaign") || null,
       });
 
-      if (error) throw error;
+      // Ignore unique constraint violation (duplicate email) — lead already exists
+      if (error && !error.message?.includes("duplicate key")) throw error;
 
       supabase.functions.invoke("send-preview-email", {
         body: { name: name.trim(), email: email.trim() },

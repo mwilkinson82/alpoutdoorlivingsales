@@ -114,39 +114,8 @@ Deno.serve(async (req) => {
           log("Purchase already exists, skipping");
         }
 
-        // Send purchase emails
-        const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-        const shouldSendWelcome = isNewPurchase;
-        const shouldSendProposalKit = hasProposalKit && (isNewPurchase || !existing?.has_proposal_kit);
-        const shouldSendLiveQA = isLiveQA;
-
-        log("Sending emails", { welcome: shouldSendWelcome, proposalKit: shouldSendProposalKit, liveQA: shouldSendLiveQA, receipt: isNewPurchase });
-
-        try {
-          const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-            },
-            body: JSON.stringify({
-              email: customerEmail || user.email,
-              name: user.user_metadata?.full_name || "",
-              send_welcome: shouldSendWelcome,
-              send_proposal_kit: shouldSendProposalKit,
-              send_live_qa: shouldSendLiveQA,
-              send_receipt: isNewPurchase,
-              has_account: true,
-              line_items: lineItems,
-              total_cents: totalCents,
-              payment_date: paymentDate,
-            }),
-          });
-          const emailBody = await emailRes.text();
-          log("Email function response", { status: emailRes.status, body: emailBody });
-        } catch (emailErr) {
-          log("Email function FAILED", { error: String(emailErr) });
-        }
+        // Emails are sent by stripe-webhook — do NOT send here to avoid duplicates
+        log("Purchase recorded — emails handled by stripe-webhook");
       } else {
         log("No user or courseId — skipping purchase recording");
       }

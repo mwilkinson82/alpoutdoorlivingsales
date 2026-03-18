@@ -110,8 +110,6 @@ Deno.serve(async (req) => {
     } else {
       // Guest checkout: try immediate email-based linking; otherwise store as pending
       log("Guest checkout — attempting email-based linking");
-      const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-      let hasAccount = false;
 
       if (customerEmail && courseId) {
         const normalizedEmail = customerEmail.toLowerCase();

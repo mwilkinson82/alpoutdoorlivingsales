@@ -183,31 +183,8 @@ Deno.serve(async (req) => {
         }
       }
 
-      try {
-        const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-          },
-          body: JSON.stringify({
-            email: customerEmail,
-            name: "",
-            send_welcome: true,
-            send_receipt: true,
-            send_proposal_kit: hasProposalKit,
-            send_live_qa: isLiveQA,
-            has_account: hasAccount,
-            line_items: lineItems,
-            total_cents: totalCents,
-            payment_date: paymentDate,
-          }),
-        });
-        const emailBody = await emailRes.text();
-        log("Guest email function response", { status: emailRes.status, body: emailBody });
-      } catch (emailErr) {
-        log("Guest email function FAILED", { error: String(emailErr) });
-      }
+      // Emails are sent by stripe-webhook — do NOT send here to avoid duplicates
+      log("Guest purchase handled — emails handled by stripe-webhook");
     }
 
     log("Returning success");

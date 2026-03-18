@@ -49,18 +49,6 @@ Deno.serve(async (req) => {
 
     log("Session details", { courseId, customerEmail, hasProposalKit, isLiveQA });
 
-    // Build line items for receipt
-    const lineItems: { description: string; amount: number }[] = [
-      { description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 },
-    ];
-    if (hasProposalKit) {
-      lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
-    }
-    if (isLiveQA) {
-      lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
-    }
-    const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
-    const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
     // If the request includes an auth token, record the purchase now
     const authHeader = req.headers.get("Authorization");

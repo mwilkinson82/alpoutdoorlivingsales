@@ -130,7 +130,6 @@ Deno.serve(async (req) => {
         }
 
         if (matchedUser) {
-          hasAccount = true;
           const { data: existing } = await adminClient
             .from("user_purchases")
             .select("id, has_proposal_kit")

@@ -112,7 +112,7 @@ export function UpsellSidebar({ hasPurchased, hasProposalKit, onCheckout, checko
           disabled={!hasPurchased && checkoutLoading}
           onClick={() =>
             hasPurchased
-              ? window.open("https://discord.gg/y9tkaBmq", "_blank")
+              ? window.open("https://discord.gg/MyW5XaP8cJ", "_blank")
               : onCheckout()
           }
         >

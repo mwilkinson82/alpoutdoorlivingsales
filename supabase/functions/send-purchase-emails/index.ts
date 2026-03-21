@@ -77,6 +77,12 @@ function buildWelcomeEmail(name: string, hasAccount: boolean): string {
       </div>
       ` : ""}
 
+      <div style="background:#f9f5ed;border-radius:8px;padding:20px;margin:20px 0;text-align:center;">
+        <p style="margin:0 0 8px;font-weight:700;color:#111;">Join the ALP Outdoor Living Sales Community</p>
+        <p style="margin:0 0 14px;font-size:14px;color:#666;">Connect with fellow students, share wins, and get support from the group.</p>
+        <a href="https://discord.gg/MyW5XaP8cJ" style="display:inline-block;background:#5865F2;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 28px;border-radius:6px;">Join the Discord Community</a>
+      </div>
+
       <p style="color:#666;font-size:13px;">If you have any questions, email us at <a href="mailto:marshall@marshallwilkinson.com" style="color:#d4982a;">marshall@marshallwilkinson.com</a>.</p>
       <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
       <p style="color:#666;font-size:13px;">— Marshall Wilkinson<br/>Founder, ALP Outdoor Living Sales</p>

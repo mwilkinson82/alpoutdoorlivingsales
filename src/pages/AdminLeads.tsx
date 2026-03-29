@@ -92,6 +92,36 @@ export default function AdminLeads() {
               <Zap className="mr-2 h-4 w-4" />
               Drip Campaigns
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={leads.length === 0}
+              onClick={() => {
+                const headers = ["Name", "Email", "Source", "Opted In", "Converted", "Email Delivered", "UTM Source", "UTM Medium", "UTM Campaign"];
+                const rows = leads.map((l) => [
+                  l.name,
+                  l.email,
+                  l.source,
+                  l.opted_in_at,
+                  l.converted ? "Yes" : "No",
+                  l.email_delivered ? "Yes" : "No",
+                  l.utm_source || "",
+                  l.utm_medium || "",
+                  l.utm_campaign || "",
+                ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+                const csv = [headers.join(","), ...rows].join("\n");
+                const blob = new Blob([csv], { type: "text/csv" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `leads-${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Export CSV
+            </Button>
             <Button variant="outline" size="sm" onClick={fetchLeads} disabled={loading}>
               <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
               Refresh

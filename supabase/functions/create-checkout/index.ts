@@ -9,6 +9,8 @@ const corsHeaders = {
 const COURSE_PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
 const PROPOSAL_KIT_PRICE_ID = "price_1T82iqJdDAUSVXbNJiIeRTIR";
 const LIVE_QA_PRICE_ID = "price_1T82kPJdDAUSVXbNwo96WYVT";
+// Only these bump prices may be bought on their own via upsell_price_id.
+const ALLOWED_UPSELL_PRICE_IDS = new Set<string>([PROPOSAL_KIT_PRICE_ID, LIVE_QA_PRICE_ID]);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -26,14 +28,27 @@ Deno.serve(async (req) => {
     let includeProposalKit = false;
     let includeLiveQa = false;
     let upsellPriceId: string | undefined;
+    let rawUpsellPriceId: unknown;
     try {
       const body = await req.json();
       customerEmail = body?.email;
       includeProposalKit = body?.include_proposal_kit === true;
       includeLiveQa = body?.include_live_qa === true;
-      upsellPriceId = body?.upsell_price_id;
+      rawUpsellPriceId = body?.upsell_price_id;
     } catch {
       // No body is fine — guest checkout
+    }
+
+    // Reject any upsell price that isn't one of our bump prices — before any Stripe call.
+    if (rawUpsellPriceId) {
+      if (typeof rawUpsellPriceId !== "string" || !ALLOWED_UPSELL_PRICE_IDS.has(rawUpsellPriceId)) {
+        console.warn("Checkout rejected: invalid upsell price", { upsell_price_id: String(rawUpsellPriceId) });
+        return new Response(JSON.stringify({ error: "Invalid upsell price" }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 400,
+        });
+      }
+      upsellPriceId = rawUpsellPriceId;
     }
 
     // Check for existing Stripe customer

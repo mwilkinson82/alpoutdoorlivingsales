@@ -7,10 +7,29 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
+// This Stripe account is shared with other apps — only process sessions that belong to THIS site.
+const SITE_COURSE_ID = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
+const SITE_SOURCE = "alpsalestraining";
+const COURSE_PRICE_ID = "price_1T6hXuJdDAUSVXbNLtKvX2Nb";
+const PROPOSAL_KIT_PRICE_ID = "price_1T82iqJdDAUSVXbNJiIeRTIR";
+const LIVE_QA_PRICE_ID = "price_1T82kPJdDAUSVXbNwo96WYVT";
+const ALLOWED_PRICE_IDS = new Set<string>([COURSE_PRICE_ID, PROPOSAL_KIT_PRICE_ID, LIVE_QA_PRICE_ID]);
+
 const log = (step: string, details?: any) => {
   const d = details ? ` — ${JSON.stringify(details)}` : "";
   console.log(`[STRIPE-WEBHOOK] ${step}${d}`);
 };
+
+const jsonResponse = (payload: Record<string, unknown>, status = 200) =>
+  new Response(JSON.stringify(payload), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+interface ReceiptLine {
+  description: string;
+  amount: number;
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -76,27 +95,57 @@ Deno.serve(async (req) => {
       });
     }
 
-    const courseId = session.metadata?.course_id;
-
-    // CRITICAL: Only process checkouts that originated from THIS site
-    // (our create-checkout function always sets course_id in metadata)
-    if (!courseId) {
-      log("No course_id in metadata — not from this site, ignoring", { session_id: session.id });
-      return new Response(JSON.stringify({ received: true, skipped: "no_course_id" }), {
-        status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    // ---- Ownership check: BEFORE any DB access or email ----
+    let stripeLines: Stripe.LineItem[] | null = null;
+    try {
+      const res = await stripe.checkout.sessions.listLineItems(session.id, { limit: 100 });
+      stripeLines = res.data;
+    } catch (lineErr: any) {
+      log("Could not fetch line items — treating as unknown", { session_id: session.id, error: lineErr?.message });
+      stripeLines = null;
     }
+
+    const linePriceIds: string[] = (stripeLines ?? [])
+      .map((l) => l.price?.id)
+      .filter((id): id is string => typeof id === "string");
+
+    const metaSource = session.metadata?.source;
+    const metaCourseId = session.metadata?.course_id;
+    const sourceMatches = metaSource === SITE_SOURCE;
+    const courseMatches = metaCourseId === SITE_COURSE_ID;
+    const priceMatches = linePriceIds.some((id) => ALLOWED_PRICE_IDS.has(id));
+    const foreignCourseId = !!metaCourseId && !courseMatches && !sourceMatches;
+
+    const isOurs = !foreignCourseId && (sourceMatches || courseMatches || priceMatches);
+
+    if (!isOurs) {
+      log("Session does not belong to this site — skipping (no DB, no emails)", {
+        session_id: session.id,
+        metaSource: metaSource ?? null,
+        metaCourseId: metaCourseId ?? null,
+        linePriceIds,
+        lineItemsFetched: stripeLines !== null,
+      });
+      return jsonResponse({ received: true, skipped: "not_this_site" }, 200);
+    }
+
+    // Never trust other metadata course ids downstream
+    const courseId = SITE_COURSE_ID;
 
     const customerEmail = session.customer_details?.email;
     const paymentIntentId = typeof session.payment_intent === "string"
       ? session.payment_intent
       : session.payment_intent?.id;
 
-    const hasProposalKit = session.metadata?.include_proposal_kit === "true";
-    const isLiveQA = session.metadata?.is_live_qa_upsell === "true" || session.metadata?.include_live_qa === "true";
+    const hasProposalKit =
+      session.metadata?.include_proposal_kit === "true" || linePriceIds.includes(PROPOSAL_KIT_PRICE_ID);
+    const isLiveQA =
+      session.metadata?.is_live_qa_upsell === "true" ||
+      session.metadata?.include_live_qa === "true" ||
+      linePriceIds.includes(LIVE_QA_PRICE_ID);
+    const isUpsellOnly = session.metadata?.is_live_qa_upsell === "true";
 
-    log("Session details", { courseId, customerEmail, hasProposalKit, isLiveQA, paymentIntentId });
+    log("Session details", { courseId, customerEmail, hasProposalKit, isLiveQA, isUpsellOnly, paymentIntentId, session_id: session.id });
 
     if (!customerEmail) {
       log("No customer email found — skipping");
@@ -105,6 +154,51 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // ---- Receipt line items from real Stripe amounts ----
+    const totalCents = typeof session.amount_total === "number" ? session.amount_total : 0;
+    const lineItems: ReceiptLine[] = [];
+
+    if (stripeLines !== null) {
+      for (const line of stripeLines) {
+        const product = line.price?.product;
+        const productName = product && typeof product === "object" && "name" in product
+          ? (product as Stripe.Product).name
+          : undefined;
+        const description = line.description || line.price?.nickname || productName || "ALP Outdoor Living Sales item";
+        lineItems.push({ description, amount: line.amount_subtotal ?? 0 });
+      }
+      const discount = session.total_details?.amount_discount ?? 0;
+      if (discount > 0) {
+        lineItems.push({ description: "Discount", amount: -discount });
+      }
+      const tax = session.total_details?.amount_tax ?? 0;
+      if (tax > 0) {
+        lineItems.push({ description: "Tax", amount: tax });
+      }
+    } else {
+      lineItems.push({ description: "ALP Outdoor Living Sales order", amount: totalCents });
+    }
+
+    const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+
+    const callEmailFunction = async (payload: Record<string, unknown>) => {
+      try {
+        const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+          },
+          body: JSON.stringify(payload),
+        });
+        const emailBody = await emailRes.text();
+        log("Email function response", { status: emailRes.status, body: emailBody });
+      } catch (emailErr) {
+        log("Email function FAILED", { error: String(emailErr) });
+      }
+    };
 
     // Check if this payment was already processed (idempotency)
     const adminClient = createClient(
@@ -154,40 +248,54 @@ Deno.serve(async (req) => {
     }
 
     const hasAccount = !!matchedUser;
+    let dbOk = true;
+    let dbErrorMessage = "";
 
-    if (matchedUser && courseId) {
+    if (matchedUser) {
       log("Matched existing user", { userId: matchedUser.id });
 
       // Check for existing purchase
-      const { data: existing } = await adminClient
+      const { data: existing, error: existingError } = await adminClient
         .from("user_purchases")
         .select("id, has_proposal_kit")
         .eq("user_id", matchedUser.id)
         .eq("course_id", courseId)
         .maybeSingle();
 
+      if (existingError) {
+        log("Existing purchase lookup error", { message: existingError.message });
+      }
+
       if (!existing) {
         log("Recording purchase via webhook");
-        await adminClient.from("user_purchases").insert({
+        const { error: insertError } = await adminClient.from("user_purchases").insert({
           user_id: matchedUser.id,
           course_id: courseId,
           stripe_payment_id: paymentIntentId || null,
           has_proposal_kit: hasProposalKit,
         });
+        if (insertError) {
+          dbOk = false;
+          dbErrorMessage = `user_purchases insert failed: ${insertError.message}`;
+        }
       } else if (hasProposalKit && !existing.has_proposal_kit) {
         log("Updating existing purchase with proposal kit");
-        await adminClient.from("user_purchases")
+        const { error: updateError } = await adminClient.from("user_purchases")
           .update({ has_proposal_kit: true })
           .eq("id", existing.id);
+        if (updateError) {
+          dbOk = false;
+          dbErrorMessage = `user_purchases update failed: ${updateError.message}`;
+        }
       }
-    } else if (!matchedUser && courseId) {
+    } else {
       const purchasedAt = session.created
         ? new Date(session.created * 1000).toISOString()
         : new Date().toISOString();
 
       log("No account found, storing pending purchase", { normalizedEmail, courseId });
 
-      await adminClient.from("pending_purchases").upsert(
+      const { error: pendingError } = await adminClient.from("pending_purchases").upsert(
         {
           email: normalizedEmail,
           course_id: courseId,
@@ -200,29 +308,44 @@ Deno.serve(async (req) => {
         },
         { onConflict: "checkout_session_id" }
       );
+      if (pendingError) {
+        dbOk = false;
+        dbErrorMessage = `pending_purchases upsert failed: ${pendingError.message}`;
+      }
     }
 
-    // Build line items for receipt
-    const lineItems: { description: string; amount: number }[] = [];
+    if (!dbOk) {
+      if (matchedUserError) {
+        dbErrorMessage += ` (auth lookup error: ${matchedUserError.message})`;
+      }
+      log("PURCHASE DB WRITE FAILED — sending admin alert only, no customer emails", {
+        error: dbErrorMessage,
+        email: customerEmail,
+        paymentIntentId,
+        session_id: session.id,
+      });
 
-    if (!session.metadata?.is_live_qa_upsell || session.metadata?.is_live_qa_upsell !== "true") {
-      lineItems.push({ description: "Deal Making Dominance Course — Lifetime Access", amount: 29700 });
-    }
-    if (hasProposalKit) {
-      lineItems.push({ description: "ALP Proposal Template Kit (38+ pages)", amount: 4700 });
-    }
-    if (isLiveQA) {
-      lineItems.push({ description: "Live Q&A Group Call with Marshall — April 18th", amount: 19700 });
-    }
+      await callEmailFunction({
+        email: customerEmail,
+        name: session.customer_details?.name || "",
+        send_welcome: false,
+        send_proposal_kit: false,
+        send_live_qa: false,
+        send_receipt: false,
+        has_account: hasAccount,
+        line_items: lineItems,
+        total_cents: totalCents,
+        payment_date: paymentDate,
+        stripe_payment_intent_id: paymentIntentId || null,
+        checkout_session_id: session.id,
+        db_error: dbErrorMessage,
+      });
 
-    const totalCents = session.amount_total || lineItems.reduce((sum, i) => sum + i.amount, 0);
-    const paymentDate = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-
-    const isUpsellOnly = session.metadata?.is_live_qa_upsell === "true";
+      // 500 so Stripe retries; idempotency check on stripe_payment_id keeps retries safe
+      return jsonResponse({ error: "Purchase DB write failed", details: dbErrorMessage }, 500);
+    }
 
     // Send purchase emails
-    const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-
     log("Triggering purchase emails", {
       email: customerEmail,
       welcome: !isUpsellOnly,
@@ -232,31 +355,20 @@ Deno.serve(async (req) => {
       hasAccount,
     });
 
-    try {
-      const emailRes = await fetch(`${supabaseUrl}/functions/v1/send-purchase-emails`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-        },
-        body: JSON.stringify({
-          email: customerEmail,
-          name: session.customer_details?.name || "",
-          send_welcome: !isUpsellOnly,
-          send_proposal_kit: hasProposalKit,
-          send_live_qa: isLiveQA,
-          send_receipt: true,
-          has_account: hasAccount,
-          line_items: lineItems,
-          total_cents: totalCents,
-          payment_date: paymentDate,
-        }),
-      });
-      const emailBody = await emailRes.text();
-      log("Email function response", { status: emailRes.status, body: emailBody });
-    } catch (emailErr) {
-      log("Email function FAILED", { error: String(emailErr) });
-    }
+    await callEmailFunction({
+      email: customerEmail,
+      name: session.customer_details?.name || "",
+      send_welcome: !isUpsellOnly,
+      send_proposal_kit: hasProposalKit,
+      send_live_qa: isLiveQA,
+      send_receipt: true,
+      has_account: hasAccount,
+      line_items: lineItems,
+      total_cents: totalCents,
+      payment_date: paymentDate,
+      stripe_payment_intent_id: paymentIntentId || null,
+      checkout_session_id: session.id,
+    });
 
     // Mark lead as converted if they exist
     try {

@@ -142,13 +142,26 @@ interface LineItem {
   amount: number;
 }
 
+function formatCents(cents: number): string {
+  const abs = (Math.abs(cents) / 100).toFixed(2);
+  return cents < 0 ? `-$${abs}` : `$${abs}`;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: number, paymentDate: string): string {
   const rows = lineItems
     .map(
       (item) =>
         `<tr>
           <td style="padding:10px 0;border-bottom:1px solid #eee;color:#333;">${item.description}</td>
-          <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;color:#333;font-weight:600;">$${(item.amount / 100).toFixed(2)}</td>
+          <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;color:#333;font-weight:600;">${formatCents(item.amount)}</td>
         </tr>`
     )
     .join("");
@@ -172,7 +185,7 @@ function buildReceiptEmail(name: string, lineItems: LineItem[], totalCents: numb
           ${rows}
           <tr>
             <td style="padding:14px 0;font-weight:700;font-size:16px;color:#111;">Total</td>
-            <td style="padding:14px 0;font-weight:700;font-size:16px;text-align:right;color:#d4982a;">$${(totalCents / 100).toFixed(2)}</td>
+            <td style="padding:14px 0;font-weight:700;font-size:16px;text-align:right;color:#d4982a;">${formatCents(totalCents)}</td>
           </tr>
         </table>
       </div>
@@ -200,6 +213,11 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json();
     const { email, name, send_welcome, send_proposal_kit, send_live_qa, send_receipt, has_account, line_items, total_cents, payment_date } = body;
+    const dbError: string | undefined = typeof body.db_error === "string" && body.db_error ? body.db_error : undefined;
+    const paymentIntentId: string = typeof body.stripe_payment_intent_id === "string" ? body.stripe_payment_intent_id : "";
+    const checkoutSessionId: string = typeof body.checkout_session_id === "string" ? body.checkout_session_id : "";
+    const hasTotal = typeof total_cents === "number";
+    const totalFormatted = hasTotal ? formatCents(total_cents) : "N/A";
 
     if (!email) {
       return new Response(JSON.stringify({ error: "email is required" }), {
@@ -247,6 +265,56 @@ Deno.serve(async (req) => {
 
     const results: string[] = [];
     const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const itemsList = (Array.isArray(line_items) ? line_items : [])
+      .map((i: LineItem) => `• ${escapeHtml(String(i.description))} — ${formatCents(Number(i.amount) || 0)}`)
+      .join("\n");
+
+    // DB write failed upstream: send ONLY the admin alert, never customer emails
+    if (dbError) {
+      const failureHtml = `
+        <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#222;">
+          <h2 style="color:#b91c1c;margin:0 0 16px;">⚠️ Purchase needs attention — DB write failed</h2>
+          <p style="background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:12px;">
+            The customer <strong>was charged</strong>, but their access record was <strong>NOT saved</strong>.
+            <strong>No customer emails were sent.</strong> Stripe will retry the webhook automatically.
+          </p>
+          <p><strong>Customer:</strong> ${escapeHtml(name || "Guest")}</p>
+          <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+          <p><strong>Amount:</strong> ${totalFormatted}</p>
+          <div style="background:#f9f5ed;border-radius:6px;padding:16px;margin:16px 0;">
+            <p style="margin:0 0 8px;font-weight:700;">Items:</p>
+            <pre style="margin:0;font-family:sans-serif;white-space:pre-wrap;color:#444;">${itemsList || "(line items unavailable)"}</pre>
+          </div>
+          <p><strong>Error:</strong></p>
+          <pre style="background:#f3f4f6;padding:12px;border-radius:6px;white-space:pre-wrap;">${escapeHtml(dbError)}</pre>
+          <p style="font-size:13px;color:#666;">
+            Stripe payment intent: ${escapeHtml(paymentIntentId || "N/A")}<br/>
+            Checkout session: ${escapeHtml(checkoutSessionId || "N/A")}
+          </p>
+        </div>
+      `;
+
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: "ALP Website <info@alpsalestraining.com>",
+          to: ["wilkinson.marshall@gmail.com"],
+          subject: `⚠️ PURCHASE NEEDS ATTENTION — DB write failed — ${name || email} — ${totalFormatted}`,
+          html: failureHtml,
+        }),
+      });
+      const resBody = await res.text();
+      console.log("Admin DB-failure alert:", res.status, resBody);
+      return new Response(JSON.stringify({ success: true, sent: ["admin_failure_alert"] }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 200,
+      });
+    }
 
     // Send Welcome email (always for new purchases)
     if (send_welcome) {
@@ -318,7 +386,7 @@ Deno.serve(async (req) => {
     }
 
     // Send Receipt/Invoice email
-    if (send_receipt && line_items && total_cents) {
+    if (send_receipt && line_items && hasTotal) {
       await delay(1500);
       const date = payment_date || new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
       const res = await fetch("https://api.resend.com/emails", {
@@ -331,7 +399,7 @@ Deno.serve(async (req) => {
           from: "ALP Sales <info@alpsalestraining.com>",
           reply_to: "marshall@marshallwilkinson.com",
           to: [email],
-          subject: `Your ALP Order Receipt — $${(total_cents / 100).toFixed(2)}`,
+          subject: `Your ALP Order Receipt — ${totalFormatted}`,
           html: buildReceiptEmail(name, line_items, total_cents, date),
         }),
       });
@@ -343,10 +411,6 @@ Deno.serve(async (req) => {
     // Send admin purchase notification
     try {
       await delay(1500);
-      const itemsList = (line_items || [])
-        .map((i: LineItem) => `• ${i.description} — $${(i.amount / 100).toFixed(2)}`)
-        .join("\n");
-      const totalFormatted = total_cents ? `$${(total_cents / 100).toFixed(2)}` : "N/A";
 
       const adminHtml = `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#222;">
@@ -356,13 +420,17 @@ Deno.serve(async (req) => {
           <p><strong>Amount:</strong> ${totalFormatted}</p>
           <div style="background:#f9f5ed;border-radius:6px;padding:16px;margin:16px 0;">
             <p style="margin:0 0 8px;font-weight:700;">Items purchased:</p>
-            <pre style="margin:0;font-family:sans-serif;white-space:pre-wrap;color:#444;">${itemsList || "• Deal Making Dominance Course"}</pre>
+            <pre style="margin:0;font-family:sans-serif;white-space:pre-wrap;color:#444;">${itemsList || "(line items unavailable)"}</pre>
           </div>
           <p style="font-size:13px;color:#666;">
             Welcome email: ${send_welcome ? "✅ Sent" : "⏭️ Skipped"}<br/>
             Proposal Kit email: ${send_proposal_kit ? "✅ Sent" : "⏭️ Skipped"}<br/>
             Live Q&A email: ${send_live_qa ? "✅ Sent" : "⏭️ Skipped"}<br/>
             Receipt email: ${send_receipt ? "✅ Sent" : "⏭️ Skipped"}
+          </p>
+          <p style="font-size:13px;color:#666;">
+            Stripe payment intent: ${escapeHtml(paymentIntentId || "N/A")}<br/>
+            Checkout session: ${escapeHtml(checkoutSessionId || "N/A")}
           </p>
         </div>
       `;

@@ -76,10 +76,12 @@ Deno.serve(async (req) => {
       payment_intent_data: {
         metadata: {
           course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          source: "alpsalestraining",
         },
       },
       metadata: {
         course_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+        source: "alpsalestraining",
         include_proposal_kit: includeProposalKit ? "true" : "false",
         include_live_qa: includeLiveQa ? "true" : "false",
         is_live_qa_upsell: isUpsell ? "true" : "false",
